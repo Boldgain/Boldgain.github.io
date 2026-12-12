@@ -1,35 +1,66 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GENESIS-PI</title>
-<style>body{background:#0f172a;color:white;font-family:sans-serif;padding:12px} .card{background:white;color:black;padding:15px;border-radius:12px;margin-bottom:12px;text-align:center} .emoji{font-size:60px} h1{text-align:center;color:#facc15} .wa{background:#25D366;color:white;padding:15px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}</style>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genesis - Pi Guide & Delivery</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{font-family:Arial;background:#f5f0ff;padding:20px;text-align:center}
+.card{background:white;padding:20px;border-radius:15px;margin:10px auto;max-width:400px;box-shadow:0 2px 10px #ddd}
+button{background:#7b2ff7;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
+button.sub{background:#ff9f00}
+</style>
 </head>
 <body>
-<h1>GENESIS-PI MARKET</h1>
-<p style="text-align:center">Achetez avec Pi - Bukavu</p>
-
-<h2>📱 Téléphones</h2>
-<div class="card"><div class="emoji">📱</div><p><b>Samsung S21</b><br>250$ - 0.00080 Pi</p></div>
-<div class="card"><div class="emoji">🍎</div><p><b>iPhone 15 Pro Max</b><br>710$ - 0.00226 Pi</p></div>
-<div class="card"><div class="emoji">📱</div><p><b>Samsung Z Fold</b><br>1000$ - 0.00318 Pi</p></div>
-
-<h2>👔 Vêtements</h2>
-<div class="card"><div class="emoji">🧥</div><p><b>Veste Homme Luxe</b><br>60$ - 0.00019 Pi</p></div>
-<div class="card"><div class="emoji">👗</div><p><b>Robe Femme Luxe</b><br>75$ - 0.00024 Pi</p></div>
-<div class="card"><div class="emoji">👖</div><p><b>Jean Homme / Femme</b><br>25$ - 0.00008 Pi</p></div>
-<div class="card"><div class="emoji">👕</div><p><b>T-Shirt</b><br>12$ - 0.00004 Pi</p></div>
-<div class="card"><div class="emoji">👗</div><p><b>Jupe Femme</b><br>20$ - 0.00006 Pi</p></div>
-
-<h2>👟 Souliers</h2>
-<div class="card"><div class="emoji">👟</div><p><b>Baskets Homme</b><br>30$ - 0.00010 Pi</p></div>
-<div class="card"><div class="emoji">👠</div><p><b>Talons Dame</b><br>35$ - 0.00011 Pi</p></div>
-
-<h2>⌚ Accessoires</h2>
-<div class="card"><div class="emoji">⌚</div><p><b>Montre Connectée</b><br>30$ - 0.00010 Pi</p></div>
-
-<div style="text-align:center;margin-top:20px">
-<a class="wa" href="https://wa.me/243895514171?text=Bonjour%20GENESIS-PI%2C%20je%20veux%20acheter">💬 Commander sur WhatsApp</a>
-<p>+243 895 514 171</p>
+<h1>🌍 Genesis</h1>
+<p>Pi Guide & Delivery - Bukavu</p>
+<div class="card">
+<h3>👋 Bienvenue</h3>
+<p id="user">Non connecté</p>
+<button onclick="login()">Se connecter avec Pi</button>
 </div>
-<p style="text-align:center">© GENESIS-PI Bukavu</p>
+<div class="card">
+<h3>📖 Pi Guide</h3>
+<p>Apprends à utiliser Pi, Wallet, Testnet, Mainnet.</p>
+<button onclick="alert('Guide bientôt disponible !')">Voir le Guide</button>
+</div>
+<div class="card">
+<h3>🛵 Delivery</h3>
+<p>Commande et fais-toi livrer à Bukavu, paie en Pi.</p>
+<button onclick="alert('Delivery bientôt disponible !')">Commander</button>
+</div>
+<div class="card">
+<h3>⭐ Abonnement Premium</h3>
+<p><b>5 Test-Pi / mois</b><br>7 jours gratuits<br>Guide complet + Livraison prioritaire</p>
+<p>Service ID : 629</p>
+<button class="sub" onclick="subscribe()">S'abonner - 5 Test-Pi / mois</button>
+<p id="status"></p>
+</div>
+<script>
+Pi.init({ version: "2.0", sandbox: true });
+async function login() {
+  try {
+    const auth = await Pi.authenticate(['username','payments'], onIncompletePaymentFound);
+    document.getElementById('user').innerText = "Bonjour @" + auth.user.username;
+  } catch(e) { alert("Ouvre dans Pi Browser"); }
+}
+function onIncompletePaymentFound(payment) { console.log(payment); }
+async function subscribe() {
+  document.getElementById('status').innerText = "Ouverture du Wallet...";
+  try {
+    await Pi.createPayment({
+      amount: 5,
+      memo: "Abonnement Genesis Premium - Service 629",
+      metadata: { serviceId: 629, plan: "premium_monthly", app: "Genesis" }
+    }, {
+      onReadyForServerApproval: function(id){ document.getElementById('status').innerText = "En attente... ID: " + id; },
+      onReadyForServerCompletion: function(id, txid){ document.getElementById('status').innerText = "✅ Abonnement activé ! TX: " + txid; },
+      onCancel: function(){ document.getElementById('status').innerText = "Abonnement annulé"; },
+      onError: function(e){ document.getElementById('status').innerText = "Erreur: " + e; },
+    });
+  } catch(e) { document.getElementById('status').innerText = "Ouvre cette app dans Pi Browser"; }
+}
+</script>
 </body>
 </html>

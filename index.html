@@ -1,125 +1,30 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Genesis - Pi Guide & Delivery</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-body{font-family:Arial;background:#f5f0ff;padding:20px;text-align:center}
-.card{background:white;padding:20px;border-radius:15px;margin:10px auto;max-width:400px;box-shadow:0 2px 10px #ddd}
-button{background:#7b2ff7;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
-button.sub{background:#ff9f00}
-</style>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GENESIS-PI</title>
+<style>body{background:#0f172a;color:white;font-family:sans-serif;padding:10px} .card{background:white;color:black;padding:10px;border-radius:12px;margin-bottom:12px;text-align:center} .card img{width:100%;border-radius:10px} h1{text-align:center;color:#facc15}</style>
 </head>
 <body>
-<h1>🌍 Genesis</h1>
-<p>Pi Guide & Delivery - Bukavu</p>
-<div class="card">
-<h3>👋 Bienvenue</h3>
-<p id="user">Non connecté</p>
-<button onclick="login()">Se connecter avec Pi</button>
-  <a href="https://wa.me/243895514171"><button style="background:#25D366">Commander sur WhatsApp</button></a>
-</div>
-<div class="card">
-<h3>📖 Pi Guide</h3>
-<p>Apprends à utiliser Pi, Wallet, Testnet, Mainnet.</p>
-<button>Commencer Pi Guide</button>
-</div>
-<h2>🛵 Delivery à Bukavu</h2>
-<p>Commande vite sur WhatsApp et on te livre à Bukavu !</p>
-<div>
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://i.ebayimg.com/images/g/0PAAAOSwXvRgBS1l/s-l1600.jpg" style="width:100%;border-radius:10px">
-<p><b>Samsung A06</b><br>130$ - 0.00041 Pi</p>
-</div>
+<h1>GENESIS-PI MARKET</h1>
+<p style="text-align:center">Achetez avec Pi - Bukavu</p>
 
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s24-ultra-5g-sm-s928-4.jpg" style="width:100%;border-radius:10px">
-<p><b>Samsung S24 Ultra</b><br>750$ - 0.00239 Pi</p>
-</div>
+<h2>📱 Téléphones</h2>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2021/03/27/11/43/samsung-6129506_1280.jpg"><p><b>Samsung S21</b><br>250$ - 0.00080 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2023/09/22/13/27/iphone-15-8268604_1280.jpg"><p><b>iPhone 15 Pro Max</b><br>710$ - 0.00226 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2022/02/23/12/00/phone-7030595_1280.jpg"><p><b>Samsung Z Fold</b><br>1000$ - 0.00318 Pi</p></div>
 
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://marketmyn.com/wp-content/uploads/2025/01/sm_f956_zfold6_openback115_navy_ecommerce_dc7a-2.webp" style="width:100%;border-radius:10px">
-<p><b>Samsung Z Fold6</b><br>1000$ - 0.00318 Pi</p>
-</div>
+<h2>👔 Vêtements</h2>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2019/10/24/22/00/blazer-4575220_1280.jpg"><p><b>Veste Homme Luxe</b><br>60$ - 0.00019 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2020/04/03/19/16/dress-4998093_1280.jpg"><p><b>Robe Femme Luxe</b><br>75$ - 0.00024 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2014/08/26/21/39/jeans-428614_1280.jpg"><p><b>Jean Homme / Femme</b><br>25$ - 0.00008 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2017/09/05/15/02/t-shirt-2717955_1280.jpg"><p><b>T-Shirt</b><br>12$ - 0.00004 Pi</p></div>
 
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://cdn.ingrosmart.it/media/catalog/product/cache/06e4c451197453e67f718945f1975457/i/p/iphone-15-pro-max-titanium-blue_1_18.jpg" style="width:100%;border-radius:10px">
-<p><b>iPhone 15 Pro Max</b><br>710$ - 0.00226 Pi</p>
-</div>
-<button>Commander sur WhatsApp</button>
-<div>🎧 Accessoires de téléphone</div><p>Pochette - 5$ - 0.00002 Pi</p>
-<p>Film de protection - 3$ - 0.00001 Pi</p>
-<p>Chargeur USB - 8$ - 0.00003 Pi</p>
-<p>Cable USB - 3$ - 0.00001 Pi</p>
-<p>Ecouteurs Bluetooth - 20$ - 0.00006 Pi</p>
-<p>AirPods / iPod Bluetooth - 25$ - 0.00008 Pi</p>
-<p>Montre connectee - 30$ - 0.00010 Pi</p>
-<p>Tablette Samsung Tab A - 150$ - 0.00048 Pi</p>
-<p>Tablette iPad - 250$ - 0.00080 Pi</p>
-<p>Power Bank - 15$ - 0.00005 Pi</p>
-<div>👕 Vêtements Homme & Dame</div><div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600" style="width:100%;border-radius:10px">
-<p><b>Veste Homme Luxe</b><br>Prix Alibaba: 25$ - 0.00008 Pi<br>Prix Bukavu: 60$</p>
-</div>
+<h2>👟 Souliers</h2>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2019/07/13/11/44/shoes-4534696_1280.jpg"><p><b>Baskets Homme</b><br>30$ - 0.00010 Pi</p></div>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2019/05/28/22/11/high-heels-4235050_1280.jpg"><p><b>Talons Dame</b><br>35$ - 0.00011 Pi</p></div>
 
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600" style="width:100%;border-radius:10px">
-<p><b>Robe Femme Luxe</b><br>Prix Alibaba: 18$ - 0.00006 Pi<br>Prix Bukavu: 75$</p>
-</div>
+<h2>⌚ Accessoires</h2>
+<div class="card"><img src="https://cdn.pixabay.com/photo/2015/07/10/17/53/smartwatch-839426_1280.jpg"><p><b>Montre Connectée</b><br>30$ - 0.00010 Pi</p></div>
 
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" style="width:100%;border-radius:10px">
-<p><b>Pantalon Jean Homme</b><br>Prix Alibaba: 10$ - 0.00003 Pi<br>Prix Bukavu: 25$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600" style="width:100%;border-radius:10px">
-<p><b>Pantalon Jean Femme</b><br>Prix Alibaba: 9$ - 0.00003 Pi<br>Prix Bukavu: 25$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" style="width:100%;border-radius:10px">
-<p><b>T-Shirt Homme / Femme</b><br>Prix Alibaba: 4$ - 0.00001 Pi<br>Prix Bukavu: 12$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=600" style="width:100%;border-radius:10px">
-<p><b>Jupe Femme</b><br>Prix Alibaba: 8$ - 0.00003 Pi<br>Prix Bukavu: 20$</p>
-</div>
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600" style="width:100%;border-radius:10px">
-<p><b>Baskets Homme</b><br>Prix Alibaba: 12$ - 0.00004 Pi<br>Prix Bukavu: 30$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600" style="width:100%;border-radius:10px">
-<p><b>Souliers Cuir Homme</b><br>Prix Alibaba: 18$ - 0.00006 Pi<br>Prix Bukavu: 40$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600" style="width:100%;border-radius:10px">
-<p><b>Baskets Dame</b><br>Prix Alibaba: 10$ - 0.00003 Pi<br>Prix Bukavu: 25$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600" style="width:100%;border-radius:10px">
-<p><b>Talons Dame</b><br>Prix Alibaba: 14$ - 0.00004 Pi<br>Prix Bukavu: 35$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600" style="width:100%;border-radius:10px">
-<p><b>Sandales Dame</b><br>Prix Alibaba: 7$ - 0.00002 Pi<br>Prix Bukavu: 20$</p>
-</div>
-
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=600" style="width:100%;border-radius:10px">
-<p><b>Chaussures Sport Homme / Dame</b><br>Prix Alibaba: 13$ - 0.00004 Pi<br>Prix Bukavu: 35$</p>
-</div>
-<div style="background:white;padding:10px;border-radius:10px;margin-bottom:10px;text-align:center">
-<img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e61?w=600" style="width:100%;border-radius:10px">
-<p><b>Tissu / Pagne Homme & Femme</b><br>Prix Alibaba: 6$ - 0.00002 Pi<br>Prix Bukavu: 15$</p>
-</div>
-
-<p><a href="https://wa.me/243895514171"><button style="background:#25D366">Commander sur WhatsApp</button></a></p>
+<p style="text-align:center">WhatsApp: +243 970 000 000<br>© GENESIS-PI Bukavu</p>
+</body>
+</html>

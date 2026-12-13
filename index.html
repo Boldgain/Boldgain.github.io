@@ -3,103 +3,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Genesis - Pi Guide & Delivery</title>
+<title>Genesis - Pi Guide & Delivery | Bukavu</title>
+<meta name="description" content="Boutique et livraison à Bukavu : téléphones, accessoires, vêtements et souliers. Paiement en $, FC et Pi GCV.">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-body{font-family:Arial;background:#f5f0ff;padding:20px;text-align:center}
-.card{background:white;padding:20px;border-radius:15px;margin:10px auto;max-width:400px;box-shadow:0 2px 10px #ddd}
-.card img{width:100%;border-radius:10px;height:260px;object-fit:cover}
-button{background:#7b2ff7;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
-h2{background:#7b2ff7;color:white;padding:12px;border-radius:10px;max-width:400px;margin:25px auto 10px}
-.pi{color:#7b2ff7;font-weight:bold}
+:root{
+  --violet:#7b2ff7; --violet-fonce:#5a1dc0; --fond:#f5f0ff; --carte:#ffffff;
+  --texte:#1f1633; --gris:#6b6480; --wa:#1da851; --bord:#e4dcf7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+
+/* En-tête */
+header{text-align:center;padding:24px 16px 8px}
+.logo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--violet);background:#fff}
+h1{margin:10px 0 0;font-size:1.9rem}
+.slogan{margin:4px 0 0;color:var(--gris)}
+
+/* Boutons */
+.btn{display:inline-block;width:100%;border:0;border-radius:10px;padding:13px 18px;font-size:1rem;font-weight:600;color:#fff;background:var(--violet);text-align:center;text-decoration:none}
+.btn:hover{background:var(--violet-fonce)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-wa{background:var(--wa)}
+.btn-wa:hover{background:#15823d}
+.btn-clair{background:#fff;color:var(--violet);border:2px solid var(--violet)}
+.btn-clair:hover{background:#efe6ff}
+
+/* Blocs d'accueil */
+.bloc{background:var(--carte);border-radius:14px;padding:18px;margin:12px auto;max-width:440px;box-shadow:0 2px 10px rgba(80,40,160,.12)}
+.bloc h2{margin:0 0 6px;font-size:1.15rem}
+.bloc p{margin:0 0 10px;color:var(--gris)}
+.bloc .btn+.btn{margin-top:8px}
+#statut{font-weight:600}
+#message{min-height:1.3em;font-size:.92rem;margin-top:8px}
+.ok{color:#14803c}.erreur{color:#c62828}
+
+/* Recherche et catégories */
+.outils{position:sticky;top:0;z-index:5;background:var(--fond);padding:10px 0;border-bottom:1px solid var(--bord)}
+#recherche{width:100%;padding:12px 14px;border:2px solid var(--bord);border-radius:10px;font-size:1rem;background:#fff}
+#recherche:focus{border-color:var(--violet);outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:2px solid var(--violet);background:#fff;color:var(--violet);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+.cat[aria-pressed="true"]{background:var(--violet);color:#fff}
+
+/* Produits */
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:6px 0 20px}
+.titre-cat{grid-column:1/-1;margin:18px 0 0;font-size:1.2rem;color:var(--violet-fonce);border-bottom:3px solid var(--violet);padding-bottom:6px}
+.produit{background:var(--carte);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(80,40,160,.12);display:flex;flex-direction:column}
+.produit img{width:100%;height:200px;object-fit:cover;background:#ece4fb}
+.infos{padding:12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.nom{font-weight:700}
+.usd{font-size:1.15rem;font-weight:700}
+.pi{color:var(--violet);font-weight:700;font-size:.92rem}
+.actions{display:grid;gap:6px;margin-top:10px}
+.actions .btn{padding:10px 12px;font-size:.92rem}
+.vide{grid-column:1/-1;text-align:center;color:var(--gris);padding:30px 0}
+
+footer{text-align:center;color:var(--gris);font-size:.88rem;padding:10px 16px 40px}
+footer .btn{max-width:440px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body><body><img src="IMG-20261212-WA0029.jpg" style="width:120px;height:120px;border-radius:50%;display:block;margin:10px auto">
-<h1>🌍 Genesis</h1>
-<p>Pi Guide & Delivery - Bukavu</p>
-<div class="card">
-<h3>👋 Bienvenue</h3>
-<p>Non connecté</p>
-<button onclick="alert('bouton marche')">Se connecter avec Pi</button>
-<a href="https://wa.me/243895514171"><button style="background:#25D366">Commander sur WhatsApp</button></a>
-</div>
-<div class="card">
-<h3>📖 Pi Guide</h3>
-<p>Apprends à utiliser Pi, Wallet, Testnet, Mainnet.</p>
-<button>Commencer Pi Guide</button>
-</div>
+<body>
 
-<h2>📱 Entrée de gamme</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"><p><b>Samsung Galaxy A06</b><br>130$<br><span class="pi">0.00041 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600"><p><b>Infinix GT 30 Pro</b><br>150$<br><span class="pi">0.00047 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung Galaxy A16</b><br>185$<br><span class="pi">0.00058 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><p><b>Infinix Hot 60i</b><br>220$<br><span class="pi">0.00070 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"><p><b>Samsung Galaxy A17</b><br>220$<br><span class="pi">0.00070 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone XR</b><br>235$<br><span class="pi">0.00074 Pi GCV</span></p></div>
+<header>
+  <!-- Le fichier de l'image doit être dans le même dossier que index.html -->
+  <img class="logo" src="IMG-20261212-WA0029.jpg" alt="Logo Genesis" onerror="this.style.display='none'">
+  <h1>🌍 Genesis</h1>
+  <p class="slogan">Pi Guide &amp; Delivery - Bukavu</p>
+</header>
 
-<h2>📱 Milieu de gamme</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 14</b><br>250$<br><span class="pi">0.00079 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung Galaxy A26 5G</b><br>270$<br><span class="pi">0.00085 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600"><p><b>Tecno Spark 40 Pro+</b><br>280$<br><span class="pi">0.00089 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 11 Pro</b><br>280$<br><span class="pi">0.00089 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 15</b><br>300$<br><span class="pi">0.00095 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 12 mini</b><br>350$<br><span class="pi">0.00111 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 16</b><br>370$<br><span class="pi">0.00117 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung Galaxy A56 5G</b><br>395$<br><span class="pi">0.00125 Pi GCV</span></p></div>
+<main class="wrap">
 
-<h2>👑 Haut de gamme</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung S22 Ultra</b><br>480$<br><span class="pi">0.00152 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"><p><b>Samsung Z Flip5</b><br>520$<br><span class="pi">0.00165 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung S23 Ultra</b><br>600$<br><span class="pi">0.00191 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"><p><b>iPhone 15 Pro Max</b><br>710$<br><span class="pi">0.00226 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung S24 Ultra</b><br>750$<br><span class="pi">0.00238 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600"><p><b>Samsung S25 Ultra</b><br>1000$<br><span class="pi">0.00318 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"><p><b>Samsung Z Fold6</b><br>1000$<br><span class="pi">0.00318 Pi GCV</span></p></div>
+  <section class="bloc" aria-labelledby="t-compte">
+    <h2 id="t-compte">👋 Bienvenue</h2>
+    <p id="statut">Non connecté</p>
+    <button id="btn-connexion" class="btn" type="button">Se connecter avec Pi</button>
+    <a class="btn btn-wa" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
 
-<h2>📲 Tablettes</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600"><p><b>Samsung Tab A9</b><br>180$<br><span class="pi">0.00057 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600"><p><b>iPad 10ème Génération</b><br>350$<br><span class="pi">0.00111 Pi GCV</span></p></div>
+  <section class="bloc" aria-labelledby="t-guide">
+    <h2 id="t-guide">📖 Pi Guide</h2>
+    <p>Apprends à utiliser Pi, Wallet, Testnet, Mainnet.</p>
+    <button class="btn btn-clair" type="button" id="btn-guide">Commencer Pi Guide</button>
+  </section>
 
-<h2>🎧 Accessoires</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=600"><p><b>Écouteurs Bluetooth</b><br>20$<br><span class="pi">0.00006 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=600"><p><b>Écouteurs Filaire</b><br>8$<br><span class="pi">0.00002 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600"><p><b>Montre Android</b><br>30$<br><span class="pi">0.00009 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600"><p><b>Chargeur Rapide</b><br>10$<br><span class="pi">0.00003 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1618410320928-25228d811631?w=600"><p><b>Clé USB 64 Go</b><br>12$<br><span class="pi">0.00003 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1618410320928-25228d811631?w=600"><p><b>Clé USB 128 Go</b><br>18$<br><span class="pi">0.00005 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=600"><p><b>Pochette / Coque</b><br>8$<br><span class="pi">0.00002 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=600"><p><b>Glace / Vitre Protection</b><br>5$<br><span class="pi">0.00001 Pi GCV</span></p></div>
+  <div class="outils">
+    <input id="recherche" type="search" placeholder="Rechercher un produit (ex : iPhone, baskets...)" aria-label="Rechercher un produit">
+    <div class="cats" id="cats" role="group" aria-label="Catégories"></div>
+  </div>
 
-<h2>👕 Vêtements Homme & Dame</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600"><p><b>Veste Homme Luxe</b><br>60$<br><span class="pi">0.00019 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"><p><b>Robe Femme Luxe</b><br>75$<br><span class="pi">0.00023 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"><p><b>Jean Homme / Femme</b><br>25$<br><span class="pi">0.00007 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"><p><b>T-Shirt</b><br>12$<br><span class="pi">0.00003 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"><p><b>Jupe Dame</b><br>20$<br><span class="pi">0.00006 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"><p><b>Chemise Homme</b><br>22$<br><span class="pi">0.00007 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"><p><b>Pantalon Femme</b><br>28$<br><span class="pi">0.00008 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"><p><b>Hoodie / Sweat</b><br>30$<br><span class="pi">0.00009 Pi GCV</span></p></div>
+  <section class="grille" id="grille" aria-live="polite"></section>
+</main>
 
-<h2>👟 Souliers Homme & Dame</h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"><p><b>Baskets Homme</b><br>30$<br><span class="pi">0.00009 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"><p><b>Talons Dame</b><br>35$<br><span class="pi">0.00011 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5d4?w=600"><p><b>Chaussures Cuir Homme</b><br>45$<br><span class="pi">0.00014 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600"><p><b>Sandales Homme / Dame</b><br>15$<br><span class="pi">0.00004 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"><p><b>Sneakers Dame</b><br>28$<br><span class="pi">0.00008 Pi GCV</span></p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"><p><b>Bottes Dame</b><br>50$<br><span class="pi">0.00015 Pi GCV</span></p></div>
+<footer>
+  <a class="btn btn-wa" href="https://wa.me/243895514171" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+  <div>+243 895 514 171</div>
+  <div>© GENESIS-PI Bukavu - Paiement en $, FC et Pi GCV</div>
+</footer>
 
-<p><a href="https://wa.me/243895514171"><button style="background:#25D366">Commander sur WhatsApp</button></a></p>
-<p>+243 895 514 171 - © GENESIS-PI Bukavu - Paiement en $ , FC et Pi GCV</p>
-</body><script>
 <script>
-function loginPi(){
-alert("1 - Bouton cliqué");
-if(typeof Pi === "undefined"){ alert("Erreur : Pi SDK non chargé"); return; }
-alert("2 - Pi est chargé");
-Pi.init({version:"2.0", sandbox:true});
-Pi.authenticate(['username'], function(p){}).then(function(auth){
-alert("Bienvenue " + auth.user.username);
-}).catch(function(e){ alert("Erreur Pi : " + e.message); });
+/* ============ CONFIGURATION (à modifier ici seulement) ============ */
+const CONFIG = {
+  SANDBOX: true,                 // true = test ; mettre false pour le Mainnet
+  WHATSAPP: "243895514171",
+  PRIX_1_PI_GCV_EN_USD: 314159,  // taux déduit de tes prix : 1000$ = 0.00318 Pi GCV
+  BACKEND_URL: ""                // ex : "https://ton-serveur.com" (obligatoire pour payer en Pi)
+};
+
+/* ============ DONNÉES PRODUITS ============ */
+/* Format : [nom, prix en $, identifiant de l'image Unsplash] */
+const U = "https://images.unsplash.com/photo-";
+const CATALOGUE = [
+  { cat:"📱 Entrée de gamme", items:[
+    ["Samsung Galaxy A06",130,"1610945415295-d9bbf067e59c"],
+    ["Infinix GT 30 Pro",150,"1598327105666-5b89351aff97"],
+    ["Samsung Galaxy A16",185,"1610945265064-0e34e5519bbf"],
+    ["Infinix Hot 60i",220,"1511707171634-5f897ff02aa9"],
+    ["Samsung Galaxy A17",220,"1610945415295-d9bbf067e59c"],
+    ["iPhone XR",235,"1592750475338-74b7b21085ab"]]},
+  { cat:"📱 Milieu de gamme", items:[
+    ["iPhone 14",250,"1592750475338-74b7b21085ab"],
+    ["Samsung Galaxy A26 5G",270,"1610945265064-0e34e5519bbf"],
+    ["Tecno Spark 40 Pro+",280,"1598327105666-5b89351aff97"],
+    ["iPhone 11 Pro",280,"1592750475338-74b7b21085ab"],
+    ["iPhone 15",300,"1592750475338-74b7b21085ab"],
+    ["iPhone 12 mini",350,"1592750475338-74b7b21085ab"],
+    ["iPhone 16",370,"1592750475338-74b7b21085ab"],
+    ["Samsung Galaxy A56 5G",395,"1610945265064-0e34e5519bbf"]]},
+  { cat:"👑 Haut de gamme", items:[
+    ["Samsung S22 Ultra",480,"1610945265064-0e34e5519bbf"],
+    ["Samsung Z Flip5",520,"1610945415295-d9bbf067e59c"],
+    ["Samsung S23 Ultra",600,"1610945265064-0e34e5519bbf"],
+    ["iPhone 15 Pro Max",710,"1592750475338-74b7b21085ab"],
+    ["Samsung S24 Ultra",750,"1610945265064-0e34e5519bbf"],
+    ["Samsung S25 Ultra",1000,"1610945265064-0e34e5519bbf"],
+    ["Samsung Z Fold6",1000,"1610945415295-d9bbf067e59c"]]},
+  { cat:"📲 Tablettes", items:[
+    ["Samsung Tab A9",180,"1544244015-0df4b3ffc6b0"],
+    ["iPad 10ème Génération",350,"1544244015-0df4b3ffc6b0"]]},
+  { cat:"🎧 Accessoires", items:[
+    ["Écouteurs Bluetooth",20,"1608156639585-b3a032ef9689"],
+    ["Écouteurs Filaire",8,"1572569511254-d8f925fe2cbb"],
+    ["Montre Android",30,"1579586337278-3befd40fd17a"],
+    ["Chargeur Rapide",10,"1583863788434-e58a36330cf0"],
+    ["Clé USB 64 Go",12,"1618410320928-25228d811631"],
+    ["Clé USB 128 Go",18,"1618410320928-25228d811631"],
+    ["Pochette / Coque",8,"1601593346740-925612772716"],
+    ["Glace / Vitre Protection",5,"1601593346740-925612772716"]]},
+  { cat:"👕 Vêtements Homme & Dame", items:[
+    ["Veste Homme Luxe",60,"1594938298603-c8148c4dae35"],
+    ["Robe Femme Luxe",75,"1595777457583-95e059d581b8"],
+    ["Jean Homme / Femme",25,"1542272604-787c3835535d"],
+    ["T-Shirt",12,"1521572163474-6864f9cf17ab"],
+    ["Jupe Dame",20,"1594633312681-425c7b97ccd1"],
+    ["Chemise Homme",22,"1596755094514-f87e34085b2c"],
+    ["Pantalon Femme",28,"1594633312681-425c7b97ccd1"],
+    ["Hoodie / Sweat",30,"1556821840-3a63f95609a7"]]},
+  { cat:"👟 Souliers Homme & Dame", items:[
+    ["Baskets Homme",30,"1549298916-b41d501d3772"],
+    ["Talons Dame",35,"1543163521-1bf539c55dd2"],
+    ["Chaussures Cuir Homme",45,"1614252235316-8c857d38b5d4"],
+    ["Sandales Homme / Dame",15,"1603487742131-4160ec999306"],
+    ["Sneakers Dame",28,"1549298916-b41d501d3772"],
+    ["Bottes Dame",50,"1543163521-1bf539c55dd2"]]}
+];
+
+/* ============ OUTILS ============ */
+const $ = id => document.getElementById(id);
+const enPi = usd => usd / CONFIG.PRIX_1_PI_GCV_EN_USD;
+const fmtPi = usd => enPi(usd).toFixed(5);
+const echapper = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function afficher(texte, type){
+  const m = $("message");
+  m.textContent = texte;
+  m.className = type || "";
 }
+
+/* ============ AFFICHAGE DU CATALOGUE ============ */
+let categorieActive = "Tout";
+
+function dessinerCategories(){
+  const noms = ["Tout", ...CATALOGUE.map(c => c.cat)];
+  $("cats").innerHTML = noms.map(n =>
+    `<button class="cat" type="button" data-cat="${echapper(n)}" aria-pressed="${n===categorieActive}">${echapper(n)}</button>`
+  ).join("");
+}
+
+function dessinerProduits(){
+  const q = $("recherche").value.trim().toLowerCase();
+  let html = "", total = 0;
+  CATALOGUE.forEach(groupe => {
+    if(categorieActive !== "Tout" && categorieActive !== groupe.cat) return;
+    const liste = groupe.items.filter(p => p[0].toLowerCase().includes(q));
+    if(!liste.length) return;
+    total += liste.length;
+    html += `<h2 class="titre-cat">${echapper(groupe.cat)}</h2>`;
+    html += liste.map(([nom, usd, img]) => `
+      <article class="produit">
+        <img src="${U}${img}?w=600" alt="${echapper(nom)}" loading="lazy" width="600" height="200">
+        <div class="infos">
+          <span class="nom">${echapper(nom)}</span>
+          <span class="usd">${usd}$</span>
+          <span class="pi">${fmtPi(usd)} Pi GCV</span>
+          <div class="actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener"
+               href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Bonjour Genesis, je veux commander : ${nom} (${usd}$)`)}">Commander</a>
+            <button class="btn btn-clair" type="button" data-pay="${echapper(nom)}" data-usd="${usd}">Payer en Pi</button>
+          </div>
+        </div>
+      </article>`).join("");
+  });
+  $("grille").innerHTML = total ? html : `<p class="vide">Aucun produit trouvé. Essaie un autre mot.</p>`;
+}
+
+/* ============ PI NETWORK ============ */
+let piPret = false;
+let utilisateur = null;
+
+function initialiserPi(){
+  if(typeof Pi === "undefined") return false;
+  if(!piPret){
+    Pi.init({ version:"2.0", sandbox: CONFIG.SANDBOX });
+    piPret = true;
+  }
+  return true;
+}
+
+/* Appelée si un ancien paiement n'a pas été terminé */
+function paiementIncomplet(paiement){
+  if(!CONFIG.BACKEND_URL) return;
+  fetch(CONFIG.BACKEND_URL + "/api/pi/incomplet", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ paiement })
+  }).catch(() => {});
+}
+
+function connecterPi(){
+  if(!initialiserPi()){
+    afficher("Ouvre cette page dans Pi Browser pour te connecter avec Pi.", "erreur");
+    return;
+  }
+  const bouton = $("btn-connexion");
+  bouton.disabled = true;
+  afficher("Connexion en cours...");
+  Pi.authenticate(["username","payments"], paiementIncomplet)
+    .then(auth => {
+      utilisateur = auth.user;
+      $("statut").textContent = "Connecté : " + auth.user.username;
+      bouton.textContent = "Connecté ✔";
+      afficher("Bienvenue " + auth.user.username + " !", "ok");
+    })
+    .catch(e => {
+      bouton.disabled = false;
+      afficher("Connexion impossible : " + (e && e.message ? e.message : "erreur inconnue"), "erreur");
+    });
+}
+
+function payerEnPi(nom, usd){
+  if(!initialiserPi()){
+    afficher("Le paiement en Pi fonctionne uniquement dans Pi Browser.", "erreur");
+    return;
+  }
+  if(!utilisateur){
+    afficher("Connecte-toi d'abord avec Pi, puis recommence.", "erreur");
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if(!CONFIG.BACKEND_URL){
+    afficher("Paiement Pi pas encore actif : il faut brancher ton serveur (BACKEND_URL). Utilise WhatsApp en attendant.", "erreur");
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  const montant = Number(enPi(usd).toFixed(5));
+  Pi.createPayment(
+    { amount: montant, memo: "Genesis : " + nom, metadata:{ produit: nom, prix_usd: usd } },
+    {
+      onReadyForServerApproval: paymentId =>
+        fetch(CONFIG.BACKEND_URL + "/api/pi/approuver", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({ paymentId })
+        }),
+      onReadyForServerCompletion: (paymentId, txid) =>
+        fetch(CONFIG.BACKEND_URL + "/api/pi/terminer", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({ paymentId, txid })
+        }).then(() => afficher("Paiement réussi pour : " + nom + ". Merci !", "ok")),
+      onCancel: () => afficher("Paiement annulé.", "erreur"),
+      onError: err => afficher("Erreur de paiement : " + (err && err.message ? err.message : "inconnue"), "erreur")
+    }
+  );
+}
+
+/* ============ ÉVÉNEMENTS ============ */
+$("btn-connexion").addEventListener("click", connecterPi);
+$("btn-guide").addEventListener("click", () =>
+  afficher("Pi Guide arrive bientôt : Wallet, Testnet et Mainnet expliqués pas à pas."));
+$("recherche").addEventListener("input", dessinerProduits);
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest(".cat");
+  if(!b) return;
+  categorieActive = b.dataset.cat;
+  dessinerCategories();
+  dessinerProduits();
+});
+$("grille").addEventListener("click", e => {
+  const b = e.target.closest("[data-pay]");
+  if(b) payerEnPi(b.dataset.pay, Number(b.dataset.usd));
+});
+
+dessinerCategories();
+dessinerProduits();
 </script>
+</body>
 </html>

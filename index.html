@@ -6,7 +6,22 @@
 <title>Genesis - Pi Guide & Delivery | Bukavu</title>
 <meta name="description" content="Boutique et livraison à Bukavu : téléphones, tablettes, accessoires, vêtements et souliers. Paiement en $, FC et Pi GCV.">
 <meta name="theme-color" content="#4c1d95">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Partage (WhatsApp, Facebook...) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Genesis - Pi Guide & Delivery">
+<meta property="og:title" content="Genesis - Pi Guide & Delivery | Bukavu">
+<meta property="og:description" content="Téléphones, mode et accessoires livrés à Bukavu. Paiement en $, FC et Pi GCV.">
+<meta property="og:image" content="IMG-20261212-WA0029.jpg">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Genesis - Pi Guide & Delivery","telephone":"+243895514171","areaServed":"Bukavu","address":{"@type":"PostalAddress","addressLocality":"Bukavu","addressCountry":"CD"},"paymentAccepted":"USD, CDF, Pi GCV"}</script>
+<link rel="icon" href="IMG-20261212-WA0029.jpg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
 <style>
 :root{
   --violet:#7b2ff7; --violet-fonce:#4c1d95; --nuit:#1e0b4b; --lilas:#f3effb;
@@ -113,6 +128,12 @@ footer .wrap{padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bot
 footer strong{color:#fff}
 footer .cop{font-size:.85rem;opacity:.85}
 
+/* ---------- Bandeau BOLDGAIN ---------- */
+.boldgain{text-align:center;background:#000;color:#fff;padding:15px}
+.boldgain h2{margin:0}
+.boldgain p{margin:1em 0}
+.boldgain a{display:inline-block;background:#25d366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:700}
+
 /* ---------- Message d'état ---------- */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);max-width:calc(100% - 32px);background:#1b1530;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
 .toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -132,16 +153,35 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 .det-pi{color:var(--violet);font-weight:700}
 .det-note{font-size:.85rem;color:var(--gris);margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- Améliorations pro ---------- */
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--violet-fonce);padding:10px 16px;z-index:100;border-radius:0 0 10px 0;font-weight:700}
+.skip:focus{left:0}
+.confiance{background:#fff;border-bottom:1px solid var(--bord)}
+.confiance .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-top:14px;padding-bottom:14px}
+@media(min-width:760px){.confiance .wrap{grid-template-columns:repeat(4,1fr)}}
+.conf{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:700}
+.conf>span{font-size:1.6rem}
+.conf small{display:block;font-weight:500;color:var(--gris)}
+#nb-panier{background:var(--violet);color:#fff;border-radius:999px;min-width:22px;padding:0 6px;font-size:.8rem;line-height:22px;text-align:center}
+.ligne{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bord)}
+.ligne b{flex:1;font-size:.92rem}
+.qte{display:flex;align-items:center;gap:8px;font-weight:700}
+.qte button{width:30px;height:30px;border-radius:50%;border:2px solid var(--violet);background:#fff;color:var(--violet);font-weight:800;line-height:1}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem}
+.panier-vide{text-align:center;color:var(--gris);padding:24px 0;margin:0}
+.comment{padding-bottom:6px}
 </style>
 </head>
 <body>
+<a class="skip" href="#produits">Aller aux produits</a>
 
 <!-- ===== Barre du haut ===== -->
 <header class="entete">
   <div class="wrap">
     <a class="marque" href="#haut" aria-label="Genesis, accueil">
       <!-- Le logo doit être dans le même dossier que index.html -->
-      <img src="IMG-20261212-WA0029.jpg" alt="" onerror="this.style.display='none'">
+      <img src="IMG-20261212-WA0029.jpg" alt="" width="42" height="42" onerror="this.style.display='none'">
       <span>Genesis<small>Pi Guide &amp; Delivery</small></span>
     </a>
     <form class="recherche" role="search" id="form-recherche">
@@ -150,6 +190,7 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
     </form>
     <div class="compte">
       <span id="statut">Non connecté</span>
+      <button id="btn-panier" class="btn btn-contour" type="button" aria-label="Ouvrir le panier">🛒 <span id="nb-panier">0</span></button>
       <button id="btn-connexion" class="btn" type="button">Se connecter avec Pi</button>
     </div>
   </div>
@@ -165,7 +206,7 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
         <p>Choisis ton produit, commande sur WhatsApp et paie en dollars, en francs congolais ou en Pi GCV.</p>
         <div class="cta">
           <a class="btn btn-blanc" href="#produits">Voir les produits</a>
-          <a class="btn btn-fantome" target="_blank" rel="noopener" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20je%20souhaite%20passer%20une%20commande.">Commander sur WhatsApp</a>
+          <a class="btn btn-fantome" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20je%20souhaite%20passer%20une%20commande.">Commander sur WhatsApp</a>
         </div>
         <div class="pastilles">
           <span class="pastille">🚚 Livraison à Bukavu</span>
@@ -178,6 +219,16 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
         <p>Apprends à utiliser Pi, le Wallet, le Testnet et le Mainnet.</p>
         <a class="btn btn-blanc btn-bloc" href="#guide">Commencer Pi Guide</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Avantages ===== -->
+  <section class="confiance" aria-label="Nos avantages">
+    <div class="wrap">
+      <div class="conf"><span>🚚</span><div>Livraison à Bukavu<small>Chez toi, simplement</small></div></div>
+      <div class="conf"><span>💵</span><div>Paiement flexible<small>$, FC et Pi GCV</small></div></div>
+      <div class="conf"><span>💬</span><div>Support WhatsApp<small>Réponse directe</small></div></div>
+      <div class="conf"><span>🛒</span><div>Panier intelligent<small>Commande groupée en 1 clic</small></div></div>
     </div>
   </section>
 
@@ -196,6 +247,13 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
           <h2 id="t-prod">Nos produits</h2>
           <span id="compteur"></span>
         </div>
+        <select class="tri" id="prix-max" aria-label="Filtrer par prix">
+          <option value="0">Tous les prix</option>
+          <option value="30">Jusqu'à 30$</option>
+          <option value="100">Jusqu'à 100$</option>
+          <option value="300">Jusqu'à 300$</option>
+          <option value="600">Jusqu'à 600$</option>
+        </select>
         <select class="tri" id="tri" aria-label="Trier les produits">
           <option value="defaut">Trier : par défaut</option>
           <option value="asc">Prix croissant</option>
@@ -203,6 +261,18 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
         </select>
       </div>
       <div class="grille" id="grille" aria-live="polite"></div>
+      <noscript><p class="vide">Active JavaScript pour voir les produits, ou écris-nous sur WhatsApp au +243 895 514 171.</p></noscript>
+    </section>
+
+    <!-- ===== Comment commander ===== -->
+    <section class="section comment" aria-labelledby="t-comment">
+      <h2 id="t-comment">Comment commander ?</h2>
+      <div class="etapes">
+        <div class="etape">1. Choisis ton produit</div>
+        <div class="etape">2. Ajoute-le au panier ou commande sur WhatsApp</div>
+        <div class="etape">3. Paie en $, FC ou Pi GCV</div>
+        <div class="etape">4. Reçois ta livraison à Bukavu</div>
+      </div>
     </section>
 
     <!-- ===== Pi Guide ===== -->
@@ -229,7 +299,14 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
   </div>
 </footer>
 
-<a class="btn btn-wa flottant" target="_blank" rel="noopener" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." aria-label="Écrire sur WhatsApp">💬 WhatsApp</a>
+<!-- ===== Bandeau BOLDGAIN ===== -->
+<aside class="boldgain" aria-label="Nouveauté BOLDGAIN">
+  <h2>🔥 NOUVEAU PRODUIT 🔥</h2>
+  <p>Vestes &amp; Chaussures - Bukavu</p>
+  <a href="boutique.html">VOIR LES NOUVEAUTÉS →</a>
+</aside>
+
+<a class="btn btn-wa flottant" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." aria-label="Écrire sur WhatsApp">💬 WhatsApp</a>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -241,13 +318,29 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
     <div class="det-prix" id="det-prix"></div>
     <div class="det-pi" id="det-pi"></div>
     <p class="det-note">Prix en dollars. Paiement possible en $, FC ou Pi GCV, à confirmer sur WhatsApp.</p>
-    <a class="btn btn-wa btn-bloc" id="det-wa" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <a class="btn btn-wa btn-bloc" id="det-wa" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a>
+    <button class="btn btn-bloc" id="det-ajout" type="button">🛒 Ajouter au panier</button>
     <button class="btn btn-bloc" id="det-pay" type="button">Payer en Pi</button>
     <button class="btn btn-contour btn-bloc" id="det-fermer" type="button">Fermer</button>
   </div>
 </dialog>
 
+<!-- ===== Panier ===== -->
+<dialog id="panier" aria-labelledby="t-panier">
+  <div class="det-corps">
+    <h3 id="t-panier">🛒 Mon panier</h3>
+    <div id="lignes"></div>
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <p class="det-note" id="total-pi"></p>
+    <a class="btn btn-wa btn-bloc" id="panier-wa" target="_blank" rel="noopener noreferrer">Commander tout sur WhatsApp</a>
+    <button class="btn btn-contour btn-bloc" id="panier-vider" type="button">Vider le panier</button>
+    <button class="btn btn-contour btn-bloc" id="panier-fermer" type="button">Fermer</button>
+  </div>
+</dialog>
+
 <script>
+"use strict";
+
 /* ================== CONFIGURATION ================== */
 const CONFIG = {
   SANDBOX: true,                 // true = test. Mettre false pour le Mainnet.
@@ -260,61 +353,70 @@ const CONFIG = {
 
 /* ================== PRODUITS ==================
    [nom, prix en $, photo]
-   photo = identifiant Unsplash  OU  nom d'un fichier de ton dossier images/ (ex: "a06.jpg")  */
-const U = "https://images.unsplash.com/photo-";
+   photo = identifiant Unsplash  OU  nom d'un fichier de ton dossier images/ (ex: "a06.jpg")
+   Si ta photo locale est absente, la photo Unsplash est affichée automatiquement. */
+const UNSPLASH = "https://images.unsplash.com/photo-";
+const PHOTO_DEFAUT = "1592750475338-74b7b21085ab";
+
+const SAM_A = "1610945415295-d9bbf067e59c", SAM_B = "1610945265064-0e34e5519bbf";
+const IPH15 = "1695048133142-1a20484d2569", TABLETTE = "1544244015-0df4b3ffc6b0";
+const USB = "1618410320928-25228d811631", COQUE = "1601593346740-925612772716";
+const JUPE = "1594633312681-425c7b97ccd1", BASKETS = "1549298916-b41d501d3772";
+const TALONS = "1543163521-1bf539c55dd2";
+
 const CATEGORIES = [
-  { id:"entree",  nom:"Entrée de gamme",  ico:"📱", items:[
-    ["Samsung Galaxy A06",130,"1610945415295-d9bbf067e59c"],
+  { id:"entree", nom:"Entrée de gamme", ico:"📱", items:[
+    ["Samsung Galaxy A06",130,SAM_A],
     ["Infinix GT 30 Pro",150,"1598327105666-5b89351aff97"],
-    ["Samsung Galaxy A16",185,"1610945265064-0e34e5519bbf"],
+    ["Samsung Galaxy A16",185,SAM_B],
     ["Infinix Hot 60i",220,"1511707171634-5f897ff02aa9"],
-    ["Samsung Galaxy A17",220,"1610945415295-d9bbf067e59c"],
-    ["iPhone XR",235,"1592750475338-74b7b21085ab"]]},
-  { id:"milieu",  nom:"Milieu de gamme",  ico:"📲", items:[
-    ["iPhone 14",250,"1592750475338-74b7b21085ab"],
-    ["Samsung Galaxy A26 5G",270,"1610945265064-0e34e5519bbf"],
-    ["Tecno Spark 40 Pro+",280,"1598327105666-5b89351aff97"],
-    ["iPhone 11 Pro",280,"1592750475338-74b7b21085ab"],
-    ["iPhone 15",300,"1592750475338-74b7b21085ab"],
-    ["iPhone 12 mini",350,"1592750475338-74b7b21085ab"],
-    ["iPhone 16",370,"1592750475338-74b7b21085ab"],
-    ["Samsung Galaxy A56 5G",395,"1610945265064-0e34e5519bbf"]]},
-  { id:"haut",    nom:"Haut de gamme",    ico:"👑", items:[
-    ["Samsung S22 Ultra",480,"1610945265064-0e34e5519bbf"],
-    ["Samsung Z Flip5",520,"1610945415295-d9bbf067e59c"],
-    ["Samsung S23 Ultra",600,"1610945265064-0e34e5519bbf"],
-    ["iPhone 15 Pro Max",710,"1592750475338-74b7b21085ab"],
-    ["Samsung S24 Ultra",750,"1610945265064-0e34e5519bbf"],
-    ["Samsung S25 Ultra",1000,"1610945265064-0e34e5519bbf"],
-    ["Samsung Z Fold6",1000,"1610945415295-d9bbf067e59c"]]},
-  { id:"tablettes", nom:"Tablettes",      ico:"🖥️", items:[
-    ["Samsung Tab A9",180,"1544244015-0df4b3ffc6b0"],
-    ["iPad 10ème Génération",350,"1544244015-0df4b3ffc6b0"]]},
-  { id:"access",  nom:"Accessoires",      ico:"🎧", items:[
-    ["Écouteurs Bluetooth",20,"1608156639585-b3a032ef9689"],
-    ["Écouteurs Filaire",8,"1572569511254-d8f925fe2cbb"],
+    ["Samsung Galaxy A17",220,"1605234803895-3974f2a2ee9d"],
+    ["iPhone XR",235,PHOTO_DEFAUT]]},
+  { id:"milieu", nom:"Milieu de gamme", ico:"📲", items:[
+    ["iPhone 14",250,PHOTO_DEFAUT],
+    ["Samsung Galaxy A26 5G",270,SAM_B],
+    ["Tecno Spark 40 Pro+",280,"1601784551446-20c9e07cdbdb"],
+    ["iPhone 11 Pro",280,"1571380401583-72ca834ebf21"],
+    ["iPhone 15",300,IPH15],
+    ["iPhone 12 mini",350,"1607936854279-55e8a4c64888"],
+    ["iPhone 16",370,"1725408073980-ee9d2d1b0f9f"],
+    ["Samsung Galaxy A56 5G",395,SAM_A]]},
+  { id:"haut", nom:"Haut de gamme", ico:"👑", items:[
+    ["Samsung S22 Ultra",480,SAM_B],
+    ["Samsung Z Flip5",520,SAM_A],
+    ["Samsung S23 Ultra",600,SAM_B],
+    ["iPhone 15 Pro Max",710,IPH15],
+    ["Samsung S24 Ultra",750,SAM_B],
+    ["Samsung S25 Ultra",1000,SAM_A],
+    ["Samsung Z Fold6",1000,SAM_A]]},
+  { id:"tablettes", nom:"Tablettes", ico:"🖥️", items:[
+    ["Samsung Tab A9",180,TABLETTE],
+    ["iPad 10ème Génération",350,TABLETTE]]},
+  { id:"access", nom:"Accessoires", ico:"🎧", items:[
+    ["Écouteurs Bluetooth",20,"1590658268037-6bf12165a8df"],
+    ["Écouteurs Filaire",8,"1484704849700-f032a568e944"],
     ["Montre Android",30,"1579586337278-3befd40fd17a"],
     ["Chargeur Rapide",10,"1583863788434-e58a36330cf0"],
-    ["Clé USB 64 Go",12,"1618410320928-25228d811631"],
-    ["Clé USB 128 Go",18,"1618410320928-25228d811631"],
-    ["Pochette / Coque",8,"1601593346740-925612772716"],
-    ["Glace / Vitre Protection",5,"1601593346740-925612772716"]]},
-  { id:"vetements", nom:"Vêtements",      ico:"👕", items:[
+    ["Clé USB 64 Go",12,USB],
+    ["Clé USB 128 Go",18,USB],
+    ["Pochette / Coque",8,COQUE],
+    ["Glace / Vitre Protection",5,COQUE]]},
+  { id:"vetements", nom:"Vêtements", ico:"👕", items:[
     ["Veste Homme Luxe",60,"1594938298603-c8148c4dae35"],
     ["Robe Femme Luxe",75,"1595777457583-95e059d581b8"],
     ["Jean Homme / Femme",25,"1542272604-787c3835535d"],
     ["T-Shirt",12,"1521572163474-6864f9cf17ab"],
-    ["Jupe Dame",20,"1594633312681-425c7b97ccd1"],
+    ["Jupe Dame",20,JUPE],
     ["Chemise Homme",22,"1596755094514-f87e34085b2c"],
-    ["Pantalon Femme",28,"1594633312681-425c7b97ccd1"],
+    ["Pantalon Femme",28,JUPE],
     ["Hoodie / Sweat",30,"1556821840-3a63f95609a7"]]},
-  { id:"souliers", nom:"Souliers",        ico:"👟", items:[
-    ["Baskets Homme",30,"1549298916-b41d501d3772"],
-    ["Talons Dame",35,"1543163521-1bf539c55dd2"],
+  { id:"souliers", nom:"Souliers", ico:"👟", items:[
+    ["Baskets Homme",30,BASKETS],
+    ["Talons Dame",35,TALONS],
     ["Chaussures Cuir Homme",45,"1614252235316-8c857d38b5d4"],
     ["Sandales Homme / Dame",15,"1603487742131-4160ec999306"],
-    ["Sneakers Dame",28,"1549298916-b41d501d3772"],
-    ["Bottes Dame",50,"1543163521-1bf539c55dd2"]]}
+    ["Sneakers Dame",28,BASKETS],
+    ["Bottes Dame",50,TALONS]]}
 ];
 
 /* Liste à plat : un identifiant par produit */
@@ -327,115 +429,26 @@ const $ = id => document.getElementById(id);
 const enPi = usd => usd / CONFIG.PRIX_1_PI_GCV_EN_USD;
 const fmtPi = usd => enPi(usd).toFixed(5);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const estFichier = photo => /\.(jpe?g|png|webp|avif)$/i.test(photo);
 
-/* ================== ILLUSTRATIONS DES PRODUITS (dessinées en SVG) ================== */
-function typeProduit(nom){
-  const n = nom.toLowerCase();
-  if(/flip/.test(n)) return "flip";
-  if(/fold/.test(n)) return "fold";
-  if(/ipad|\btab\b/.test(n)) return "tablette";
-  if(/ultra/.test(n)) return "ultra";
-  if(/iphone/.test(n)) return /(15|16)/.test(n) ? "iphone-ile" : "iphone-encoche";
-  if(/samsung|galaxy|infinix|tecno/.test(n)) return "android";
-  if(/bluetooth/.test(n)) return "oreillettes";
-  if(/filaire/.test(n)) return "filaire";
-  if(/montre/.test(n)) return "montre";
-  if(/chargeur/.test(n)) return "chargeur";
-  if(/usb/.test(n)) return "usb";
-  if(/pochette|coque/.test(n)) return "coque";
-  if(/glace|vitre/.test(n)) return "protection";
-  if(/veste/.test(n)) return "veste";
-  if(/robe/.test(n)) return "robe";
-  if(/jean/.test(n)) return "jean";
-  if(/t-shirt/.test(n)) return "tshirt";
-  if(/jupe/.test(n)) return "jupe";
-  if(/chemise/.test(n)) return "chemise";
-  if(/pantalon/.test(n)) return "pantalon";
-  if(/hoodie|sweat/.test(n)) return "hoodie";
-  if(/baskets|sneakers/.test(n)) return "baskets";
-  if(/talons/.test(n)) return "talons";
-  if(/cuir/.test(n)) return "cuir";
-  if(/sandales/.test(n)) return "sandales";
-  if(/bottes/.test(n)) return "bottes";
-  return "boite";
-}
-function teinte(nom, liste){
-  let h = 0;
-  for(const c of nom) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return liste[h % liste.length];
-}
-function assombrir(hex, k){
-  const v = [1,3,5].map(i => Math.max(0, Math.round(parseInt(hex.substr(i,2),16) * k)));
-  return "#" + v.map(x => x.toString(16).padStart(2,"0")).join("");
-}
-const FONDS = { tel:["#e9e2fb","#f8f5ff"], acc:["#dcecff","#f4f9ff"], mode:["#fde7ee","#fff8f2"], pied:["#e2f5e9","#f7fcf9"] };
-const TEL = '<rect x="0" y="0" width="1" height="1" fill="none"/>';
-
-function dessinProduit(nom, type){
-  const T = ["#1f2937","#1e3a8a","#3b0764","#064e3b","#7c2d12","#111827"];
-  const TI = ["#2c2c30","#e6dfd2","#c9d3e2","#3d4a5c"];
-  const MODE = ["#7b2ff7","#111827","#b91c1c","#0369a1","#15803d","#be185d"];
-  const c = teinte(nom, T), ci = teinte(nom, TI), cm = teinte(nom, MODE);
-  const ombre = (cx,cy,rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="9" fill="#000" opacity=".12"/>`;
-  const heure = '<text x="200" y="150" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Arial,sans-serif">12:30</text>';
-  const barre = '<rect x="176" y="312" width="48" height="4" rx="2" fill="#fff" opacity=".75"/>';
-  const tel = (couleur, camera, rx, lat) => `<rect x="138" y="50" width="124" height="280" rx="${rx}" fill="${couleur}"/><rect x="144" y="56" width="112" height="268" rx="${rx-5}" fill="url(#ec)"/>${camera}${heure}${barre}${lat||""}<rect x="262" y="120" width="3" height="42" rx="1.5" fill="${couleur}"/>`;
-  let fond = "tel", g = "";
-  switch(type){
-    case "iphone-ile": g = ombre(200,345,70) + tel(ci, '<rect x="180" y="64" width="40" height="11" rx="5.5" fill="#000"/>', 26); break;
-    case "iphone-encoche": g = ombre(200,345,70) + tel(c, `<path d="M172 56 h56 v6 a9 9 0 0 1 -9 9 h-38 a9 9 0 0 1 -9 -9z" fill="${c}"/>`, 26); break;
-    case "android": g = ombre(200,345,70) + tel(c, '<circle cx="200" cy="68" r="5" fill="#000"/>', 20); break;
-    case "ultra": g = ombre(200,345,70) + tel(ci === "#e6dfd2" ? "#2c2c30" : ci, '<circle cx="200" cy="68" r="4.5" fill="#000"/>', 10, '<rect x="214" y="326" width="26" height="3" rx="1.5" fill="#9ca3af"/>'); break;
-    case "flip": g = ombre(200,352,60) + `<rect x="150" y="40" width="100" height="300" rx="24" fill="${c}"/><rect x="155" y="45" width="90" height="290" rx="20" fill="url(#ec)"/><line x1="155" y1="192" x2="245" y2="192" stroke="#000" stroke-opacity=".28" stroke-width="3"/><circle cx="200" cy="60" r="4.5" fill="#000"/><text x="200" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Arial">12:30</text>`; break;
-    case "fold": g = ombre(200,335,100) + `<rect x="78" y="70" width="244" height="250" rx="16" fill="${c}"/><rect x="84" y="76" width="232" height="238" rx="11" fill="url(#ec)"/><line x1="200" y1="76" x2="200" y2="314" stroke="#000" stroke-opacity=".25" stroke-width="3"/><circle cx="296" cy="92" r="4.5" fill="#000"/>`; break;
-    case "tablette": g = ombre(200,318,120) + `<rect x="66" y="96" width="268" height="208" rx="22" fill="${/ipad/i.test(nom) ? "#cfd3da" : "#2b2f38"}"/><rect x="78" y="108" width="244" height="184" rx="10" fill="url(#ec)"/><circle cx="200" cy="102" r="2.6" fill="#000" opacity=".7"/><text x="200" y="215" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arial">12:30</text>`; break;
-    case "oreillettes": fond = "acc"; g = ombre(200,312,90) + `<rect x="128" y="190" width="144" height="112" rx="44" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><line x1="128" y1="224" x2="272" y2="224" stroke="#cbd5e1" stroke-width="3"/><circle cx="200" cy="262" r="6" fill="#22c55e"/>` + [160,240].map(x => `<ellipse cx="${x}" cy="100" rx="24" ry="28" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="${x-6}" y="118" width="12" height="62" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>`).join(""); break;
-    case "filaire": fond = "acc"; g = `<path d="M128 124 C110 250 180 290 200 300 C220 290 290 250 272 124" fill="none" stroke="#374151" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="108" r="20" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><circle cx="272" cy="108" r="20" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="192" y="298" width="16" height="46" rx="5" fill="#9ca3af"/><rect x="196" y="340" width="8" height="24" rx="3" fill="#cbd5e1"/>`; break;
-    case "montre": fond = "acc"; g = `<rect x="162" y="30" width="76" height="110" rx="16" fill="#374151"/><rect x="162" y="260" width="76" height="110" rx="16" fill="#374151"/><rect x="282" y="188" width="10" height="26" rx="4" fill="#6b7280"/><circle cx="200" cy="200" r="86" fill="#111827"/><circle cx="200" cy="200" r="74" fill="#0f172a" stroke="#475569" stroke-width="2"/><line x1="200" y1="200" x2="200" y2="148" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="200" x2="236" y2="214" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="200" r="5" fill="#f59e0b"/>` + [0,90,180,270].map(a => `<rect x="198" y="132" width="4" height="9" fill="#94a3b8" transform="rotate(${a} 200 200)"/>`).join(""); break;
-    case "chargeur": fond = "acc"; g = ombre(200,360,90) + `<rect x="172" y="46" width="10" height="36" fill="#9ca3af"/><rect x="218" y="46" width="10" height="36" fill="#9ca3af"/><rect x="146" y="80" width="108" height="130" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><path d="M206 104 l-30 44 h20 l-6 38 l32 -48 h-20 z" fill="#f59e0b"/><rect x="178" y="198" width="44" height="12" rx="3" fill="#374151"/><path d="M200 210 C200 280 250 290 280 310 S330 340 320 360" fill="none" stroke="#374151" stroke-width="8" stroke-linecap="round"/>`; break;
-    case "usb": { fond = "acc"; const go = (nom.match(/(\d+)\s*go/i) || [,""])[1]; g = ombre(200,250,120) + `<rect x="236" y="165" width="68" height="46" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3"/><rect x="250" y="180" width="10" height="16" fill="#64748b"/><rect x="274" y="180" width="10" height="16" fill="#64748b"/><rect x="92" y="150" width="152" height="76" rx="16" fill="#1f2937"/><circle cx="116" cy="188" r="8" fill="#e2e8f0"/><text x="176" y="198" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Arial">${go} GB</text>`; break; }
-    case "coque": g = ombre(200,345,70) + `<rect x="138" y="50" width="124" height="280" rx="26" fill="${cm}"/><rect x="148" y="60" width="52" height="56" rx="14" fill="#0f0a24"/><circle cx="165" cy="78" r="10" fill="#334155"/><circle cx="165" cy="78" r="4" fill="#94a3b8"/><circle cx="184" cy="98" r="10" fill="#334155"/><circle cx="184" cy="98" r="4" fill="#94a3b8"/><circle cx="200" cy="215" r="20" fill="#fff" opacity=".25"/>`; break;
-    case "protection": g = ombre(200,345,70) + tel(c, '<circle cx="200" cy="68" r="5" fill="#000"/>', 20) + `<polygon points="144,56 214,56 144,170" fill="#fff" opacity=".32"/><circle cx="262" cy="316" r="30" fill="#16a34a"/><path d="M248 316 l10 10 l19 -22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; break;
-    case "tshirt": fond = "mode"; g = ombre(200,340,100) + `<path d="M140 80 L92 104 L64 160 L104 182 L122 152 L122 310 L278 310 L278 152 L296 182 L336 160 L308 104 L260 80 Q200 122 140 80Z" fill="${cm}"/><path d="M140 80 Q200 122 260 80" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"/>`; break;
-    case "chemise": fond = "mode"; g = ombre(200,340,100) + `<path d="M140 80 L88 104 L62 250 L100 258 L122 160 L122 312 L278 312 L278 160 L300 258 L338 250 L312 104 L260 80 L200 130Z" fill="#e0ecff" stroke="#9db8e6" stroke-width="3"/><path d="M140 80 L200 130 L172 140 L150 96Z M260 80 L200 130 L228 140 L250 96Z" fill="#fff" stroke="#9db8e6" stroke-width="3"/><line x1="200" y1="130" x2="200" y2="312" stroke="#9db8e6" stroke-width="3"/>` + [160,200,240,280].map(y => `<circle cx="206" cy="${y}" r="3.5" fill="#6b8cc4"/>`).join(""); break;
-    case "hoodie": fond = "mode"; g = ombre(200,345,105) + `<path d="M150 90 L90 112 L62 270 L102 278 L124 170 L124 318 L276 318 L276 170 L298 278 L338 270 L310 112 L250 90Z" fill="${cm}"/><path d="M150 90 Q200 10 250 90 Q200 134 150 90Z" fill="${assombrir(cm,.78)}"/><path d="M168 92 Q200 52 232 92 Q200 118 168 92Z" fill="#000" opacity=".35"/><path d="M146 250 H254 L270 300 H130Z" fill="${assombrir(cm,.85)}"/><line x1="188" y1="118" x2="186" y2="170" stroke="#fff" stroke-width="3"/><line x1="212" y1="118" x2="214" y2="170" stroke="#fff" stroke-width="3"/>`; break;
-    case "veste": fond = "mode"; g = ombre(200,345,105) + `<path d="M150 78 L98 100 L66 276 L108 284 L128 160 L128 326 L272 326 L272 160 L292 284 L334 276 L302 100 L250 78 L200 118Z" fill="${cm === "#7b2ff7" ? "#111827" : cm}"/><path d="M150 78 L200 170 L200 118Z M250 78 L200 170 L200 118Z" fill="#fff" opacity=".2"/><line x1="200" y1="118" x2="200" y2="326" stroke="#e5e7eb" stroke-width="3" stroke-dasharray="5 4"/><rect x="142" y="240" width="40" height="8" rx="3" fill="#000" opacity=".3"/><rect x="218" y="240" width="40" height="8" rx="3" fill="#000" opacity=".3"/>`; break;
-    case "robe": fond = "mode"; g = ombre(200,356,100) + `<path d="M168 40 L184 40 Q200 76 216 40 L232 40 L246 150 L322 336 Q200 366 78 336 L154 150Z" fill="${cm}"/><path d="M154 150 L246 150 L250 168 L150 168Z" fill="#000" opacity=".22"/><path d="M130 300 Q200 322 270 300" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>`; break;
-    case "jupe": fond = "mode"; g = ombre(200,336,110) + `<path d="M148 100 H252 L330 310 Q200 340 70 310Z" fill="${cm}"/><rect x="148" y="94" width="104" height="18" rx="4" fill="${assombrir(cm,.7)}"/><path d="M180 112 L150 316 M220 112 L250 316 M200 112 V322" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/>`; break;
-    case "jean": fond = "mode"; g = ombre(200,344,90) + `<path d="M136 56 H264 L280 336 H214 L200 160 L186 336 H120Z" fill="#3b6ea5"/><rect x="136" y="56" width="128" height="20" fill="#2f5887"/><path d="M200 76 V160" stroke="#9cc0e6" stroke-width="2" stroke-dasharray="4 3"/><path d="M144 84 Q160 120 188 100 M256 84 Q240 120 212 100" fill="none" stroke="#d9a441" stroke-width="2.5"/>`; break;
-    case "pantalon": fond = "mode"; g = ombre(200,344,90) + `<path d="M136 56 H264 L280 336 H214 L200 160 L186 336 H120Z" fill="#1f2937"/><rect x="136" y="56" width="128" height="20" fill="#111827"/><line x1="200" y1="76" x2="200" y2="160" stroke="#4b5563" stroke-width="2"/><line x1="156" y1="170" x2="150" y2="330" stroke="#4b5563" stroke-width="2"/><line x1="244" y1="170" x2="250" y2="330" stroke="#4b5563" stroke-width="2"/>`; break;
-    case "baskets": fond = "pied"; g = ombre(200,300,140) + `<path d="M62 250 V196 Q62 184 78 182 L128 174 Q160 140 196 182 L262 196 Q344 204 344 252 Q344 268 326 268 H82 Q62 268 62 250Z" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><path d="M62 252 H344 V268 Q344 280 326 280 H82 Q62 280 62 262Z" fill="${cm}"/><path d="M150 168 L176 196 M170 160 L196 188 M190 160 L214 186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><path d="M230 214 Q290 214 330 238" stroke="${cm}" stroke-width="10" fill="none" stroke-linecap="round"/>`; break;
-    case "talons": fond = "pied"; g = ombre(200,312,140) + `<path d="M70 118 Q74 96 94 104 L150 190 Q250 214 336 184 Q352 182 350 198 Q330 248 232 256 Q150 262 112 238Z" fill="${cm === "#7b2ff7" ? "#b91c1c" : cm}"/><path d="M104 232 L82 292 L94 294 L130 244Z" fill="#111827"/><path d="M112 238 Q150 262 232 256" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="5"/>`; break;
-    case "cuir": fond = "pied"; g = ombre(200,300,140) + `<path d="M62 250 V200 Q62 188 80 186 L128 182 Q160 160 196 190 L270 204 Q346 214 346 250 Q346 266 328 266 H82 Q62 266 62 250Z" fill="#5b3a1e"/><rect x="62" y="260" width="284" height="18" rx="6" fill="#2b1a0b"/><path d="M146 176 L172 202 M166 168 L192 196 M186 168 L210 194" stroke="#e8d3b5" stroke-width="4" stroke-linecap="round"/><path d="M250 214 Q312 222 340 244" stroke="#7c5230" stroke-width="5" fill="none"/>`; break;
-    case "sandales": fond = "pied"; g = ombre(200,296,140) + `<path d="M60 262 Q60 230 110 224 L300 214 Q350 214 350 250 Q350 276 300 278 L100 282 Q60 284 60 262Z" fill="#8b5a2b"/><path d="M130 226 Q150 160 196 218 M220 220 Q250 150 288 214" fill="none" stroke="#c28a4f" stroke-width="16" stroke-linecap="round"/><path d="M110 286 H310" stroke="#3a2412" stroke-width="8" stroke-linecap="round"/>`; break;
-    case "bottes": fond = "pied"; g = ombre(200,338,120) + `<path d="M142 50 H222 L226 196 Q330 202 338 262 V292 H128 L132 270Z" fill="#3b2a20"/><rect x="128" y="286" width="212" height="22" rx="6" fill="#1a110c"/><path d="M142 50 H222" stroke="#6b4a36" stroke-width="12" stroke-linecap="round"/><path d="M150 120 H220 M152 160 H222" stroke="#000" stroke-opacity=".25" stroke-width="3"/>`; break;
-    default: fond = "acc"; g = `<rect x="110" y="120" width="180" height="150" rx="14" fill="#c8a06a"/><rect x="110" y="120" width="180" height="40" rx="14" fill="#b88c54"/>`;
-  }
-  const [a, b] = FONDS[fond];
-  const defs = `<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="ec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${defs}<rect width="400" height="400" fill="url(#f)"/>${g}</svg>`;
-}
-function illustration(nom){
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(dessinProduit(nom, typeProduit(nom)));
-}
-
-/* Nom de fichier automatique : "Samsung Galaxy A06" -> images/samsung-galaxy-a06.jpg */
+/* "Samsung Galaxy A06" -> "samsung-galaxy-a06" */
 function slug(nom){
-  return nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
-/* Ta photo (images/nom.jpg) si elle existe, sinon l'illustration du produit */
+/* Photo de secours (Unsplash) */
+function photoSecours(p){
+  return UNSPLASH + (estFichier(p.photo) ? PHOTO_DEFAUT : p.photo) + "?w=600";
+}
+/* Ta photo (images/nom.jpg) si elle existe, sinon la photo de secours */
 function photoInitiale(p){
-  if(/\.(jpe?g|png|webp|avif)$/i.test(p.photo)) return CONFIG.DOSSIER_PHOTOS + p.photo;
-  return CONFIG.PHOTOS_LOCALES ? CONFIG.DOSSIER_PHOTOS + slug(p.nom) + ".jpg" : illustration(p.nom);
-}
-function attrsPhoto(p){
-  return `src="${esc(photoInitiale(p))}" data-pid="${p.id}"`;
+  if(estFichier(p.photo)) return CONFIG.DOSSIER_PHOTOS + p.photo;
+  return CONFIG.PHOTOS_LOCALES ? CONFIG.DOSSIER_PHOTOS + slug(p.nom) + ".jpg" : photoSecours(p);
 }
 document.addEventListener("error", e => {
   const img = e.target;
   if(img.tagName !== "IMG" || img.dataset.pid === undefined || img.dataset.secours) return;
   img.dataset.secours = "1";
-  img.src = illustration(PRODUITS[Number(img.dataset.pid)].nom);
+  img.src = photoSecours(PRODUITS[Number(img.dataset.pid)]);
 }, true);
 
 let minuteur;
@@ -460,6 +473,8 @@ function dessinerTuiles(){
 function dessinerProduits(){
   const q = $("recherche").value.trim().toLowerCase();
   let liste = PRODUITS.filter(p => (catActive==="tout" || p.cat===catActive) && p.nom.toLowerCase().includes(q));
+  const max = Number($("prix-max").value);
+  if(max) liste = liste.filter(p => p.usd <= max);
   const tri = $("tri").value;
   if(tri==="asc")  liste = liste.slice().sort((a,b) => a.usd - b.usd);
   if(tri==="desc") liste = liste.slice().sort((a,b) => b.usd - a.usd);
@@ -468,7 +483,7 @@ function dessinerProduits(){
   $("grille").innerHTML = liste.length ? liste.map(p => `
     <article class="produit">
       <button class="photo" type="button" data-detail="${p.id}" aria-label="Voir les détails : ${esc(p.nom)}">
-        <img ${attrsPhoto(p)} alt="${esc(p.nom)}" loading="lazy" decoding="async">
+        <img src="${esc(photoInitiale(p))}" data-pid="${p.id}" alt="${esc(p.nom)}" width="400" height="400" loading="lazy" decoding="async">
         <span class="etiquette">${esc(p.catNom)}</span>
       </button>
       <div class="corps">
@@ -476,7 +491,8 @@ function dessinerProduits(){
         <span class="prix">${p.usd}$</span>
         <span class="prix-pi">${fmtPi(p.usd)} Pi GCV</span>
         <div class="rangee">
-          <a class="btn btn-wa" target="_blank" rel="noopener" href="${lienWA(p.nom + " (" + p.usd + "$)")}">Commander</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${lienWA(p.nom + " (" + p.usd + "$)")}">Commander</a>
+          <button class="btn btn-contour" type="button" data-ajout="${p.id}">🛒 Ajouter au panier</button>
         </div>
       </div>
     </article>`).join("") : `<p class="vide">Aucun produit trouvé. Essaie un autre mot ou une autre catégorie.</p>`;
@@ -508,11 +524,14 @@ function initialiserPi(){
   if(!piPret){ Pi.init({ version:"2.0", sandbox: CONFIG.SANDBOX }); piPret = true; }
   return true;
 }
+function envoyerAuServeur(chemin, donnees){
+  return fetch(CONFIG.BACKEND_URL + chemin, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(donnees)
+  });
+}
 function paiementIncomplet(paiement){
   if(!CONFIG.BACKEND_URL) return;
-  fetch(CONFIG.BACKEND_URL + "/api/pi/incomplet", {
-    method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ paiement })
-  }).catch(() => {});
+  envoyerAuServeur("/api/pi/incomplet", { paiement }).catch(() => {});
 }
 function connecterPi(){
   if(!initialiserPi()){ message("Ouvre cette page dans Pi Browser pour te connecter avec Pi.", "erreur"); return; }
@@ -539,10 +558,8 @@ function payerEnPi(p){
   Pi.createPayment(
     { amount: Number(enPi(p.usd).toFixed(5)), memo: "Genesis : " + p.nom, metadata:{ produit: p.nom, prix_usd: p.usd } },
     {
-      onReadyForServerApproval: paymentId => fetch(CONFIG.BACKEND_URL + "/api/pi/approuver", {
-        method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ paymentId }) }),
-      onReadyForServerCompletion: (paymentId, txid) => fetch(CONFIG.BACKEND_URL + "/api/pi/terminer", {
-        method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ paymentId, txid }) })
+      onReadyForServerApproval: paymentId => envoyerAuServeur("/api/pi/approuver", { paymentId }),
+      onReadyForServerCompletion: (paymentId, txid) => envoyerAuServeur("/api/pi/terminer", { paymentId, txid })
         .then(() => message("Paiement réussi : " + p.nom + ". Merci !", "ok")),
       onCancel: () => message("Paiement annulé.", "erreur"),
       onError: err => message("Erreur de paiement : " + (err && err.message ? err.message : "inconnue"), "erreur")
@@ -550,7 +567,62 @@ function payerEnPi(p){
   );
 }
 
+/* ================== PANIER ================== */
+const CLE_PANIER = "genesis_panier";
+let panier = {};
+try{ panier = JSON.parse(localStorage.getItem(CLE_PANIER)) || {}; }catch(e){ panier = {}; }
+Object.keys(panier).forEach(id => { if(!PRODUITS[id] || !(panier[id] > 0)) delete panier[id]; });
+
+function majPanier(){
+  try{ localStorage.setItem(CLE_PANIER, JSON.stringify(panier)); }catch(e){}
+  const ids = Object.keys(panier);
+  const total = ids.reduce((t, id) => t + PRODUITS[id].usd * panier[id], 0);
+  $("nb-panier").textContent = ids.reduce((n, id) => n + panier[id], 0);
+  $("lignes").innerHTML = ids.length ? ids.map(id => `
+    <div class="ligne"><b>${esc(PRODUITS[id].nom)}<br><small>${PRODUITS[id].usd}$</small></b>
+      <span class="qte"><button type="button" data-q="${id}:-1" aria-label="Retirer un">−</button>${panier[id]}<button type="button" data-q="${id}:1" aria-label="Ajouter un">+</button></span>
+    </div>`).join("") : `<p class="panier-vide">Ton panier est vide.</p>`;
+  $("total").textContent = total + "$";
+  $("total-pi").textContent = "≈ " + fmtPi(total) + " Pi GCV. Paiement à confirmer sur WhatsApp.";
+  const lignes = ids.map(id => "- " + panier[id] + " x " + PRODUITS[id].nom + " (" + PRODUITS[id].usd + "$)").join("\n");
+  $("panier-wa").href = lienWA("\n" + lignes + "\nTotal : " + total + "$");
+  $("panier-wa").style.display = ids.length ? "" : "none";
+  $("panier-vider").style.display = ids.length ? "" : "none";
+}
+function ajouterAuPanier(id){
+  const p = PRODUITS[id];
+  if(!p) return;
+  panier[id] = (panier[id] || 0) + 1;
+  majPanier();
+  message(p.nom + " ajouté au panier", "ok");
+}
+
+/* ================== DONNÉES STRUCTURÉES (Google) ================== */
+(function(){
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify({ "@context":"https://schema.org", "@type":"ItemList",
+    itemListElement: PRODUITS.map((p, i) => ({ "@type":"ListItem", position:i + 1, item:{
+      "@type":"Product", name:p.nom, category:p.catNom, image:photoSecours(p),
+      offers:{ "@type":"Offer", price:p.usd, priceCurrency:"USD" } } })) });
+  document.head.appendChild(s);
+})();
+
 /* ================== ÉVÉNEMENTS ================== */
+$("btn-panier").addEventListener("click", () => $("panier").showModal());
+$("panier-fermer").addEventListener("click", () => $("panier").close());
+$("panier").addEventListener("click", e => { if(e.target === $("panier")) $("panier").close(); });
+$("panier-vider").addEventListener("click", () => { panier = {}; majPanier(); });
+$("lignes").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]");
+  if(!b) return;
+  const [id, d] = b.dataset.q.split(":");
+  panier[id] = (panier[id] || 0) + Number(d);
+  if(panier[id] <= 0) delete panier[id];
+  majPanier();
+});
+$("det-ajout").addEventListener("click", () => { if(produitOuvert) ajouterAuPanier(produitOuvert.id); });
+$("prix-max").addEventListener("change", dessinerProduits);
 $("btn-connexion").addEventListener("click", connecterPi);
 $("form-recherche").addEventListener("submit", e => { e.preventDefault(); dessinerProduits(); $("produits").scrollIntoView(); });
 $("recherche").addEventListener("input", dessinerProduits);
@@ -564,6 +636,8 @@ $("tuiles").addEventListener("click", e => {
   $("produits").scrollIntoView();
 });
 $("grille").addEventListener("click", e => {
+  const a = e.target.closest("[data-ajout]");
+  if(a){ ajouterAuPanier(Number(a.dataset.ajout)); return; }
   const b = e.target.closest("[data-detail]");
   if(b) ouvrirDetail(Number(b.dataset.detail));
 });
@@ -573,62 +647,10 @@ $("det-pay").addEventListener("click", () => {
 $("det-fermer").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("click", e => { if(e.target === $("detail")) $("detail").close(); });
 
-dessinerTuiles();// === VRAIES PHOTOS - écrase les dessins ===
-function illustration(nom){
-  const MAP = {
-    "Samsung Galaxy A06":"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
-    "Infinix GT 30 Pro":"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600",
-    "Samsung Galaxy A16":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",
-    "Infinix Hot 60i":"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
-    "Samsung Galaxy A17":"https://images.unsplash.com/photo-1605234803895-3974f2a2ee9d?w=600",
-    "iPhone XR":"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
-    "iPhone 14":"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
-    "Samsung Galaxy A26 5G":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",
-    "Tecno Spark 40 Pro+":"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600",
-    "iPhone 11 Pro":"https://images.unsplash.com/photo-1571380401583-72ca834ebf21?w=600",
-    "iPhone 15":"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600",
-    "iPhone 12 mini":"https://images.unsplash.com/photo-1607936854279-55e8a4c64888?w=600",
-    "iPhone 16":"https://images.unsplash.com/photo-1725408073980-ee9d2d1b0f9f?w=600",
-    "Samsung Galaxy A56 5G":"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
-    "Samsung S22 Ultra":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",
-    "Samsung Z Flip5":"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
-    "Samsung S23 Ultra":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",
-    "iPhone 15 Pro Max":"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600",
-    "Samsung S24 Ultra":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",
-    "Samsung S25 Ultra":"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
-    "Samsung Z Fold6":"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600",
-    "Samsung Tab A9":"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
-    "iPad 10ème Génération":"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
-    "Écouteurs Bluetooth":"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600",
-    "Écouteurs Filaire":"https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600",
-    "Montre Android":"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600",
-    "Chargeur Rapide":"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600",
-    "Clé USB 64 Go":"https://images.unsplash.com/photo-1618410320928-25228d811631?w=600",
-    "Clé USB 128 Go":"https://images.unsplash.com/photo-1618410320928-25228d811631?w=600",
-    "Pochette / Coque":"https://images.unsplash.com/photo-1601593346740-925612772716?w=600",
-    "Glace / Vitre Protection":"https://images.unsplash.com/photo-1601593346740-925612772716?w=600",
-    "Veste Homme Luxe":"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",
-    "Robe Femme Luxe":"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",
-    "Jean Homme / Femme":"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600",
-    "T-Shirt":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
-    "Jupe Dame":"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600",
-    "Chemise Homme":"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",
-    "Pantalon Femme":"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600",
-    "Hoodie / Sweat":"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
-    "Baskets Homme":"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600",
-    "Talons Dame":"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600",
-    "Chaussures Cuir Homme":"https://images.unsplash.com/photo-1614252235316-8c857d38b5d4?w=600",
-    "Sandales Homme / Dame":"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600",
-    "Sneakers Dame":"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600",
-    "Bottes Dame":"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"
-  };
-  return MAP[nom] || "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600";
-}
+/* ================== DÉMARRAGE ================== */
+majPanier();
+dessinerTuiles();
 dessinerProduits();
-</script><div style="text-align:center;background:#000;color:#fff;padding:15px;">
-<h2 style="margin:0;">🔥 NOUVEAU PRODUIT 🔥</h2>
-<p>Vestes & Chaussures - Bukavu</p>
-<a href="boutique.html" style="display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;">VOIR LES NOUVEAUTÉS →</a>
-</div>
+</script>
 </body>
 </html>

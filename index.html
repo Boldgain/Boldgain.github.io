@@ -219,6 +219,9 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 .pay .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all;background:#fff;border-radius:8px;padding:7px 9px;user-select:all}
 .pay .btn{padding:6px 12px;font-size:.8rem;justify-self:start}
 .pay.bientot{opacity:.7}
+.pay-tete{display:flex;align-items:center;gap:10px}
+.logo-pay{position:relative;width:52px;height:52px;border-radius:12px;background:var(--c,#7b2ff7);display:grid;place-items:center;font-weight:800;font-size:1rem;flex:none;overflow:hidden}
+.logo-pay img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px}
 .pay-choix{display:grid;gap:4px;font-size:.85rem;font-weight:700}
 .pay-choix a{color:var(--violet);text-decoration:underline;font-weight:600}
 </style>
@@ -879,22 +882,38 @@ $("det-fermer").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("click", e => { if(e.target === $("detail")) $("detail").close(); });
 
 /* ================== MOYENS DE PAIEMENT ================== */
+const DOSSIER_LOGOS = "images/paiements/";   // mets ici les vrais logos : airtel-money.png, orange-money.png...
+const EXT_LOGOS = [".png", ".svg", ".jpg", ".webp"];
+/* logo = nom du fichier (sans extension) ; sigle + couleur = affichage de secours si le logo est absent */
 const PAIEMENTS = [
-  { ico:"💵", nom:"Cash à la livraison", info:"Tu paies en main propre au livreur, à Bukavu ou à Goma." },
-  { ico:"π",  nom:"Pi Network (Pi)", info:"Paiement en Pi GCV, à confirmer sur WhatsApp." },
-  { ico:"📱", nom:"Airtel Money", etiquette:"Numéro Airtel Money", compte:"+243983157316" },
-  { ico:"🟠", nom:"Orange Money", etiquette:"Numéro Orange Money", compte:"+243895514171" },
-  { ico:"🟢", nom:"M-Pesa", etiquette:"Numéro M-Pesa", compte:"+243836837108" },
-  { ico:"🏦", nom:"Virement bancaire", bientot:true, info:"Bientôt disponible." },
-  { ico:"🌍", nom:"Western Union", etiquette:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN", info:"MoneyGram : demande les détails sur WhatsApp." },
-  { ico:"₮",  nom:"USDT (TRC20)", etiquette:"Adresse USDT, réseau TRC20 (TRON)", compte:"TSrLePaWj3Hw7BURhko2kv8Ubt1c2DFHVz", info:"Envoie uniquement de l'USDT sur le réseau TRC20." },
-  { ico:"₮",  nom:"USDT (BEP20)", etiquette:"Adresse USDT, réseau BEP20 (BNB Smart Chain)", compte:"0xb92D9b70302F2e40FAaF5FEe8Aab4735456207E1", info:"Envoie uniquement de l'USDT sur le réseau BEP20." }
+  { nom:"Cash à la livraison", sigle:"💵", couleur:"#14803c", info:"Tu paies en main propre au livreur, à Bukavu ou à Goma." },
+  { nom:"Pi Network (Pi)", logo:"pi", sigle:"π", couleur:"#7b2ff7", info:"Paiement en Pi GCV, à confirmer sur WhatsApp." },
+  { nom:"Airtel Money", logo:"airtel-money", sigle:"AM", couleur:"#e40000", etiquette:"Numéro Airtel Money", compte:"+243983157316" },
+  { nom:"Orange Money", logo:"orange-money", sigle:"OM", couleur:"#ff7900", etiquette:"Numéro Orange Money", compte:"+243895514171" },
+  { nom:"M-Pesa", logo:"m-pesa", sigle:"M-P", couleur:"#43b02a", etiquette:"Numéro M-Pesa", compte:"+243836837108" },
+  { nom:"Virement bancaire", sigle:"🏦", couleur:"#4c1d95", bientot:true, info:"Bientôt disponible." },
+  { nom:"Western Union", logo:"western-union", sigle:"WU", couleur:"#ffdd00", texte:"#000", etiquette:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN", info:"MoneyGram : demande les détails sur WhatsApp." },
+  { nom:"USDT (TRC20)", logo:"usdt", sigle:"₮", couleur:"#26a17b", etiquette:"Adresse USDT, réseau TRC20 (TRON)", compte:"TSrLePaWj3Hw7BURhko2kv8Ubt1c2DFHVz", info:"Envoie uniquement de l'USDT sur le réseau TRC20." },
+  { nom:"USDT (BEP20)", logo:"usdt", sigle:"₮", couleur:"#26a17b", etiquette:"Adresse USDT, réseau BEP20 (BNB Smart Chain)", compte:"0xb92D9b70302F2e40FAaF5FEe8Aab4735456207E1", info:"Envoie uniquement de l'USDT sur le réseau BEP20." }
 ];
+
+/* Logo : essaie .png, .svg, .jpg, .webp ; sinon garde le sigle coloré */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if(img.tagName !== "IMG" || !img.dataset.logo) return;
+  const t = Number(img.dataset.t) + 1;
+  if(t < EXT_LOGOS.length){ img.dataset.t = t; img.src = DOSSIER_LOGOS + img.dataset.logo + EXT_LOGOS[t]; }
+  else img.remove();
+}, true);
+function logoHTML(m){
+  const img = m.logo ? `<img src="${DOSSIER_LOGOS}${m.logo}${EXT_LOGOS[0]}" data-logo="${m.logo}" data-t="0" alt="" width="52" height="52">` : "";
+  return `<span class="logo-pay" style="--c:${m.couleur};color:${m.texte || "#fff"}" aria-hidden="true">${esc(m.sigle)}${img}</span>`;
+}
 
 function dessinerPaiements(){
   $("paiements").innerHTML = PAIEMENTS.map((m, i) => `
     <div class="pay${m.bientot ? " bientot" : ""}">
-      <b>${m.ico} ${esc(m.nom)}</b>
+      <div class="pay-tete">${logoHTML(m)}<b>${esc(m.nom)}</b></div>
       ${m.compte ? `<small>${esc(m.etiquette)}</small><div class="num">${esc(m.compte)}</div><button class="btn btn-contour" type="button" data-copier="${i}">Copier</button>` : ""}
       ${m.info ? `<small>${esc(m.info)}</small>` : ""}
     </div>`).join("");

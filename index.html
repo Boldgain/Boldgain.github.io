@@ -1224,5 +1224,26 @@ majPanier();
 dessinerTuiles();
 dessinerProduits();
 </script>
-</body>
+<style>
+body{padding-top:0!important}
+#menu .boldgain{position:static!important;display:grid!important;gap:6px!important;z-index:auto!important;margin:0!important;padding:14px!important;text-align:left!important;background:linear-gradient(135deg,#0f0f12,#2a123f)!important;border:1px solid #c9a24b!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
+#menu .boldgain h2{margin:0!important;font-size:.95rem!important;font-weight:800!important;color:#fff!important}
+#menu .boldgain p{margin:0!important;font-size:.88rem!important;color:#e8dcc3!important}
+#menu .boldgain a{display:flex!important;justify-content:center!important;margin-top:6px!important;padding:10px 14px!important;border-radius:999px!important;background:#c9a24b!important;color:#111!important;font-size:.85rem!important;font-weight:800!important}
+</style>
+<script>
+(function(){
+  var b=document.querySelector("aside.boldgain"),n=document.querySelector("#menu .menu-liste");
+  if(b&&n)n.parentNode.insertBefore(b,n);
+
+  var c=document.querySelector(".entete .compte"),p=document.getElementById("btn-panier");
+  if(!c||!p)return;
+  var a=document.createElement("a");
+  a.href="boutique.html";
+  a.className="btn";
+  a.setAttribute("aria-label","Ouvrir la boutique");
+  a.textContent="🛍️ Boutique";
+  c.insertBefore(a,p);
+})();
+</script></body>
 </html>

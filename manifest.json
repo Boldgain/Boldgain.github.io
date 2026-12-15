@@ -1,0 +1,17 @@
+{
+  "name": "GENESIS-PI",
+  "short_name": "GENESIS",
+  "description": "GENESIS-PI - Boutique de téléphones à Bukavu et Goma. Entrée de gamme, Milieu de gamme, Haut de gamme.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1626",
+  "theme_color": "#1c1626",
+  "icons": [
+    {
+      "src": "logo-genesis.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

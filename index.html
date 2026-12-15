@@ -211,6 +211,12 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 .termes .maj{color:var(--gris);font-size:.85rem}
 footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 
+/* ---------- Images Genesis (bannières + vignettes du menu) ---------- */
+.banniere{border-radius:12px;overflow:hidden;aspect-ratio:16/8;background:var(--lilas)}
+.banniere img{width:100%;height:100%;object-fit:cover}
+.mini{position:relative;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;font-size:1.3rem}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 /* ---------- Calculateur de parts ---------- */
 .calc{background:#fff;border:2px solid #00c853;border-radius:15px;padding:18px;text-align:center;display:grid;gap:8px}
 .calc h3{margin:0;font-size:1.1rem}
@@ -418,7 +424,9 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 <!-- ===== Panier ===== -->
 <dialog id="panier" aria-labelledby="t-panier">
   <div class="det-corps">
+    <div class="banniere"><img src="livreur.jpg" alt="Livreurs Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
     <h3 id="t-panier">🛒 Mon panier</h3>
+    <p class="det-note">🛵 Livraison rapide à Bukavu et Goma : tu commandes, on te livre chez toi.</p>
     <div id="lignes"></div>
     <div class="total"><span>Total</span><span id="total"></span></div>
     <p class="det-note" id="total-pi"></p>
@@ -432,6 +440,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 <!-- ===== Fenêtre de paiement ===== -->
 <dialog id="pay-fenetre" aria-labelledby="t-payf">
   <div class="det-corps">
+    <div class="banniere"><img src="paiement.jpg" alt="Moyens de paiement Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
     <h3 id="t-payf">💳 Choisis ton moyen de paiement</h3>
     <p class="det-note" id="pay-resume"></p>
     <div class="pay-liste" id="pay-liste"></div>
@@ -445,6 +454,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <div class="carte-form" style="border:0;border-radius:0;margin:0">
       <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
       
+      <div class="banniere"><img src="vendeur.jpg" alt="Vendeurs Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
       <div>
         <h2 id="t-part">🤝 Devenir Partenaire Vendeur</h2>
         <p>Tu as une boutique ou des marchandises ? Confie-les à Genesis : on les promeut, on les vend et on les livre à Bukavu et Goma.</p>
@@ -478,6 +488,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <div class="carte-form" style="border:0;border-radius:0;margin:0">
       <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
       
+      <div class="banniere"><img src="investisseur.jpg" alt="Investisseurs Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
       <div>
         <h2 id="t-inv">💰 Investisseurs</h2>
         <p>Soutiens le développement de Genesis, où que tu sois dans le monde. Aucune limite de ville ni de pays.</p>
@@ -522,15 +533,15 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <h3 id="t-menu">☰ Menu</h3>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="btn-connexion" class="btn" type="button">π Se connecter avec Pi</button><span id="statut">Non connecté</span></div>
     <nav class="menu-liste" aria-label="Menu principal">
-      <a href="#haut">🏠 Accueil</a>
-      <button type="button" data-panier>🛒 Mon Panier</button>
-      <a href="#produits">📦 Commander</a>
-      <button type="button" data-paiement>💳 Moyens de paiement</button>
-      <button type="button" data-partenaire>🤝 Devenir Partenaire</button>
-      <button type="button" data-investisseur>💰 Investisseurs</button>
-      <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Contact / WhatsApp</a>
-      <a href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
-      <button type="button" data-termes>📄 Termes et Conditions</button>
+      <a href="#haut"><span class="mini"><span>🏠</span></span>Accueil</a>
+      <button type="button" data-panier><span class="mini"><span>🛒</span></span>Mon Panier</button>
+      <a href="#produits"><span class="mini"><span>📦</span><img src="livreur.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Commander</a>
+      <button type="button" data-paiement><span class="mini"><span>💳</span><img src="paiement.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Moyens de paiement</button>
+      <button type="button" data-partenaire><span class="mini"><span>🤝</span><img src="vendeur.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Devenir Partenaire</button>
+      <button type="button" data-investisseur><span class="mini"><span>💰</span><img src="investisseur.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Investisseurs</button>
+      <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><span class="mini" style="color:#1da851"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></span>Contact / WhatsApp</a>
+      <a href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer"><span class="mini" style="color:#1877f2"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg></span>Facebook</a>
+      <button type="button" data-termes><span class="mini"><span>📄</span></span>Termes et Conditions</button>
     </nav>
     <button class="btn btn-contour btn-bloc" id="menu-fermer" type="button">Fermer</button>
   </div>

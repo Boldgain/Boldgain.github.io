@@ -211,6 +211,20 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 .termes .maj{color:var(--gris);font-size:.85rem}
 footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 
+/* ---------- Calculateur de parts ---------- */
+.calc{background:#fff;border:2px solid #00c853;border-radius:15px;padding:18px;text-align:center;display:grid;gap:8px}
+.calc h3{margin:0;font-size:1.1rem}
+.calc label{font-weight:700;font-size:.9rem}
+.calc input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bord);font:inherit;font-size:1.1rem;text-align:center;color:var(--texte);background:#fff}
+.calc-res{background:#f0fff4;border-radius:12px;padding:12px}
+.calc-res p{margin:4px 0}
+.calc-res b{color:#00a844;font-size:1.2rem}
+.calc-info{font-size:.8rem;color:var(--gris);margin:0}
+.calc-info b{color:var(--texte);font-size:inherit}
+.calc-res .calc-info b{color:var(--texte);font-size:.8rem}
+.calc-alerte{margin:0;font-size:.85rem;font-weight:700;color:#b3261e}
+.calc [hidden]{display:none!important}
+
 /* ---------- Moyens de paiement ---------- */
 .paiements{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .pay{background:var(--lilas);border-radius:12px;padding:12px;display:grid;gap:5px;align-content:start}
@@ -472,6 +486,20 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
         <div class="point">🌍 Ouvert aux investisseurs du monde entier</div>
         <div class="point">📄 Investissement contre des parts de l'entreprise, avec un Contrat d'Investissement signé</div>
         <div class="point">📊 Rapports réguliers et transparence sur l'utilisation des fonds</div>
+      </div>
+      <div class="calc" id="calc-parts">
+        <h3>🧮 Calcule tes parts Genesis</h3>
+        <p class="calc-info">Valeur de Genesis : <b>100 000 $</b> · Total : <b>10 000 parts</b> · <b>1 part = 10 $</b></p>
+        <label for="montant-invest">Combien veux-tu investir ? ($)</label>
+        <input type="number" id="montant-invest" inputmode="numeric" min="100" step="10" placeholder="Ex : 1000">
+        <p class="calc-alerte" id="calc-alerte" hidden></p>
+        <div class="calc-res" id="resultat-parts" hidden>
+          <p>Tu recevras : <b id="nb-parts">0</b> parts</p>
+          <p>Tu auras : <b id="pourcent-parts">0%</b> de Genesis</p>
+          <p class="calc-info">Quand Genesis fera 10 000 $ de bénéfice, tu recevras <b id="benefice-parts">0 $</b>.</p>
+          <p class="calc-info">Estimation indicative, non contractuelle : les parts et bénéfices réels sont fixés dans le Contrat d'Investissement.</p>
+        </div>
+        <p class="calc-info">Investissement minimum : 100 $ (10 parts) · Le fondateur garde 51%.</p>
       </div>
       <form class="formulaire" id="form-investisseur">
         <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
@@ -1031,6 +1059,35 @@ document.addEventListener("click", e => {
   if(a && f && !a.hasAttribute("data-termes") && !a.hasAttribute("data-paiement")) f.close();
 });
 
+/* ================== CALCULATEUR DE PARTS ================== */
+const PARTS = { TOTAL: 10000, PRIX: 10, MIN: 100, MAX_INVESTISSEURS: 4900 };  // 4 900 parts = 49% (le fondateur garde 51%)
+const fmtNb = n => n.toLocaleString("fr-FR");
+$("montant-invest").addEventListener("input", () => {
+  const saisie = $("montant-invest").value;
+  const montant = Number(saisie);
+  const res = $("resultat-parts"), alerte = $("calc-alerte");
+  res.hidden = true;
+  alerte.hidden = true;
+  if(!saisie) return;
+  if(!(montant >= PARTS.MIN)){
+    alerte.textContent = "Investissement minimum : " + PARTS.MIN + " $ (10 parts).";
+    alerte.hidden = false;
+    return;
+  }
+  const parts = Math.floor(montant / PARTS.PRIX);
+  if(parts > PARTS.MAX_INVESTISSEURS){
+    alerte.textContent = "Les investisseurs se partagent au maximum 49% de Genesis : " + fmtNb(PARTS.MAX_INVESTISSEURS) + " parts (" + fmtNb(PARTS.MAX_INVESTISSEURS * PARTS.PRIX) + " $) au total.";
+    alerte.hidden = false;
+    return;
+  }
+  $("nb-parts").textContent = fmtNb(parts);
+  $("pourcent-parts").textContent = (parts / PARTS.TOTAL * 100).toFixed(2).replace(".", ",") + "%";
+  $("benefice-parts").textContent = fmtNb(Math.round(10000 * parts / PARTS.TOTAL)) + " $";
+  res.hidden = false;
+  /* recopie le montant dans le formulaire */
+  document.querySelector('#form-investisseur [name="montant"]').value = (parts * PARTS.PRIX) + " $";
+});
+
 /* ================== MENU, FORMULAIRES, TERMES ================== */
 $("btn-menu").addEventListener("click", () => $("menu").showModal());
 $("menu-fermer").addEventListener("click", () => $("menu").close());
@@ -1088,7 +1145,7 @@ $("form-investisseur").addEventListener("submit", e => {
     "Pays / ville : " + d.get("lieu") + "\n" +
     "WhatsApp : " + d.get("tel") + "\n" +
     "E-mail : " + (d.get("email") || "-") + "\n" +
-    "Montant envisagé : " + (d.get("montant") || "-") + "\n" +
+    "Montant envisagé : " + (d.get("montant") || "-") + ($("nb-parts").textContent !== "0" && !$("resultat-parts").hidden ? " (" + $("nb-parts").textContent + " parts, " + $("pourcent-parts").textContent + " de Genesis)" : "") + "\n" +
     "Message : " + (d.get("message") || "-") + "\n\n" + CONDITIONS);
   message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
 });

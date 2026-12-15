@@ -297,7 +297,18 @@ header .logo span, .logo span{ color:#c9a24b !important; }
 .boldgain h2{ font-size:0.85rem !important; margin:0 !important; color:#fff !important; }
 .boldgain p{ font-size:0.85rem !important; margin:0 !important; color:#c9a24b !important; display:block !important; }
 .boldgain a{ font-size:0.8rem !important; background:#c9a24b !important; color:#111 !important; padding:4px 12px !important; border-radius:20px !important; font-weight:800 !important; text-decoration:none !important; white-space:nowrap !important; }
-body{ padding-top:38px !important; }
+body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON ===== */
+.hero{ display:flex !important; flex-wrap:nowrap !important; gap:14px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; cursor:grab !important; }
+.hero > *{ flex:0 0 88% !important; scroll-snap-align:center !important; }
+.grille{ display:flex !important; flex-wrap:nowrap !important; gap:14px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; padding:10px 14px 18px 14px !important; cursor:grab !important; }
+.produit{ flex:0 0 78% !important; max-width:78% !important; scroll-snap-align:start !important; }
+@media(min-width:768px){
+  .hero > *{ flex:0 0 78% !important; }
+  .produit{ flex:0 0 300px !important; max-width:300px !important; }
+}
+@media(max-width:767px){
+  .boldgain{ flex-wrap:wrap !important; justify-content:center !important; text-align:center !important; }
+}
 </style>
 </head>
 <body>

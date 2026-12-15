@@ -183,6 +183,32 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 .icone-fb .ico-svg{width:24px;height:24px}
 .conf>span .ico-svg{width:1em;height:1em}
 .reseaux{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Menu ☰, formulaires, termes ---------- */
+[id]{scroll-margin-top:130px}
+.menu-liste{display:grid;gap:8px}
+.menu-liste a,.menu-liste button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--lilas);color:var(--texte);font-weight:700;font-size:1rem;text-align:left}
+.menu-liste a:hover,.menu-liste button:hover{background:#e7defa}
+.carte-form{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:20px;display:grid;gap:14px;margin:6px 0 24px}
+.carte-form h2{margin:0}
+.carte-form>p{margin:0;color:var(--gris)}
+.points{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.point{background:var(--lilas);border-radius:12px;padding:12px;font-weight:600;font-size:.9rem}
+.formulaire{display:grid;gap:12px}
+.formulaire label{display:grid;gap:5px;font-weight:700;font-size:.9rem}
+.formulaire input,.formulaire select,.formulaire textarea{width:100%;border:2px solid var(--bord);border-radius:12px;padding:11px 12px;font:inherit;font-size:1rem;background:#fff;color:var(--texte)}
+.formulaire textarea{min-height:90px;resize:vertical}
+.formulaire .accord{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:.9rem}
+.formulaire .accord input{width:20px;height:20px;margin-top:2px;flex:none}
+.formulaire .accord a{color:var(--violet);text-decoration:underline}
+.avertissement{font-size:.8rem;color:var(--gris);margin:0}
+.termes{padding:18px;display:grid;gap:6px}
+.termes h3{margin:0}
+.termes h4{margin:14px 0 4px;color:var(--violet-fonce)}
+.termes p,.termes li{font-size:.9rem;margin:4px 0}
+.termes ul{margin:4px 0;padding-left:20px}
+.termes .maj{color:var(--gris);font-size:.85rem}
+footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 </style>
 </head>
 <body>
@@ -208,6 +234,7 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
       <a class="icone-fb" href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer" aria-label="Notre page Facebook" title="Notre page Facebook"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg></a>
       <span id="statut">Non connecté</span>
       <button id="btn-panier" class="btn btn-contour" type="button" aria-label="Ouvrir le panier">🛒 <span id="nb-panier">0</span></button>
+      <button id="btn-menu" class="btn btn-contour" type="button" aria-label="Ouvrir le menu" style="font-size:1.25rem;padding:6px 14px">☰</button>
       <button id="btn-connexion" class="btn" type="button">Se connecter avec Pi</button>
     </div>
   </div>
@@ -297,6 +324,58 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
       </div>
     </section>
 
+    <!-- ===== Devenir Partenaire Vendeur ===== -->
+    <section class="carte-form" id="partenaire" aria-labelledby="t-part">
+      <div>
+        <h2 id="t-part">🤝 Devenir Partenaire Vendeur</h2>
+        <p>Tu as une boutique ou des marchandises ? Confie-les à Genesis : on les promeut, on les vend et on les livre à Bukavu et Goma.</p>
+      </div>
+      <div class="points">
+        <div class="point">📦 Tu restes propriétaire de tes marchandises jusqu'à la vente</div>
+        <div class="point">💸 Commission Genesis de 5% à 10%, fixée avec toi avant la mise en vente</div>
+        <div class="point">✅ Paiement après la livraison confirmée (Cash, Mobile Money ou Pi)</div>
+      </div>
+      <form class="formulaire" id="form-partenaire">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Nom de ta boutique ou entreprise (facultatif)<input name="boutique"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Ville
+          <select name="ville" required>
+            <option value="Bukavu">Bukavu</option>
+            <option value="Goma">Goma</option>
+            <option value="Autre">Autre ville</option>
+          </select>
+        </label>
+        <label>Produits que tu veux vendre<textarea name="produits" required placeholder="Ex : téléphones, vêtements, souliers..."></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- ===== Investisseurs ===== -->
+    <section class="carte-form" id="investisseurs" aria-labelledby="t-inv">
+      <div>
+        <h2 id="t-inv">💰 Investisseurs</h2>
+        <p>Soutiens le développement de Genesis, où que tu sois dans le monde. Aucune limite de ville ni de pays.</p>
+      </div>
+      <div class="points">
+        <div class="point">🌍 Ouvert aux investisseurs du monde entier</div>
+        <div class="point">📄 Investissement contre des parts de l'entreprise, avec un Contrat d'Investissement signé</div>
+        <div class="point">📊 Rapports réguliers et transparence sur l'utilisation des fonds</div>
+      </div>
+      <form class="formulaire" id="form-investisseur">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Pays et ville<input name="lieu" required placeholder="Ex : Goma, RDC"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Adresse e-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
+        <label>Montant envisagé (facultatif)<input name="montant" placeholder="Ex : 500 $"></label>
+        <label>Message (facultatif)<textarea name="message"></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+        <p class="avertissement">Un investissement comporte des risques. Les montants, parts et bénéfices sont fixés uniquement dans le Contrat d'Investissement signé par les deux parties.</p>
+      </form>
+    </section>
+
     <!-- ===== Pi Guide ===== -->
     <section class="guide" id="guide" aria-labelledby="t-guide">
       <div>
@@ -317,6 +396,7 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
   <div class="wrap">
     <div><strong>GENESIS-PI Bukavu · Goma</strong><br>Pi Guide &amp; Delivery</div>
     <div>📞 <a href="tel:+243895514171">+243 895 514 171</a> · Paiement en $, FC et Pi GCV</div>
+    <div><a class="lien-termes" href="#" data-termes>Termes et Conditions</a> · <a class="lien-termes" href="#partenaire">Devenir Partenaire</a> · <a class="lien-termes" href="#investisseurs">Investisseurs</a></div>
     <div class="reseaux">
       <a class="btn btn-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
       <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question."><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -366,6 +446,96 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
     <a class="btn btn-fb btn-bloc" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Notre page Facebook</a>
     <button class="btn btn-contour btn-bloc" id="panier-vider" type="button">Vider le panier</button>
     <button class="btn btn-contour btn-bloc" id="panier-fermer" type="button">Fermer</button>
+  </div>
+</dialog>
+
+<!-- ===== Menu ☰ ===== -->
+<dialog id="menu" aria-labelledby="t-menu">
+  <div class="det-corps">
+    <h3 id="t-menu">☰ Menu</h3>
+    <nav class="menu-liste" aria-label="Menu principal">
+      <a href="#haut">🏠 Accueil</a>
+      <button type="button" data-panier>🛒 Mon Panier</button>
+      <a href="#produits">📦 Commander</a>
+      <a href="#partenaire">🤝 Devenir Partenaire</a>
+      <a href="#investisseurs">💰 Investisseurs</a>
+      <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Contact / WhatsApp</a>
+      <a href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+      <button type="button" data-termes>📄 Termes et Conditions</button>
+    </nav>
+    <button class="btn btn-contour btn-bloc" id="menu-fermer" type="button">Fermer</button>
+  </div>
+</dialog>
+
+<!-- ===== Termes et Conditions ===== -->
+<dialog id="termes" aria-labelledby="t-termes">
+  <div class="termes">
+    <h3 id="t-termes">TERMES ET CONDITIONS - GENESIS</h3>
+    <p class="maj"><em>Dernière mise à jour : 15 Décembre 2026<br>Entreprise : GENESIS - Bukavu / Goma, RDC</em></p>
+    <p>En utilisant l'application Genesis, en commandant, en devenant Partenaire Vendeur ou Investisseur, vous acceptez les conditions suivantes.</p>
+
+    <h4>1. PRÉSENTATION DE GENESIS</h4>
+    <p>Genesis est une plateforme de commerce, de commission et de livraison basée à Bukavu et Goma, en République Démocratique du Congo.</p>
+    <p>Genesis met en relation :</p>
+    <ul>
+      <li>Les Clients qui veulent acheter</li>
+      <li>Les Partenaires Vendeurs qui veulent écouler leurs marchandises</li>
+      <li>Les Investisseurs qui veulent soutenir le projet</li>
+    </ul>
+    <p>Genesis agit comme <strong>intermédiaire et commissionnaire</strong>. Genesis ne fabrique pas tous les produits vendus, elle facilite la vente, la promotion et la livraison.</p>
+    <p>À l'avenir, Genesis pourra étendre ses activités à d'autres secteurs, notamment <strong>l'immobilier (vente, location, gestion de biens), les services, et le transport</strong>, sans que cela n'annule les présentes conditions.</p>
+
+    <h4>2. POUR LES CLIENTS</h4>
+    <p>2.1. Le client commande via le site ou WhatsApp.</p>
+    <p>2.2. Le paiement peut se faire en <strong>Cash à la livraison</strong> ou en <strong>Pi (Pi Network)</strong> selon les options affichées.</p>
+    <p>2.3. Les prix affichés sont ceux du Vendeur, Genesis peut ajouter des frais de livraison et de service.</p>
+    <p>2.4. La livraison se fait à Bukavu et Goma. Les délais peuvent varier selon la disponibilité du produit et la distance.</p>
+    <p>2.5. En cas d'indisponibilité, le client sera contacté pour un remboursement ou un remplacement.</p>
+    <p>2.6. Le client doit vérifier sa commande à la réception. Toute réclamation doit être faite dans les 24 heures.</p>
+
+    <h4>3. POUR LES PARTENAIRES VENDEURS</h4>
+    <p>3.1. Est Partenaire Vendeur toute personne physique ou morale (boutique, entreprise, commerçant) qui confie ses marchandises à Genesis pour les vendre à ses clients.</p>
+    <p>3.2. Le Vendeur reste propriétaire de ses marchandises jusqu'à la vente.</p>
+    <p>3.3. Le Vendeur s'engage à fournir des produits authentiques, de bonne qualité, avec des prix réels et des photos réelles.</p>
+    <p>3.4. Le Vendeur s'engage à déclarer son stock disponible et à informer Genesis en cas de rupture.</p>
+    <p>3.5. <strong>COMMISSION GENESIS :</strong> Sur chaque vente réalisée grâce à Genesis, Genesis prélève une <strong>commission de 5% à 10%</strong> selon le type de produit, fixée d'un commun accord avant la mise en vente. Le reste revient au Vendeur.<br><em>Exemple : Produit vendu 100$ - Commission Genesis 10% = 10$ - Vendeur reçoit 90$</em></p>
+    <p>3.6. Le paiement au Vendeur se fait après la livraison confirmée et le paiement du client, par Cash, Mobile Money ou Pi, selon l'accord.</p>
+    <p>3.7. Le Vendeur ne peut pas contacter directement le client de Genesis pour contourner la commission. En cas de fraude, le partenariat est annulé immédiatement.</p>
+    <p>3.8. Genesis se réserve le droit de refuser ou de retirer un Vendeur qui vend des produits contrefaits, dangereux ou illégaux.</p>
+    <p>3.9. Le partenariat est libre, chaque partie peut l'arrêter avec un préavis de 7 jours, sauf en cas de faute grave.</p>
+
+    <h4>4. POUR LES INVESTISSEURS</h4>
+    <p>4.1. Est Investisseur toute personne, partout dans le monde, qui décide de mettre son argent dans le développement de Genesis.</p>
+    <p>4.2. L'investissement se fait contre des <strong>parts de l'entreprise</strong>, selon un accord écrit et signé entre Genesis et l'Investisseur.</p>
+    <p>4.3. Le montant investi, le pourcentage de parts, la durée et le mode de partage des bénéfices seront définis dans un <strong>Contrat d'Investissement</strong> séparé, signé par les deux parties.</p>
+    <p>4.4. L'investissement n'est pas un prêt. Il comporte des risques comme tout projet d'entreprise. Genesis s'engage à la transparence sur l'utilisation des fonds.</p>
+    <p>4.5. L'Investisseur aura droit à des rapports réguliers sur l'évolution de Genesis.</p>
+    <p>4.6. Aucun Investisseur ne peut se présenter comme propriétaire unique de Genesis, ni prendre de décision seul, sauf si cela est prévu dans son contrat.</p>
+    <p>4.7. Le retrait d'un Investisseur se fait selon les conditions de son contrat.</p>
+
+    <h4>5. LIVRAISON</h4>
+    <p>5.1. Genesis assure la livraison à Bukavu et Goma via ses livreurs et partenaires.</p>
+    <p>5.2. Les frais de livraison sont fixés selon la ville et la distance et affichés avant la validation de la commande.</p>
+    <p>5.3. Genesis n'est pas responsable des retards dus à l'insécurité, aux intempéries, aux coupures de route ou à un cas de force majeure.</p>
+
+    <h4>6. RESPONSABILITÉS DE GENESIS</h4>
+    <p>Genesis s'engage à :</p>
+    <ul>
+      <li>Promouvoir les produits des Vendeurs</li>
+      <li>Gérer les commandes avec honnêteté</li>
+      <li>Protéger les données des utilisateurs</li>
+      <li>Payer les Vendeurs et respecter les Investisseurs</li>
+    </ul>
+    <p>Genesis n'est pas responsable des défauts de fabrication du produit, mais aidera le client à contacter le Vendeur.</p>
+
+    <h4>7. PROTECTION ET CONFIDENTIALITÉ</h4>
+    <p>Les informations (nom, téléphone, adresse) ne seront utilisées que pour la commande, la livraison et le partenariat. Elles ne seront jamais vendues à des tiers.</p>
+
+    <h4>8. MODIFICATION ET LOI APPLICABLE</h4>
+    <p>Genesis peut modifier ces conditions à tout moment. La nouvelle version sera publiée sur le site.</p>
+    <p>Ces conditions sont soumises aux lois de la République Démocratique du Congo. En cas de litige, les parties chercheront d'abord un arrangement à l'amiable à Bukavu.</p>
+    <p><em>En cochant "J'accepte les Termes et Conditions", vous déclarez les avoir lus et approuvés.</em></p>
+    <button class="btn btn-bloc" id="termes-fermer" type="button" style="margin-top:10px">J'ai lu, fermer</button>
   </div>
 </dialog>
 
@@ -693,6 +863,53 @@ $("det-pay").addEventListener("click", () => {
 });
 $("det-fermer").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("click", e => { if(e.target === $("detail")) $("detail").close(); });
+
+/* ================== MENU, FORMULAIRES, TERMES ================== */
+$("btn-menu").addEventListener("click", () => $("menu").showModal());
+$("menu-fermer").addEventListener("click", () => $("menu").close());
+$("menu").addEventListener("click", e => {
+  if(e.target === $("menu")){ $("menu").close(); return; }
+  if(e.target.closest("[data-panier]")){ $("menu").close(); $("panier").showModal(); return; }
+  if(e.target.closest("[data-termes]")){ $("menu").close(); $("termes").showModal(); return; }
+  if(e.target.closest("a")) $("menu").close();
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("a[data-termes]");
+  if(t){ e.preventDefault(); $("termes").showModal(); }
+});
+$("termes-fermer").addEventListener("click", () => $("termes").close());
+$("termes").addEventListener("click", e => { if(e.target === $("termes")) $("termes").close(); });
+
+function envoyerWhatsApp(texte){
+  const url = "https://wa.me/" + CONFIG.WHATSAPP + "?text=" + encodeURIComponent(texte);
+  if(!window.open(url, "_blank", "noopener")) location.href = url;
+}
+const CONDITIONS = "J'ai lu et accepté les Termes et Conditions (version du 15 décembre 2026).";
+$("form-partenaire").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  envoyerWhatsApp(
+    "🤝 DEMANDE PARTENAIRE VENDEUR - Genesis\n" +
+    "Nom : " + d.get("nom") + "\n" +
+    "Boutique / entreprise : " + (d.get("boutique") || "-") + "\n" +
+    "WhatsApp : " + d.get("tel") + "\n" +
+    "Ville : " + d.get("ville") + "\n" +
+    "Produits à vendre : " + d.get("produits") + "\n\n" + CONDITIONS);
+  message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
+});
+$("form-investisseur").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  envoyerWhatsApp(
+    "💰 DEMANDE INVESTISSEUR - Genesis\n" +
+    "Nom : " + d.get("nom") + "\n" +
+    "Pays / ville : " + d.get("lieu") + "\n" +
+    "WhatsApp : " + d.get("tel") + "\n" +
+    "E-mail : " + (d.get("email") || "-") + "\n" +
+    "Montant envisagé : " + (d.get("montant") || "-") + "\n" +
+    "Message : " + (d.get("message") || "-") + "\n\n" + CONDITIONS);
+  message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
+});
 
 /* ================== DÉMARRAGE ================== */
 $("ville").value = ville;

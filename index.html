@@ -1244,6 +1244,12 @@ body{padding-top:0!important}
   a.setAttribute("aria-label","Ouvrir la boutique");
   a.textContent="🛍️ Boutique";
   c.insertBefore(a,p);
-})();
+})();// FIX PI GUIDE V2
+document.querySelectorAll("h2").forEach(function(h){
+if(h.textContent.includes("Pi Guide : comprendre")){ if(h.closest("section")){ h.closest("section").style.display="none"; } }
+});
+document.querySelectorAll("a").forEach(function(b){
+if(b.textContent.includes("Commencer Pi Guide")){b.href="pi-guide.html";}
+});
 </script></body>
 </html>

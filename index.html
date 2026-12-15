@@ -1156,5 +1156,44 @@ majPanier();
 dessinerTuiles();
 dessinerProduits();
 </script>
-</body>
+<!-- SECTION GENESIS - 4 IMAGES -->
+<style>
+.genesis-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; padding:15px; }
+.genesis-card { background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center; padding-bottom:15px; }
+.genesis-card img { width:100%; height:180px; object-fit:cover; }
+.genesis-card h3 { margin:10px 0 5px; font-size:17px; }
+.genesis-card p { font-size:13px; color:#555; padding:0 10px; }
+.genesis-btn { display:inline-block; margin-top:10px; padding:10px 20px; background:#00c853; color:#fff; border-radius:20px; text-decoration:none; font-weight:bold; font-size:13px; }
+.genesis-btn-blue { background:#0a2540; }
+.genesis-btn-gold { background:#f5a623; color:#000; }
+.genesis-btn-orange { background:#ff6b00; }
+@media(max-width:600px){ .genesis-grid{ grid-template-columns:1fr; } }
+</style>
+
+<div class="genesis-grid">
+  <div class="genesis-card">
+    <img src="investisseur.jpg" alt="Investisseurs Genesis">
+    <h3>💰 Investisseurs - Monde Entier</h3>
+    <p><b>100.000 $ - 10.000 parts - 10 $ / part</b><br>Investis dans Genesis, sans limite de ville ni de pays.</p>
+    <a class="genesis-btn genesis-btn-blue" href="https://wa.me/243983157316?text=Bonjour%20Genesis%2C%20je%20veux%20investir">Devenir Investisseur</a>
+  </div>
+  <div class="genesis-card">
+    <img src="livreur.jpg" alt="Livreurs Genesis">
+    <h3>🛵 Livraison Rapide - Bukavu & Goma</h3>
+    <p>Commande, on te livre chez toi. Rapide, fiable, partout à Bukavu et Goma.</p>
+    <a class="genesis-btn" href="https://wa.me/243983157316?text=Bonjour%20Genesis%2C%20je%20veux%20commander">Commander</a>
+  </div>
+  <div class="genesis-card">
+    <img src="paiement.jpg" alt="Moyens de Paiement Genesis">
+    <h3>💳 9 Moyens de Paiement</h3>
+    <p>Cash, Pi, Airtel Money, Orange Money, M-Pesa, Virement, Western Union, USDT TRC20, USDT BEP20</p>
+    <a class="genesis-btn genesis-btn-gold" href="https://wa.me/243983157316?text=Bonjour%20Genesis%2C%20je%20veux%20payer">Voir Paiements</a>
+  </div>
+  <div class="genesis-card">
+    <img src="vendeur.jpg" alt="Vendeurs Genesis">
+    <h3>🤝 Partenaire Vendeur</h3>
+    <p>Vends tes marchandises avec Genesis. Commission <b>5% à 10%</b> seulement.</p>
+    <a class="genesis-btn genesis-btn-orange" href="https://wa.me/243983157316?text=Bonjour%20Genesis%2C%20je%20veux%20devenir%20Partenaire%20Vendeur">Devenir Vendeur</a>
+  </div>
+</div></body>
 </html>

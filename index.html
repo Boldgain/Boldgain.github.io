@@ -17,7 +17,7 @@
 <meta property="og:image" content="IMG-20261212-WA0029.jpg">
 <meta name="twitter:card" content="summary">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Genesis - Pi Guide & Delivery","telephone":"+243895514171","areaServed":["Bukavu","Goma"],"address":{"@type":"PostalAddress","addressLocality":"Bukavu","addressCountry":"CD"},"paymentAccepted":"USD, CDF, Pi GCV","sameAs":["https://www.facebook.com/profile.php?id=100067597404980"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Genesis - Pi Guide & Delivery","telephone":"+243895514171","areaServed":["Bukavu","Goma"],"address":{"@type":"PostalAddress","addressLocality":"Bukavu","addressCountry":"CD"},"paymentAccepted":"USD, CDF, Pi GCV, Mobile Money, USDT","sameAs":["https://www.facebook.com/profile.php?id=100067597404980"]}</script>
 <link rel="icon" href="IMG-20261212-WA0029.jpg">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 
 /* ---------- Boutons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:.95rem;color:#fff;background:var(--violet);transition:background .15s,transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.88rem;color:#fff;background:var(--violet);transition:background .15s,transform .1s}
 .btn:hover{background:var(--violet-fonce)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer}
 #statut{font-size:.85rem;font-weight:700;color:var(--gris)}
 #statut.connecte{color:#14803c}
 @media(min-width:760px){.recherche{order:0}.compte{margin-left:0}}
-@media(max-width:480px){#statut{display:none}}
+@media(max-width:400px){.marque{font-size:1.05rem}.marque small{font-size:.62rem}}
 
 /* ---------- Bandeau principal ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--nuit) 0%,#4c1d95 45%,#7b2ff7 100%)}
@@ -110,8 +110,8 @@ button{font:inherit;cursor:pointer}
 .nom{font-weight:700;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .prix{font-size:1.3rem;font-weight:800;color:var(--violet-fonce)}
 .prix-pi{font-size:.82rem;color:var(--violet);font-weight:700}
-.corps .btn{margin-top:auto;padding:9px 12px;font-size:.88rem}
-.corps .rangee{display:grid;gap:6px;margin-top:10px}
+.corps .btn{margin-top:auto;padding:7px 8px;font-size:.8rem;white-space:nowrap}
+.corps .rangee{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .vide{grid-column:1/-1;text-align:center;color:var(--gris);padding:40px 0}
 
 /* ---------- Pi Guide ---------- */
@@ -141,7 +141,8 @@ footer .cop{font-size:.85rem;opacity:.85}
 
 /* ---------- Bouton WhatsApp flottant ---------- */
 .flottants{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.flottant{box-shadow:0 6px 18px rgba(0,0,0,.28);padding:14px 20px}
+.flottant{box-shadow:0 6px 18px rgba(0,0,0,.28);width:52px;height:52px;padding:0;border-radius:50%}
+.flottant .ico-svg{width:28px;height:28px}
 
 /* ---------- Fenêtre détails ---------- */
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
@@ -209,6 +210,17 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 .termes ul{margin:4px 0;padding-left:20px}
 .termes .maj{color:var(--gris);font-size:.85rem}
 footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
+
+/* ---------- Moyens de paiement ---------- */
+.paiements{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pay{background:var(--lilas);border-radius:12px;padding:12px;display:grid;gap:5px;align-content:start}
+.pay b{font-size:.98rem}
+.pay small{color:var(--gris);font-size:.8rem}
+.pay .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all;background:#fff;border-radius:8px;padding:7px 9px;user-select:all}
+.pay .btn{padding:6px 12px;font-size:.8rem;justify-self:start}
+.pay.bientot{opacity:.7}
+.pay-choix{display:grid;gap:4px;font-size:.85rem;font-weight:700}
+.pay-choix a{color:var(--violet);text-decoration:underline;font-weight:600}
 </style>
 </head>
 <body>
@@ -231,11 +243,8 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
       <button type="submit">Chercher</button>
     </form>
     <div class="compte">
-      <a class="icone-fb" href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer" aria-label="Notre page Facebook" title="Notre page Facebook"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg></a>
-      <span id="statut">Non connecté</span>
       <button id="btn-panier" class="btn btn-contour" type="button" aria-label="Ouvrir le panier">🛒 <span id="nb-panier">0</span></button>
-      <button id="btn-menu" class="btn btn-contour" type="button" aria-label="Ouvrir le menu" style="font-size:1.25rem;padding:6px 14px">☰</button>
-      <button id="btn-connexion" class="btn" type="button">Se connecter avec Pi</button>
+      <button id="btn-menu" class="btn" type="button" aria-label="Ouvrir le menu" style="font-size:1.3rem;padding:4px 14px;line-height:1.3">☰</button>
     </div>
   </div>
 </header>
@@ -250,8 +259,6 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
         <p>Choisis ton produit, commande sur WhatsApp et paie en dollars, en francs congolais ou en Pi GCV.</p>
         <div class="cta">
           <a class="btn btn-blanc" href="#produits">Voir les produits</a>
-          <a class="btn btn-fantome" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20je%20souhaite%20passer%20une%20commande."><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp</a>
-          <a class="btn btn-fantome" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Notre page Facebook</a>
         </div>
         <div class="pastilles">
           <span class="pastille">🚚 Livraison à Bukavu et Goma</span>
@@ -322,6 +329,15 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
         <div class="etape">3. Paie en $, FC ou Pi GCV</div>
         <div class="etape">4. Reçois ta livraison à Bukavu ou Goma</div>
       </div>
+    </section>
+
+    <!-- ===== Moyens de paiement ===== -->
+    <section class="carte-form" id="paiement" aria-labelledby="t-pay">
+      <div>
+        <h2 id="t-pay">💳 Moyens de paiement</h2>
+        <p>Choisis le moyen qui t'arrange. Après ton paiement, envoie la preuve (capture ou référence) sur WhatsApp avec ta commande.</p>
+      </div>
+      <div class="paiements" id="paiements"></div>
     </section>
 
     <!-- ===== Devenir Partenaire Vendeur ===== -->
@@ -397,10 +413,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <div><strong>GENESIS-PI Bukavu · Goma</strong><br>Pi Guide &amp; Delivery</div>
     <div>📞 <a href="tel:+243895514171">+243 895 514 171</a> · Paiement en $, FC et Pi GCV</div>
     <div><a class="lien-termes" href="#" data-termes>Termes et Conditions</a> · <a class="lien-termes" href="#partenaire">Devenir Partenaire</a> · <a class="lien-termes" href="#investisseurs">Investisseurs</a></div>
-    <div class="reseaux">
-      <a class="btn btn-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
-      <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question."><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-    </div>
+    <div>💳 <a class="lien-termes" href="#paiement">Moyens de paiement</a> · <a class="lien-termes" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980">Facebook</a> · <a class="lien-termes" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question.">WhatsApp</a></div>
     <div class="cop">© GENESIS-PI Bukavu · Goma</div>
   </div>
 </footer>
@@ -413,8 +426,8 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 </aside>
 
 <div class="flottants">
-  <a class="btn btn-fb flottant" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980" aria-label="Notre page Facebook"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
-  <a class="btn btn-wa flottant" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." aria-label="Écrire sur WhatsApp"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-fb flottant" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980" aria-label="Notre page Facebook"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg></a>
+  <a class="btn btn-wa flottant" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." aria-label="Écrire sur WhatsApp"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -426,9 +439,8 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <h3 id="det-nom"></h3>
     <div class="det-prix" id="det-prix"></div>
     <div class="det-pi" id="det-pi"></div>
-    <p class="det-note">Prix en dollars. Paiement possible en $, FC ou Pi GCV, à confirmer sur WhatsApp.</p>
+    <p class="det-note">Prix en dollars. Paiement à confirmer sur WhatsApp. <a href="#paiement" style="color:var(--violet);text-decoration:underline">Voir les moyens de paiement</a></p>
     <a class="btn btn-wa btn-bloc" id="det-wa" target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp</a>
-    <a class="btn btn-fb btn-bloc" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Voir sur notre page Facebook</a>
     <button class="btn btn-bloc" id="det-ajout" type="button">🛒 Ajouter au panier</button>
     <button class="btn btn-bloc" id="det-pay" type="button">Payer en Pi</button>
     <button class="btn btn-contour btn-bloc" id="det-fermer" type="button">Fermer</button>
@@ -442,8 +454,8 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
     <div id="lignes"></div>
     <div class="total"><span>Total</span><span id="total"></span></div>
     <p class="det-note" id="total-pi"></p>
+    <div class="pay-choix"><label for="moyen">Moyen de paiement</label><select class="tri" id="moyen"></select><a href="#paiement">Voir les numéros et adresses de paiement</a></div>
     <a class="btn btn-wa btn-bloc" id="panier-wa" target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Commander tout sur WhatsApp</a>
-    <a class="btn btn-fb btn-bloc" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Notre page Facebook</a>
     <button class="btn btn-contour btn-bloc" id="panier-vider" type="button">Vider le panier</button>
     <button class="btn btn-contour btn-bloc" id="panier-fermer" type="button">Fermer</button>
   </div>
@@ -453,10 +465,12 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 <dialog id="menu" aria-labelledby="t-menu">
   <div class="det-corps">
     <h3 id="t-menu">☰ Menu</h3>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="btn-connexion" class="btn" type="button">π Se connecter avec Pi</button><span id="statut">Non connecté</span></div>
     <nav class="menu-liste" aria-label="Menu principal">
       <a href="#haut">🏠 Accueil</a>
       <button type="button" data-panier>🛒 Mon Panier</button>
       <a href="#produits">📦 Commander</a>
+      <a href="#paiement">💳 Moyens de paiement</a>
       <a href="#partenaire">🤝 Devenir Partenaire</a>
       <a href="#investisseurs">💰 Investisseurs</a>
       <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Contact / WhatsApp</a>
@@ -487,7 +501,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 
     <h4>2. POUR LES CLIENTS</h4>
     <p>2.1. Le client commande via le site ou WhatsApp.</p>
-    <p>2.2. Le paiement peut se faire en <strong>Cash à la livraison</strong> ou en <strong>Pi (Pi Network)</strong> selon les options affichées.</p>
+    <p>2.2. Le paiement peut se faire en <strong>Cash à la livraison</strong>, en <strong>Pi (Pi Network)</strong>, par <strong>Airtel Money, Orange Money ou M-Pesa</strong>, par <strong>virement bancaire</strong> (bientôt), par <strong>Western Union / MoneyGram</strong> ou en <strong>USDT (crypto)</strong>, selon les options affichées.</p>
     <p>2.3. Les prix affichés sont ceux du Vendeur, Genesis peut ajouter des frais de livraison et de service.</p>
     <p>2.4. La livraison se fait à Bukavu et Goma. Les délais peuvent varier selon la disponibilité du produit et la distance.</p>
     <p>2.5. En cas d'indisponibilité, le client sera contacté pour un remboursement ou un remplacement.</p>
@@ -702,7 +716,7 @@ function dessinerProduits(){
         <span class="prix-pi">${fmtPi(p.usd)} Pi GCV</span>
         <div class="rangee">
           <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${lienWA(p.nom + " (" + p.usd + "$)")}">${ICO_WA}Commander</a>
-          <button class="btn btn-contour" type="button" data-ajout="${p.id}">🛒 Ajouter au panier</button>
+          <button class="btn btn-contour" type="button" data-ajout="${p.id}">🛒 Ajouter</button>
         </div>
       </div>
     </article>`).join("") : `<p class="vide">Aucun produit trouvé. Essaie un autre mot ou une autre catégorie.</p>`;
@@ -795,7 +809,7 @@ function majPanier(){
   $("total").textContent = total + "$";
   $("total-pi").textContent = "≈ " + fmtPi(total) + " Pi GCV. Livraison à " + ville + ". Paiement à confirmer sur WhatsApp.";
   const lignes = ids.map(id => "- " + panier[id] + " x " + PRODUITS[id].nom + " (" + PRODUITS[id].usd + "$)").join("\n");
-  $("panier-wa").href = lienWA("\n" + lignes + "\nTotal : " + total + "$");
+  $("panier-wa").href = lienWA("\n" + lignes + "\nTotal : " + total + "$\nMoyen de paiement : " + $("moyen").value);
   $("panier-wa").style.display = ids.length ? "" : "none";
   $("panier-vider").style.display = ids.length ? "" : "none";
 }
@@ -864,6 +878,52 @@ $("det-pay").addEventListener("click", () => {
 $("det-fermer").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("click", e => { if(e.target === $("detail")) $("detail").close(); });
 
+/* ================== MOYENS DE PAIEMENT ================== */
+const PAIEMENTS = [
+  { ico:"💵", nom:"Cash à la livraison", info:"Tu paies en main propre au livreur, à Bukavu ou à Goma." },
+  { ico:"π",  nom:"Pi Network (Pi)", info:"Paiement en Pi GCV, à confirmer sur WhatsApp." },
+  { ico:"📱", nom:"Airtel Money", etiquette:"Numéro Airtel Money", compte:"+243983157316" },
+  { ico:"🟠", nom:"Orange Money", etiquette:"Numéro Orange Money", compte:"+243895514171" },
+  { ico:"🟢", nom:"M-Pesa", etiquette:"Numéro M-Pesa", compte:"+243836837108" },
+  { ico:"🏦", nom:"Virement bancaire", bientot:true, info:"Bientôt disponible." },
+  { ico:"🌍", nom:"Western Union", etiquette:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN", info:"MoneyGram : demande les détails sur WhatsApp." },
+  { ico:"₮",  nom:"USDT (TRC20)", etiquette:"Adresse USDT, réseau TRC20 (TRON)", compte:"TSrLePaWj3Hw7BURhko2kv8Ubt1c2DFHVz", info:"Envoie uniquement de l'USDT sur le réseau TRC20." },
+  { ico:"₮",  nom:"USDT (BEP20)", etiquette:"Adresse USDT, réseau BEP20 (BNB Smart Chain)", compte:"0xb92D9b70302F2e40FAaF5FEe8Aab4735456207E1", info:"Envoie uniquement de l'USDT sur le réseau BEP20." }
+];
+
+function dessinerPaiements(){
+  $("paiements").innerHTML = PAIEMENTS.map((m, i) => `
+    <div class="pay${m.bientot ? " bientot" : ""}">
+      <b>${m.ico} ${esc(m.nom)}</b>
+      ${m.compte ? `<small>${esc(m.etiquette)}</small><div class="num">${esc(m.compte)}</div><button class="btn btn-contour" type="button" data-copier="${i}">Copier</button>` : ""}
+      ${m.info ? `<small>${esc(m.info)}</small>` : ""}
+    </div>`).join("");
+  $("moyen").innerHTML = PAIEMENTS.filter(m => !m.bientot).map(m => `<option>${esc(m.nom)}</option>`).join("");
+}
+function copierSecours(texte, ok){
+  const t = document.createElement("textarea");
+  t.value = texte; t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  try{ document.execCommand("copy"); ok(); }catch(e){ message("Copie impossible : appuie longtemps sur le texte pour le copier.", "erreur"); }
+  t.remove();
+}
+function copier(texte){
+  const ok = () => message("Copié ✔", "ok");
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texte).then(ok).catch(() => copierSecours(texte, ok));
+  else copierSecours(texte, ok);
+}
+$("paiements").addEventListener("click", e => {
+  const b = e.target.closest("[data-copier]");
+  if(b) copier(PAIEMENTS[Number(b.dataset.copier)].compte);
+});
+$("moyen").addEventListener("change", majPanier);
+/* un lien interne (#...) dans une fenêtre ferme d'abord la fenêtre */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  const f = e.target.closest("dialog");
+  if(a && f && !a.hasAttribute("data-termes")) f.close();
+});
+
 /* ================== MENU, FORMULAIRES, TERMES ================== */
 $("btn-menu").addEventListener("click", () => $("menu").showModal());
 $("menu-fermer").addEventListener("click", () => $("menu").close());
@@ -871,7 +931,7 @@ $("menu").addEventListener("click", e => {
   if(e.target === $("menu")){ $("menu").close(); return; }
   if(e.target.closest("[data-panier]")){ $("menu").close(); $("panier").showModal(); return; }
   if(e.target.closest("[data-termes]")){ $("menu").close(); $("termes").showModal(); return; }
-  if(e.target.closest("a")) $("menu").close();
+  if(e.target.closest("a") || e.target.closest("#btn-connexion")) $("menu").close();
 });
 document.addEventListener("click", e => {
   const t = e.target.closest("a[data-termes]");
@@ -913,6 +973,7 @@ $("form-investisseur").addEventListener("submit", e => {
 
 /* ================== DÉMARRAGE ================== */
 $("ville").value = ville;
+dessinerPaiements();
 majPanier();
 dessinerTuiles();
 dessinerProduits();

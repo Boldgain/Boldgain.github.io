@@ -342,57 +342,9 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
       </div>
     </section>
 
-    <!-- ===== Devenir Partenaire Vendeur ===== -->
-    <section class="carte-form" id="partenaire" aria-labelledby="t-part">
-      <div>
-        <h2 id="t-part">🤝 Devenir Partenaire Vendeur</h2>
-        <p>Tu as une boutique ou des marchandises ? Confie-les à Genesis : on les promeut, on les vend et on les livre à Bukavu et Goma.</p>
-      </div>
-      <div class="points">
-        <div class="point">📦 Tu restes propriétaire de tes marchandises jusqu'à la vente</div>
-        <div class="point">💸 Commission Genesis de 5% à 10%, fixée avec toi avant la mise en vente</div>
-        <div class="point">✅ Paiement après la livraison confirmée (Cash, Mobile Money ou Pi)</div>
-      </div>
-      <form class="formulaire" id="form-partenaire">
-        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
-        <label>Nom de ta boutique ou entreprise (facultatif)<input name="boutique"></label>
-        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
-        <label>Ville
-          <select name="ville" required>
-            <option value="Bukavu">Bukavu</option>
-            <option value="Goma">Goma</option>
-            <option value="Autre">Autre ville</option>
-          </select>
-        </label>
-        <label>Produits que tu veux vendre<textarea name="produits" required placeholder="Ex : téléphones, vêtements, souliers..."></textarea></label>
-        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
-        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
-      </form>
-    </section>
+    
 
-    <!-- ===== Investisseurs ===== -->
-    <section class="carte-form" id="investisseurs" aria-labelledby="t-inv">
-      <div>
-        <h2 id="t-inv">💰 Investisseurs</h2>
-        <p>Soutiens le développement de Genesis, où que tu sois dans le monde. Aucune limite de ville ni de pays.</p>
-      </div>
-      <div class="points">
-        <div class="point">🌍 Ouvert aux investisseurs du monde entier</div>
-        <div class="point">📄 Investissement contre des parts de l'entreprise, avec un Contrat d'Investissement signé</div>
-        <div class="point">📊 Rapports réguliers et transparence sur l'utilisation des fonds</div>
-      </div>
-      <form class="formulaire" id="form-investisseur">
-        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
-        <label>Pays et ville<input name="lieu" required placeholder="Ex : Goma, RDC"></label>
-        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
-        <label>Adresse e-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
-        <label>Montant envisagé (facultatif)<input name="montant" placeholder="Ex : 500 $"></label>
-        <label>Message (facultatif)<textarea name="message"></textarea></label>
-        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
-        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
-        <p class="avertissement">Un investissement comporte des risques. Les montants, parts et bénéfices sont fixés uniquement dans le Contrat d'Investissement signé par les deux parties.</p>
-      </form>
-    </section>
+    
 
     <!-- ===== Pi Guide ===== -->
     <section class="guide" id="guide" aria-labelledby="t-guide">
@@ -414,7 +366,7 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
   <div class="wrap">
     <div><strong>GENESIS-PI Bukavu · Goma</strong><br>Pi Guide &amp; Delivery</div>
     <div>📞 <a href="tel:+243895514171">+243 895 514 171</a> · Paiement en $, FC et Pi GCV</div>
-    <div><a class="lien-termes" href="#" data-termes>Termes et Conditions</a> · <a class="lien-termes" href="#partenaire">Devenir Partenaire</a> · <a class="lien-termes" href="#investisseurs">Investisseurs</a></div>
+    <div><a class="lien-termes" href="#" data-termes>Termes et Conditions</a> · <a class="lien-termes" href="#" data-partenaire>Devenir Partenaire</a> · <a class="lien-termes" href="#" data-investisseur>Investisseurs</a></div>
     <div>💳 <a class="lien-termes" href="#" data-paiement>Moyens de paiement</a> · <a class="lien-termes" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100067597404980">Facebook</a> · <a class="lien-termes" target="_blank" rel="noopener noreferrer" href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question.">WhatsApp</a></div>
     <div class="cop">© GENESIS-PI Bukavu · Goma</div>
   </div>
@@ -474,6 +426,68 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
   </div>
 </dialog>
 
+<!-- ===== Fenêtre : Devenir Partenaire Vendeur ===== -->
+<dialog id="fen-partenaire" aria-labelledby="t-part">
+    <div class="carte-form" style="border:0;border-radius:0;margin:0">
+      <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
+      
+      <div>
+        <h2 id="t-part">🤝 Devenir Partenaire Vendeur</h2>
+        <p>Tu as une boutique ou des marchandises ? Confie-les à Genesis : on les promeut, on les vend et on les livre à Bukavu et Goma.</p>
+      </div>
+      <div class="points">
+        <div class="point">📦 Tu restes propriétaire de tes marchandises jusqu'à la vente</div>
+        <div class="point">💸 Commission Genesis de 5% à 10%, fixée avec toi avant la mise en vente</div>
+        <div class="point">✅ Paiement après la livraison confirmée (Cash, Mobile Money ou Pi)</div>
+      </div>
+      <form class="formulaire" id="form-partenaire">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Nom de ta boutique ou entreprise (facultatif)<input name="boutique"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Ville
+          <select name="ville" required>
+            <option value="Bukavu">Bukavu</option>
+            <option value="Goma">Goma</option>
+            <option value="Autre">Autre ville</option>
+          </select>
+        </label>
+        <label>Produits que tu veux vendre<textarea name="produits" required placeholder="Ex : téléphones, vêtements, souliers..."></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+      </form>
+    <button class="btn btn-contour btn-bloc" type="button" data-fermer>Fermer</button>
+    </div>
+</dialog>
+
+<!-- ===== Fenêtre : Investisseurs ===== -->
+<dialog id="fen-investisseur" aria-labelledby="t-inv">
+    <div class="carte-form" style="border:0;border-radius:0;margin:0">
+      <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
+      
+      <div>
+        <h2 id="t-inv">💰 Investisseurs</h2>
+        <p>Soutiens le développement de Genesis, où que tu sois dans le monde. Aucune limite de ville ni de pays.</p>
+      </div>
+      <div class="points">
+        <div class="point">🌍 Ouvert aux investisseurs du monde entier</div>
+        <div class="point">📄 Investissement contre des parts de l'entreprise, avec un Contrat d'Investissement signé</div>
+        <div class="point">📊 Rapports réguliers et transparence sur l'utilisation des fonds</div>
+      </div>
+      <form class="formulaire" id="form-investisseur">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Pays et ville<input name="lieu" required placeholder="Ex : Goma, RDC"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Adresse e-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
+        <label>Montant envisagé (facultatif)<input name="montant" placeholder="Ex : 500 $"></label>
+        <label>Message (facultatif)<textarea name="message"></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+        <p class="avertissement">Un investissement comporte des risques. Les montants, parts et bénéfices sont fixés uniquement dans le Contrat d'Investissement signé par les deux parties.</p>
+      </form>
+    <button class="btn btn-contour btn-bloc" type="button" data-fermer>Fermer</button>
+    </div>
+</dialog>
+
 <!-- ===== Menu ☰ ===== -->
 <dialog id="menu" aria-labelledby="t-menu">
   <div class="det-corps">
@@ -484,8 +498,8 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
       <button type="button" data-panier>🛒 Mon Panier</button>
       <a href="#produits">📦 Commander</a>
       <button type="button" data-paiement>💳 Moyens de paiement</button>
-      <a href="#partenaire">🤝 Devenir Partenaire</a>
-      <a href="#investisseurs">💰 Investisseurs</a>
+      <button type="button" data-partenaire>🤝 Devenir Partenaire</button>
+      <button type="button" data-investisseur>💰 Investisseurs</button>
       <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Contact / WhatsApp</a>
       <a href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
       <button type="button" data-termes>📄 Termes et Conditions</button>
@@ -1025,6 +1039,8 @@ $("menu").addEventListener("click", e => {
   if(e.target.closest("[data-panier]")){ $("menu").close(); $("panier").showModal(); return; }
   if(e.target.closest("[data-termes]")){ $("menu").close(); $("termes").showModal(); return; }
   if(e.target.closest("[data-paiement]")){ $("menu").close(); ouvrirPaiement(null); return; }
+  if(e.target.closest("[data-partenaire]")){ $("menu").close(); $("fen-partenaire").showModal(); return; }
+  if(e.target.closest("[data-investisseur]")){ $("menu").close(); $("fen-investisseur").showModal(); return; }
   if(e.target.closest("a") || e.target.closest("#btn-connexion")) $("menu").close();
 });
 document.addEventListener("click", e => {
@@ -1032,6 +1048,12 @@ document.addEventListener("click", e => {
   if(t){ e.preventDefault(); $("termes").showModal(); }
   const pm = e.target.closest("a[data-paiement]");
   if(pm){ e.preventDefault(); ouvrirPaiement(null); }
+  const pa = e.target.closest("a[data-partenaire]");
+  if(pa){ e.preventDefault(); $("fen-partenaire").showModal(); }
+  const iv = e.target.closest("a[data-investisseur]");
+  if(iv){ e.preventDefault(); $("fen-investisseur").showModal(); }
+  const fm = e.target.closest("[data-fermer]");
+  if(fm) fm.closest("dialog").close();
 });
 $("termes-fermer").addEventListener("click", () => $("termes").close());
 $("termes").addEventListener("click", e => { if(e.target === $("termes")) $("termes").close(); });
@@ -1041,8 +1063,11 @@ function envoyerWhatsApp(texte){
   if(!window.open(url, "_blank", "noopener")) location.href = url;
 }
 const CONDITIONS = "J'ai lu et accepté les Termes et Conditions (version du 15 décembre 2026).";
+$("fen-partenaire").addEventListener("click", e => { if(e.target === $("fen-partenaire")) $("fen-partenaire").close(); });
+$("fen-investisseur").addEventListener("click", e => { if(e.target === $("fen-investisseur")) $("fen-investisseur").close(); });
 $("form-partenaire").addEventListener("submit", e => {
   e.preventDefault();
+  $("fen-partenaire").close();
   const d = new FormData(e.target);
   envoyerWhatsApp(
     "🤝 DEMANDE PARTENAIRE VENDEUR - Genesis\n" +
@@ -1055,6 +1080,7 @@ $("form-partenaire").addEventListener("submit", e => {
 });
 $("form-investisseur").addEventListener("submit", e => {
   e.preventDefault();
+  $("fen-investisseur").close();
   const d = new FormData(e.target);
   envoyerWhatsApp(
     "💰 DEMANDE INVESTISSEUR - Genesis\n" +

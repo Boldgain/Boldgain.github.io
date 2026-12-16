@@ -1228,36 +1228,7 @@ document.addEventListener("click", e => {
   const f = e.target.closest("dialog");
   if(a && f && !a.hasAttribute("data-termes") && !a.hasAttribute("data-paiement")) f.close();
 });
-
-/* ================== CALCULATEUR DE PARTS ================== */
-const PARTS = { TOTAL: 10000, PRIX: 10, MIN: 100, MAX_INVESTISSEURS: 4900 };  // 4 900 parts = 49% (le fondateur garde 51%)
-const fmtNb = n => n.toLocaleString("fr-FR");
-$("montant-invest").addEventListener("input", () => {
-  const saisie = $("montant-invest").value;
-  const montant = Number(saisie);
-  const res = $("resultat-parts"), alerte = $("calc-alerte");
-  res.hidden = true;
-  alerte.hidden = true;
-  if(!saisie) return;
-  if(!(montant >= PARTS.MIN)){
-    alerte.textContent = "Investissement minimum : " + PARTS.MIN + " $ (10 parts).";
-    alerte.hidden = false;
-    return;
-  }
-  const parts = Math.floor(montant / PARTS.PRIX);
-  if(parts > PARTS.MAX_INVESTISSEURS){
-    alerte.textContent = "Les investisseurs se partagent au maximum 49% de Genesis : " + fmtNb(PARTS.MAX_INVESTISSEURS) + " parts (" + fmtNb(PARTS.MAX_INVESTISSEURS * PARTS.PRIX) + " $) au total.";
-    alerte.hidden = false;
-    return;
-  }
-  $("nb-parts").textContent = fmtNb(parts);
-  $("pourcent-parts").textContent = (parts / PARTS.TOTAL * 100).toFixed(2).replace(".", ",") + "%";
-  $("benefice-parts").textContent = fmtNb(Math.round(10000 * parts / PARTS.TOTAL)) + " $";
-  res.hidden = false;
-  /* recopie le montant dans le formulaire */
-  document.querySelector('#form-investisseur [name="montant"]').value = (parts * PARTS.PRIX) + " $";
-});
-
+ 
 /* ================== MENU, FORMULAIRES, TERMES ================== */
 $("btn-menu").addEventListener("click", () => $("menu").showModal());
 $("menu-fermer").addEventListener("click", () => $("menu").close());

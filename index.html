@@ -388,6 +388,82 @@ dialog::backdrop{background:rgba(12,12,14,.7)}
 <div style="text-align:center; margin:18px 0 28px;">
 <a href="boutique.html" class="btn" style="padding:15px 32px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;background:var(--or);color:#000">Voir les nouveautés →</a>
 </div>
+   <!-- ===== GENESIS - DOSSIER genesis-images - DÉFILEMENT ===== -->
+<style>
+  .genesis-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 5px 12px 10px 12px;
+    scrollbar-width: none;
+  }
+  .genesis-scroll::-webkit-scrollbar { display: none; }
+  .genesis-card {
+    min-width: 240px;
+    background: #111111 !important;
+    border: 2px solid #C9A227 !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    text-decoration: none !important;
+    display: block;
+  }
+  .genesis-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+  .genesis-card .nom {
+    padding: 10px 12px 12px 12px;
+    text-align: center;
+  }
+  .genesis-card .nom b {
+    color: #FFFFFF !important;
+    font-size: 17px;
+    display: block;
+  }
+  .genesis-card .nom span {
+    background: #C9A227 !important;
+    color: #000000 !important;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 7px;
+  }
+  .swipe-info {
+    text-align: center;
+    color: #C9A227 !important;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 0 2px 0;
+  }
+</style>
+
+<div class="swipe-info">👉 Glisse avec le doigt de gauche à droite 👉</div>
+
+<div class="genesis-scroll">
+  <a href="#" class="genesis-card">
+    <img src="genesis-images/Partenaire.jpg" alt="Devenir Partenaire">
+    <div class="nom"><b>Devenir Partenaire</b><span>REJOINDRE →</span></div>
+  </a>
+
+  <a href="#" class="genesis-card">
+    <img src="genesis-images/investisseurs.jpg" alt="Investisseurs">
+    <div class="nom"><b>Investisseurs</b><span>INVESTIR →</span></div>
+  </a>
+
+  <a href="#" class="genesis-card">
+    <img src="genesis-images/commissions.jpg" alt="Commissions">
+    <div class="nom"><b>Commissions</b><span>GAGNER →</span></div>
+  </a>
+</div>
+<!-- ===== FIN ===== -->
     <!-- ===== Comment commander ===== -->
     <section class="section comment" aria-labelledby="t-comment">
       <h2 id="t-comment">Comment commander ?</h2>

@@ -310,6 +310,10 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
 @media(max-width:767px){
   .boldgain{ flex-wrap:wrap !important; justify-content:center !important; text-align:center !important; }
 }
+
+/* ---------- Logos de paiement (orange, airtel, mpesa, usdt, pi, western) ---------- */
+.pay-tete .logo-pay{width:70px;height:52px;border-radius:10px}
+.pay-tete .logo-pay img{padding:4px}
 </style>
 </head>
 <body>
@@ -1008,17 +1012,19 @@ $("det-fermer").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("click", e => { if(e.target === $("detail")) $("detail").close(); });
 
 /* ================== MOYENS DE PAIEMENT ================== */
-const DOSSIER_LOGOS = "images/paiements/";   // mets ici les vrais logos : airtel-money.png, orange-money.png...
+/* Les logos (orange.png, airtel.png, mpesa.png, usdt.png, pi.png, western.png)
+   sont dans le même dossier que index.html. */
+const DOSSIER_LOGOS = "";
 const EXT_LOGOS = [".png", ".svg", ".jpg", ".webp"];
 /* logo = nom du fichier (sans extension) ; sigle + couleur = affichage de secours si le logo est absent */
 const PAIEMENTS = [
   { nom:"Cash à la livraison", sigle:"💵", couleur:"#14803c", info:"Tu paies en main propre au livreur, à Bukavu ou à Goma." },
   { nom:"Pi Network (Pi)", logo:"pi", sigle:"π", couleur:"#7b2ff7", info:"Paiement en Pi GCV." },
-  { nom:"Airtel Money", logo:"airtel-money", sigle:"AM", couleur:"#e40000", etiquette:"Numéro Airtel Money", compte:"+243983157316" },
-  { nom:"Orange Money", logo:"orange-money", sigle:"OM", couleur:"#ff7900", etiquette:"Numéro Orange Money", compte:"+243895514171" },
-  { nom:"M-Pesa", logo:"m-pesa", sigle:"M-P", couleur:"#43b02a", etiquette:"Numéro M-Pesa", compte:"+243836837108" },
+  { nom:"Airtel Money", logo:"airtel", sigle:"AM", couleur:"#e40000", etiquette:"Numéro Airtel Money", compte:"+243983157316" },
+  { nom:"Orange Money", logo:"orange", sigle:"OM", couleur:"#ff7900", etiquette:"Numéro Orange Money", compte:"+243895514171" },
+  { nom:"M-Pesa", logo:"mpesa", sigle:"M-P", couleur:"#43b02a", etiquette:"Numéro M-Pesa", compte:"+243836837108" },
   { nom:"Virement bancaire", sigle:"🏦", couleur:"#4c1d95", bientot:true, info:"Bientôt disponible." },
-  { nom:"Western Union", logo:"western-union", sigle:"WU", couleur:"#ffdd00", texte:"#000", etiquette:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN", info:"MoneyGram : demande les détails sur WhatsApp." },
+  { nom:"Western Union", logo:"western", sigle:"WU", couleur:"#ffdd00", texte:"#000", etiquette:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN", info:"MoneyGram : demande les détails sur WhatsApp." },
   { nom:"USDT (TRC20)", logo:"usdt", sigle:"₮", couleur:"#26a17b", etiquette:"Adresse USDT, réseau TRC20 (TRON)", compte:"TSrLePaWj3Hw7BURhko2kv8Ubt1c2DFHVz", info:"Envoie uniquement de l'USDT sur le réseau TRC20." },
   { nom:"USDT (BEP20)", logo:"usdt", sigle:"₮", couleur:"#26a17b", etiquette:"Adresse USDT, réseau BEP20 (BNB Smart Chain)", compte:"0xb92D9b70302F2e40FAaF5FEe8Aab4735456207E1", info:"Envoie uniquement de l'USDT sur le réseau BEP20." }
 ];

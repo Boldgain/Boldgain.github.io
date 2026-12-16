@@ -1287,21 +1287,6 @@ $("form-partenaire").addEventListener("submit", e => {
     "Produits à vendre : " + d.get("produits") + "\n\n" + CONDITIONS);
   message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
 });
-$("form-investisseur").addEventListener("submit", e => {
-  e.preventDefault();
-  $("fen-investisseur").close();
-  const d = new FormData(e.target);
-  envoyerWhatsApp(
-    "💰 DEMANDE INVESTISSEUR - Genesis\n" +
-    "Nom : " + d.get("nom") + "\n" +
-    "Pays / ville : " + d.get("lieu") + "\n" +
-    "WhatsApp : " + d.get("tel") + "\n" +
-    "E-mail : " + (d.get("email") || "-") + "\n" +
-    "Montant envisagé : " + (d.get("montant") || "-") + ($("nb-parts").textContent !== "0" && !$("resultat-parts").hidden ? " (" + $("nb-parts").textContent + " parts, " + $("pourcent-parts").textContent + " de Genesis)" : "") + "\n" +
-    "Message : " + (d.get("message") || "-") + "\n\n" + CONDITIONS);
-  message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
-});
-
 /* ================== DÉMARRAGE ================== */
 $("ville").value = ville;
 majPanier();

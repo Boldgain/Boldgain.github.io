@@ -1318,5 +1318,82 @@ button, .btn, .btn-payer {
   color: #000000 !important;
   border: 1px solid #C9A227 !important;
   font-weight: 800 !important;
+}/* ===== GENESIS FIX FINAL PRO - NOIR + OR - TOUT CORRIGÉ ===== */
+
+/* 1. TOUT LE SITE EN NOIR */
+body, .container, main, .page {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+/* 2. MENU - TOUT UNIFORME, PLUS DE BLANC / DORÉ ALTERNÉ */
+.menu a, .menu-item, .sidebar a, .drawer a {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #C9A227 !important;
+  border-radius: 14px !important;
+}
+.menu a span, .menu-item span, .sidebar a span, .drawer a span,
+.menu a div, .menu-item div {
+  color: #FFFFFF !important;
+  background: transparent !important;
+}
+.menu a img, .menu-item img {
+  background: #C9A227 !important;
+  border-radius: 10px !important;
+}
+
+/* 3. TEXTES INVISIBLES SUR LA PAGE D'ACCUEIL */
+h1, h2, h3, h4, p, span, div, small, b, strong, label {
+  color: #FFFFFF !important;
+}
+/* Sauf dans les boutons dorés et la recherche */
+button, .btn, .btn-gold, .btn-payer, .btn-chercher {
+  color: #000000 !important;
+}
+button span, .btn span {
+  color: #000000 !important;
+}
+
+/* 4. CARTES CATÉGORIES - RESTENT DORÉES MAIS TEXTE NOIR LISIBLE */
+.categorie, .category-card, .cat-card {
+  background: #C9A227 !important;
+}
+.categorie *, .category-card *, .cat-card * {
+  color: #000000 !important;
+}
+
+/* 5. RECHERCHE - NE PLUS COUPER LE TEXTE */
+input[type="text"], input[type="search"], .search-input {
+  width: 100% !important;
+  color: #000000 !important;
+  background: #FFFFFF !important;
+  font-size: 15px !important;
+}
+input::placeholder {
+  color: #777777 !important;
+}
+
+/* 6. BOUTONS FACEBOOK / WHATSAPP - NE CACHENT PLUS LES PRODUITS */
+.fb-float, .wa-float, .float-btn, a[href*="facebook"], a[href*="wa.me"] {
+  bottom: 20px !important;
+  right: 12px !important;
+  width: 48px !important;
+  height: 48px !important;
+  z-index: 999 !important;
+}
+.wa-float, a[href*="wa.me"] {
+  bottom: 80px !important;
+}
+
+/* 7. SECTION INFO - LIVRAISON / PAIEMENT / SUPPORT */
+.info-box, .feature, .avantage {
+  background: #111111 !important;
+  border: 1px solid #222222 !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+}
+.info-box *, .feature *, .avantage * {
+  color: #FFFFFF !important;
 }</style></body>
 </html>

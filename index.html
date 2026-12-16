@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Genesis - Pi Guide & Delivery | Bukavu & Goma</title>
 <meta name="description" content="Boutique et livraison à Bukavu et Goma : téléphones, tablettes, accessoires, vêtements et souliers. Paiement en $, FC et Pi GCV.">
-<meta name="theme-color" content="#4c1d95">
+<meta name="theme-color" content="#0c0c0e">
 <meta name="format-detection" content="telephone=no">
 
 <!-- Partage (WhatsApp, Facebook...) -->
@@ -21,157 +21,177 @@
 <link rel="icon" href="IMG-20261212-WA0029.jpg">
  <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 
 <style>
 :root{
-  --violet:#7b2ff7; --violet-fonce:#4c1d95; --nuit:#1e0b4b; --lilas:#f3effb;
-  --fond:#f4f2fa; --carte:#fff; --texte:#1b1530; --gris:#6a6580; --bord:#e6e1f2;
-  --wa:#1da851; --or:#ffb703; --rayon:14px;
+  /* Palette premium : noir, ivoire, or (les anciens noms de variables sont conservés) */
+  --violet:#111111; --violet-fonce:#17151c; --nuit:#0c0c0e; --lilas:#f3ede0;
+  --fond:#f7f3ea; --carte:#fff; --texte:#17151c; --gris:#7a7467; --bord:#e4dccb;
+  --wa:#1b7a43; --or:#b8964a; --or-clair:#d9bc7a; --rayon:8px;
+  --serif:"Cormorant Garamond","Didot","Bodoni MT",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.45;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--fond);color:var(--texte);line-height:1.5;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+::selection{background:var(--or);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
 /* ---------- Boutons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.88rem;color:#fff;background:var(--violet);transition:background .15s,transform .1s}
-.btn:hover{background:var(--violet-fonce)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:6px;padding:10px 18px;font-weight:700;font-size:.84rem;letter-spacing:.03em;color:#fff;background:var(--violet);transition:background .2s,color .2s,border-color .2s,transform .1s}
+.btn:hover{background:var(--or)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn-wa{background:var(--wa)}
-.btn-wa:hover{background:#15823d}
-.btn-contour{background:transparent;color:var(--violet);border:2px solid var(--violet)}
-.btn-contour:hover{background:var(--lilas)}
+.btn-wa:hover{background:#14602f}
+.btn-contour{background:transparent;color:var(--violet);border:1.5px solid var(--violet)}
+.btn-contour:hover{background:var(--violet);color:#fff}
 .btn-blanc{background:#fff;color:var(--violet-fonce)}
-.btn-blanc:hover{background:var(--lilas)}
+.btn-blanc:hover{background:var(--or-clair);color:#000}
 .btn-fantome{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 .btn-fantome:hover{background:rgba(255,255,255,.25)}
 .btn-bloc{width:100%}
 
+/* ---------- Bandeau d'annonce ---------- */
+.annonce{background:#17151c;color:var(--or-clair);text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
+
 /* ---------- Barre du haut ---------- */
-.entete{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--bord);padding-top:env(safe-area-inset-top,0)}
-.entete .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.marque{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--violet-fonce)}
-.marque img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--violet);background:#fff}
-.marque small{display:block;font-size:.7rem;font-weight:600;color:var(--gris);margin-top:-3px}
-.recherche{flex:1 1 280px;order:3;display:flex;border:2px solid var(--violet);border-radius:999px;overflow:hidden;background:#fff}
-.recherche input{flex:1;min-width:0;border:0;padding:10px 16px;font-size:1rem;background:transparent}
+.entete{position:sticky;top:0;z-index:20;background:var(--nuit);border-bottom:1px solid var(--or);padding-top:env(safe-area-inset-top,0)}
+.entete .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:#fff}
+.marque img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--or);background:#fff}
+.marque small{display:block;font-size:.7rem;font-weight:600;color:var(--or-clair);margin-top:-3px}
+.recherche{flex:1 1 280px;order:3;display:flex;border:1.5px solid var(--or);border-radius:8px;overflow:hidden;background:#fff}
+.recherche input{flex:1;min-width:0;border:0;padding:11px 16px;font-size:1rem;background:transparent;color:var(--texte)}
 .recherche input:focus{outline:none}
-.recherche button{border:0;background:var(--violet);color:#fff;padding:0 18px;font-weight:700}
+.recherche button{border:0;background:var(--or);color:#fff;padding:0 22px;font-weight:700;letter-spacing:.04em}
+.recherche button:hover{background:#9c7d3a}
 .compte{margin-left:auto;display:flex;align-items:center;gap:10px}
+.entete .btn{background:transparent;border:1.5px solid var(--or);color:var(--or-clair)}
+.entete .btn:hover{background:var(--or);color:#000}
 #statut{font-size:.85rem;font-weight:700;color:var(--gris)}
 #statut.connecte{color:#14803c}
 @media(min-width:760px){.recherche{order:0}.compte{margin-left:0}}
-@media(max-width:400px){.marque{font-size:1.05rem}.marque small{font-size:.62rem}}
+@media(max-width:400px){.marque{font-size:1.1rem}.marque small{font-size:.62rem}}
 
 /* ---------- Bandeau principal ---------- */
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--nuit) 0%,#4c1d95 45%,#7b2ff7 100%)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.hero::before{width:420px;height:420px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
-.hero::after{width:360px;height:360px;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(255,183,3,.28),transparent 70%)}
-.hero .wrap{position:relative;display:grid;gap:22px;padding-top:38px;padding-bottom:38px}
-.hero h1{margin:0;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;max-width:640px}
-.hero p{margin:10px 0 0;max-width:560px;color:#e3d8ff;font-size:1.05rem}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.pastilles{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.pastille{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:600}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1.3fr 1fr;align-items:center}}
-.hero-carte{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--rayon);padding:18px;backdrop-filter:blur(6px)}
-.hero-carte h2{margin:0 0 6px;font-size:1.1rem}
-.hero-carte p{margin:0 0 12px;font-size:.95rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 420px at 90% -10%,rgba(184,150,74,.34),transparent 60%),linear-gradient(135deg,#0c0c0e 0%,#17151c 55%,#2a2114 100%)}
+.hero .wrap{position:relative;display:grid;gap:26px;padding-top:56px;padding-bottom:56px}
+.hero h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.06;max-width:700px}
+.hero p{margin:14px 0 0;max-width:540px;color:#d9d2c3;font-size:1.05rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .btn-blanc{background:var(--or);color:#000;padding:13px 26px}
+.hero .btn-blanc:hover{background:#fff}
+.pastilles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pastille{background:transparent;border:1px solid rgba(217,188,122,.5);color:var(--or-clair);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:600}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.5fr 1fr;align-items:center;padding-top:84px;padding-bottom:84px}}
+.hero-carte{background:rgba(255,255,255,.05);border:1px solid rgba(217,188,122,.4);border-radius:var(--rayon);padding:26px;backdrop-filter:blur(8px)}
+.hero-carte h2{margin:0 0 8px;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--or-clair)}
+.hero-carte p{margin:0 0 16px;font-size:.95rem}
 
 /* ---------- Catégories ---------- */
-.section{padding:26px 0 6px}
-.section h2{margin:0 0 14px;font-size:1.3rem}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
-.tuile{background:var(--carte);border:2px solid transparent;border-radius:var(--rayon);padding:14px 8px;text-align:center;box-shadow:0 1px 6px rgba(60,30,130,.08);font-weight:700;font-size:.88rem;color:var(--texte);transition:transform .12s,border-color .12s}
-.tuile:hover{transform:translateY(-2px);border-color:var(--violet)}
-.tuile[aria-pressed="true"]{border-color:var(--violet);background:var(--lilas)}
+.section{padding:34px 0 6px}
+.section h2{margin:0 0 18px;font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--nuit)}
+.section h2::after,.barre-liste h2::after{content:"";display:block;width:48px;height:2px;background:var(--or);margin-top:8px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tuile{background:var(--carte);border:1px solid var(--bord);border-radius:var(--rayon);padding:16px 8px;text-align:center;font-weight:600;font-size:.84rem;color:var(--texte);transition:transform .15s,border-color .15s,background .15s}
+.tuile:hover{transform:translateY(-3px);border-color:var(--or)}
+.tuile[aria-pressed="true"]{border-color:var(--nuit);background:var(--nuit);color:var(--or-clair)}
 .tuile .ico{display:block;font-size:1.9rem;margin-bottom:4px}
 
 /* ---------- Liste produits ---------- */
-.barre-liste{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
-.barre-liste h2{margin:0;font-size:1.3rem}
-.barre-liste span{color:var(--gris);font-size:.9rem}
-.tri{border:2px solid var(--bord);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem}
+.barre-liste{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:34px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--bord)}
+.barre-liste h2{margin:0;font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--nuit)}
+.barre-liste span{color:var(--gris);font-size:.85rem}
+.tri{border:1px solid var(--violet);background:#fff;color:var(--texte);border-radius:6px;padding:9px 12px;font:inherit;font-size:.85rem}
 .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:24px}
-@media(min-width:640px){.grille{grid-template-columns:repeat(3,1fr);gap:16px}}
-@media(min-width:980px){.grille{grid-template-columns:repeat(4,1fr)}}
-.produit{background:var(--carte);border-radius:var(--rayon);overflow:hidden;box-shadow:0 1px 8px rgba(60,30,130,.1);display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
-.produit:hover{box-shadow:0 8px 22px rgba(60,30,130,.18);transform:translateY(-3px)}
-.photo{position:relative;aspect-ratio:1/1;background:linear-gradient(160deg,#ece6fb,#f8f5ff);border:0;padding:0;width:100%}
-.photo img{width:100%;height:100%;object-fit:cover}
-.etiquette{position:absolute;left:8px;top:8px;background:var(--nuit);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
-.corps{padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
-.nom{font-weight:700;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-.prix{font-size:1.3rem;font-weight:800;color:var(--violet-fonce)}
-.prix-pi{font-size:.82rem;color:var(--violet);font-weight:700}
-.corps .btn{margin-top:auto;padding:7px 8px;font-size:.8rem;white-space:nowrap}
-.corps .rangee{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media(min-width:640px){.grille{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:980px){.grille{grid-template-columns:repeat(4,1fr);gap:22px}}
+.produit{background:var(--carte);border:1px solid var(--bord);border-radius:var(--rayon);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s,transform .25s}
+.produit:hover{border-color:var(--or);box-shadow:0 16px 36px rgba(12,12,14,.12);transform:translateY(-3px)}
+.photo{position:relative;aspect-ratio:1/1;background:#fff;border:0;border-bottom:1px solid var(--lilas);padding:0;width:100%}
+.photo img{width:100%;height:100%;object-fit:contain;padding:16px;transition:transform .5s}
+.produit:hover .photo img{transform:scale(1.05)}
+.etiquette{position:absolute;left:0;top:12px;background:var(--nuit);color:var(--or-clair);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:0 4px 4px 0}
+.corps{padding:14px 14px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.nom{font-weight:600;font-size:.94rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;color:var(--nuit)}
+.prix{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--nuit);margin-top:4px;line-height:1.1}
+.prix-pi{font-size:.78rem;color:var(--or);font-weight:700}
+.corps .btn{margin-top:auto;padding:9px 6px;font-size:.76rem;white-space:nowrap}
+.corps .rangee{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
 .vide{grid-column:1/-1;text-align:center;color:var(--gris);padding:40px 0}
 
 /* ---------- Pi Guide ---------- */
-.guide{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:20px;display:grid;gap:14px;margin:6px 0 30px}
+.guide{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:22px;display:grid;gap:14px;margin:6px 0 30px}
 .guide h2{margin:0}
 .guide p{margin:0;color:var(--gris)}
-.etapes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-.etape{background:var(--lilas);border-radius:12px;padding:12px;font-weight:600;font-size:.92rem}
+.etapes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.etape{background:#fff;border:1px solid var(--bord);border-top:2px solid var(--or);border-radius:var(--rayon);padding:16px 14px;font-weight:600;font-size:.9rem}
+.guide .etape{background:var(--lilas)}
 @media(min-width:760px){.guide{grid-template-columns:1fr 1.4fr;align-items:center}}
 
 /* ---------- Pied de page ---------- */
-footer{background:var(--nuit);color:#cfc3f0;margin-top:20px}
-footer .wrap{padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0));display:grid;gap:16px}
-footer strong{color:#fff}
-footer .cop{font-size:.85rem;opacity:.85}
+footer{background:var(--nuit);color:#b9b2a3;margin-top:40px;border-top:2px solid var(--or)}
+footer .wrap{padding-top:40px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0));display:grid;gap:16px}
+footer strong{color:#fff;font-size:1.05rem}
+footer .cop{font-size:.8rem;opacity:.7}
+footer .lien-termes{color:var(--or-clair);text-decoration:none;font-weight:600}
+footer .lien-termes:hover{color:#fff;text-decoration:underline}
+footer a[href^="tel"]{color:#fff}
+footer, footer *{text-align:center}
+footer div, footer p{margin-left:auto;margin-right:auto}
 
-/* ---------- Bandeau BOLDGAIN ---------- */
+/* ---------- Bandeau nouveau produit (déplacé dans le menu ☰) ---------- */
 .boldgain{text-align:center;background:#000;color:#fff;padding:15px}
 .boldgain h2{margin:0}
 .boldgain p{margin:1em 0}
-.boldgain a{display:inline-block;background:#25d366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:700}
+.boldgain a{display:inline-block;background:var(--or);color:#000;padding:12px 20px;border-radius:6px;font-weight:700}
 
 /* ---------- Message d'état ---------- */
-.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);max-width:calc(100% - 32px);background:#1b1530;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);max-width:calc(100% - 32px);background:#17151c;color:#fff;padding:12px 18px;border-radius:8px;border-left:3px solid var(--or);font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
 .toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.ok{background:#14803c}.toast.erreur{background:#b3261e}
+.toast.ok{background:#14803c;border-left-color:#8fe0ad}.toast.erreur{background:#b3261e;border-left-color:#ffb4ab}
 
-/* ---------- Bouton WhatsApp flottant ---------- */
+/* ---------- Boutons flottants ---------- */
 .flottants{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.flottant{box-shadow:0 6px 18px rgba(0,0,0,.28);width:52px;height:52px;padding:0;border-radius:50%}
+.flottant{box-shadow:0 8px 22px rgba(0,0,0,.3);width:52px;height:52px;padding:0;border-radius:50%}
 .flottant .ico-svg{width:28px;height:28px}
 
-/* ---------- Fenêtre détails ---------- */
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
-dialog::backdrop{background:rgba(20,8,50,.6)}
-.det-photo{aspect-ratio:4/3;background:linear-gradient(160deg,#ece6fb,#f8f5ff)}
-.det-photo img{width:100%;height:100%;object-fit:cover}
+/* ---------- Fenêtres ---------- */
+dialog{border:1px solid var(--or);border-radius:12px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--fond);color:var(--texte)}
+dialog::backdrop{background:rgba(12,12,14,.7)}
+.det-photo{aspect-ratio:4/3;background:#fff}
+.det-photo img{width:100%;height:100%;object-fit:contain;padding:14px}
 .det-corps{padding:18px;display:grid;gap:10px}
-.det-corps h3{margin:0;font-size:1.25rem}
-.det-prix{font-size:1.7rem;font-weight:800;color:var(--violet-fonce)}
-.det-pi{color:var(--violet);font-weight:700}
+.det-corps h3{margin:0;font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--nuit)}
+.det-prix{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--nuit);line-height:1}
+.det-pi{color:var(--or);font-weight:700}
 .det-note{font-size:.85rem;color:var(--gris);margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- Améliorations pro ---------- */
-.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--violet-fonce);padding:10px 16px;z-index:100;border-radius:0 0 10px 0;font-weight:700}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--nuit);padding:10px 16px;z-index:100;border-radius:0 0 10px 0;font-weight:700}
 .skip:focus{left:0}
 .confiance{background:#fff;border-bottom:1px solid var(--bord)}
-.confiance .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-top:14px;padding-bottom:14px}
+.confiance .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-top:16px;padding-bottom:16px}
 @media(min-width:760px){.confiance .wrap{grid-template-columns:repeat(4,1fr)}}
-.conf{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:700}
+.conf{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:700}
 .conf>span{font-size:1.6rem}
 .conf small{display:block;font-weight:500;color:var(--gris)}
-#nb-panier{background:var(--violet);color:#fff;border-radius:999px;min-width:22px;padding:0 6px;font-size:.8rem;line-height:22px;text-align:center}
+#nb-panier{background:var(--or);color:#000;border-radius:999px;min-width:22px;padding:0 6px;font-size:.8rem;line-height:22px;text-align:center}
 .ligne{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bord)}
 .ligne b{flex:1;font-size:.92rem}
 .qte{display:flex;align-items:center;gap:8px;font-weight:700}
-.qte button{width:30px;height:30px;border-radius:50%;border:2px solid var(--violet);background:#fff;color:var(--violet);font-weight:800;line-height:1}
-.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem}
+.qte button{width:30px;height:30px;border-radius:6px;border:1.5px solid var(--violet);background:#fff;color:var(--violet);font-weight:800;line-height:1}
+.total{display:flex;justify-content:space-between;font-family:var(--serif);font-weight:700;font-size:1.5rem}
 .panier-vide{text-align:center;color:var(--gris);padding:24px 0;margin:0}
 .comment{padding-bottom:6px}
 
@@ -189,43 +209,44 @@ dialog::backdrop{background:rgba(20,8,50,.6)}
 /* ---------- Menu ☰, formulaires, termes ---------- */
 [id]{scroll-margin-top:130px}
 .menu-liste{display:grid;gap:8px}
-.menu-liste a,.menu-liste button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--lilas);color:var(--texte);font-weight:700;font-size:1rem;text-align:left}
-.menu-liste a:hover,.menu-liste button:hover{background:#e7defa}
+.menu-liste a,.menu-liste button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--bord);border-radius:8px;background:#fff;color:var(--texte);font-weight:600;font-size:.95rem;text-align:left;transition:border-color .15s,background .15s}
+.menu-liste a:hover,.menu-liste button:hover{background:var(--lilas);border-color:var(--or)}
 .carte-form{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:20px;display:grid;gap:14px;margin:6px 0 24px}
-.carte-form h2{margin:0}
+.carte-form h2{margin:0;font-family:var(--serif);font-size:1.7rem;font-weight:600}
 .carte-form>p{margin:0;color:var(--gris)}
 .points{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.point{background:var(--lilas);border-radius:12px;padding:12px;font-weight:600;font-size:.9rem}
+.point{background:var(--lilas);border-left:3px solid var(--or);border-radius:6px;padding:12px;font-weight:600;font-size:.9rem}
 .formulaire{display:grid;gap:12px}
 .formulaire label{display:grid;gap:5px;font-weight:700;font-size:.9rem}
-.formulaire input,.formulaire select,.formulaire textarea{width:100%;border:2px solid var(--bord);border-radius:12px;padding:11px 12px;font:inherit;font-size:1rem;background:#fff;color:var(--texte)}
+.formulaire input,.formulaire select,.formulaire textarea{width:100%;border:1.5px solid var(--bord);border-radius:8px;padding:11px 12px;font:inherit;font-size:1rem;background:#fff;color:var(--texte)}
+.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:none;border-color:var(--or)}
 .formulaire textarea{min-height:90px;resize:vertical}
 .formulaire .accord{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:.9rem}
 .formulaire .accord input{width:20px;height:20px;margin-top:2px;flex:none}
-.formulaire .accord a{color:var(--violet);text-decoration:underline}
+.formulaire .accord a{color:var(--or);text-decoration:underline}
 .avertissement{font-size:.8rem;color:var(--gris);margin:0}
 .termes{padding:18px;display:grid;gap:6px}
-.termes h3{margin:0}
-.termes h4{margin:14px 0 4px;color:var(--violet-fonce)}
+.termes h3{margin:0;font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.termes h4{margin:14px 0 4px;color:var(--or);letter-spacing:.06em}
 .termes p,.termes li{font-size:.9rem;margin:4px 0}
 .termes ul{margin:4px 0;padding-left:20px}
 .termes .maj{color:var(--gris);font-size:.85rem}
-footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 
 /* ---------- Images Genesis (bannières + vignettes du menu) ---------- */
-.banniere{border-radius:12px;overflow:hidden;aspect-ratio:16/8;background:var(--lilas)}
+.banniere{border-radius:8px;overflow:hidden;aspect-ratio:16/8;background:var(--lilas)}
 .banniere img{width:100%;height:100%;object-fit:cover}
-.mini{position:relative;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;font-size:1.3rem}
+.mini{position:relative;width:40px;height:40px;border-radius:8px;background:var(--lilas);display:grid;place-items:center;overflow:hidden;flex:none;font-size:1.3rem}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---------- Calculateur de parts ---------- */
-.calc{background:#fff;border:2px solid #00c853;border-radius:15px;padding:18px;text-align:center;display:grid;gap:8px}
-.calc h3{margin:0;font-size:1.1rem}
+.calc{background:#fff;border:1px solid var(--bord);border-top:3px solid var(--or);border-radius:var(--rayon);padding:18px;text-align:center;display:grid;gap:8px}
+.calc h3{margin:0;font-family:var(--serif);font-size:1.4rem;font-weight:600}
 .calc label{font-weight:700;font-size:.9rem}
-.calc input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bord);font:inherit;font-size:1.1rem;text-align:center;color:var(--texte);background:#fff}
-.calc-res{background:#f0fff4;border-radius:12px;padding:12px}
+.calc input{width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--bord);font:inherit;font-size:1.1rem;text-align:center;color:var(--texte);background:#fff}
+.calc input:focus{outline:none;border-color:var(--or)}
+.calc-res{background:var(--lilas);border-radius:8px;padding:12px}
 .calc-res p{margin:4px 0}
-.calc-res b{color:#00a844;font-size:1.2rem}
+.calc-res b{color:var(--or);font-size:1.2rem}
 .calc-info{font-size:.8rem;color:var(--gris);margin:0}
 .calc-info b{color:var(--texte);font-size:inherit}
 .calc-res .calc-info b{color:var(--texte);font-size:.8rem}
@@ -234,86 +255,36 @@ footer .lien-termes{color:#fff;text-decoration:underline;font-weight:600}
 
 /* ---------- Moyens de paiement ---------- */
 .paiements{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.pay{background:var(--lilas);border-radius:12px;padding:12px;display:grid;gap:5px;align-content:start}
+.pay{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:12px;display:grid;gap:5px;align-content:start}
 .pay b{font-size:.98rem}
 .pay small{color:var(--gris);font-size:.8rem}
-.pay .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all;background:#fff;border-radius:8px;padding:7px 9px;user-select:all}
+.pay .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all;background:var(--lilas);border-radius:6px;padding:7px 9px;user-select:all}
 .pay .btn{padding:6px 12px;font-size:.8rem;justify-self:start}
 .pay.bientot{opacity:.7}
 .pay-liste{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pay-liste .logo-pay{width:34px;height:34px;border-radius:9px;font-size:.78rem}
+.pay-liste .logo-pay{width:34px;height:34px;border-radius:8px;font-size:.78rem}
 .pay-liste .logo-pay img{padding:3px}
-.pay-choix-btn{display:flex;align-items:center;gap:8px;padding:7px 8px;border:2px solid var(--bord);border-radius:12px;background:#fff;color:var(--texte);font-weight:700;font-size:.8rem;text-align:left;line-height:1.2}
-.pay-choix-btn:hover{border-color:var(--violet)}
-.pay-choix-btn[aria-pressed="true"]{border-color:var(--violet);background:var(--lilas)}
+.pay-choix-btn{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1.5px solid var(--bord);border-radius:8px;background:#fff;color:var(--texte);font-weight:700;font-size:.8rem;text-align:left;line-height:1.2}
+.pay-choix-btn:hover{border-color:var(--or)}
+.pay-choix-btn[aria-pressed="true"]{border-color:var(--nuit);background:var(--lilas)}
 .pay-choix-btn:disabled{opacity:.5;cursor:not-allowed}
 #pay-detail{display:grid;gap:8px}
 .pay-tete{display:flex;align-items:center;gap:10px}
-.logo-pay{position:relative;width:52px;height:52px;border-radius:12px;background:var(--c,#7b2ff7);display:grid;place-items:center;font-weight:800;font-size:1rem;flex:none;overflow:hidden}
+.logo-pay{position:relative;width:52px;height:52px;border-radius:10px;background:var(--c,#7b2ff7);display:grid;place-items:center;font-weight:800;font-size:1rem;flex:none;overflow:hidden}
 .logo-pay img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px}
-.pay-choix{display:grid;gap:4px;font-size:.85rem;font-weight:700}
-.pay-choix a{color:var(--violet);text-decoration:underline;font-weight:600}/* ===== GENESIS PRO - STYLE AMAZON ===== */
-.hero{ background:#fff !important; color:#111 !important; }
-.hero .wrap{ grid-template-columns:1.1fr 1fr !important; }
-.hero h1{ color:#111 !important; font-size:2.4rem !important; font-weight:800 !important; }
-.hero p{ color:#444 !important; font-size:1.1rem !important; }
-.hero-carte{ background:#f8f5ff !important; border:1px solid #e6e1f2 !important; color:#111 !important; }
-.hero-carte h2{ color:#111 !important; }
-.hero-carte p{ color:#555 !important; }
-
-.produit{ border:1px solid #e7e7e7 !important; box-shadow:none !important; border-radius:10px !important; overflow:hidden; }
-.produit:hover{ box-shadow:0 4px 20px rgba(0,0,0,0.12) !important; transform:none !important; }
-.photo{ background:#fff !important; aspect-ratio:1/1 !important; }
-.photo img{ object-fit:contain !important; padding:12px !important; }
-.etiquette{ background:#ff9900 !important; color:#111 !important; font-weight:800 !important; left:0 !important; top:10px !important; border-radius:0 6px 6px 0 !important; }
-.corps{ padding:14px !important; }
-.nom{ font-size:1rem !important; color:#111 !important; min-height:auto !important; line-height:1.3 !important; }
-.prix{ font-size:1.5rem !important; color:#111 !important; font-weight:800 !important; margin-top:6px !important; }
-.prix-pi{ color:#007185 !important; font-size:.9rem !important; }
-.corps .btn{ background:#ff9900 !important; color:#111 !important; border-radius:20px !important; font-weight:700 !important; padding:9px !important; }
-.corps .btn-contour{ background:#fff !important; border:1px solid #ccc !important; color:#111 !important; }/* ===== MENU A DROITE COMME FACEBOOK ===== */
-#menu{ margin:0 0 0 auto !important; padding:0 !important; width:min(360px, 88vw) !important; max-width:88vw !important; height:100% !important; max-height:100% !important; border:0 !important; border-radius:0 !important; box-shadow:-10px 0 30px rgba(0,0,0,0.25) !important; }
-#menu .det-corps{ height:100% !important; overflow-y:auto !important; padding:20px !important; }
-#menu::backdrop{ background:rgba(0,0,0,0.5) !important; }/* ===== GENESIS PRO V3 - MIEUX QU'AMAZON - LUXE ===== */
-body{ background:#faf8f5 !important; font-family:system-ui, -apple-system, sans-serif !important; }
-header, .entete, .top{ background:#0f0f12 !important; color:#fff !important; border-bottom:2px solid #c9a24b !important; }
-header a, .entete a{ color:#fff !important; }
-header .logo, .logo{ color:#fff !important; }
-header .logo span, .logo span{ color:#c9a24b !important; }
-.hero{ background:linear-gradient(135deg,#0f0f12 0%, #2a123f 55%, #c9a24b 130%) !important; color:#fff !important; border-radius:24px !important; margin:14px !important; padding:34px 20px !important; box-shadow:0 20px 40px rgba(0,0,0,0.25) !important; }
-.hero h1{ color:#fff !important; font-size:2.6rem !important; font-weight:900 !important; line-height:1.05 !important; letter-spacing:-1px !important; }
-.hero h1 span{ color:#c9a24b !important; }
-.hero p{ color:#e8dcc3 !important; font-size:1.1rem !important; }
-.hero-carte{ background:rgba(255,255,255,0.12) !important; backdrop-filter:blur(10px) !important; border:1px solid rgba(255,255,255,0.25) !important; color:#fff !important; border-radius:18px !important; }
-.produit{ background:#fff !important; border:0 !important; border-radius:18px !important; box-shadow:0 8px 25px rgba(0,0,0,0.07) !important; overflow:hidden !important; }
-.photo{ background:linear-gradient(180deg,#fff, #f6f0ff) !important; }
-.photo img{ object-fit:contain !important; padding:16px !important; }
-.etiquette{ background:#111 !important; color:#c9a24b !important; font-weight:800 !important; border-radius:20px !important; padding:5px 12px !important; }
-.nom{ color:#111 !important; font-weight:700 !important; }
-.prix{ color:#111 !important; font-size:1.7rem !important; font-weight:900 !important; }
-.prix-pi{ color:#7c3aed !important; font-weight:700 !important; }
-.corps .btn{ background:#111 !important; color:#fff !important; border-radius:25px !important; font-weight:800 !important; box-shadow:0 8px 20px rgba(0,0,0,0.2) !important; }
-.corps .btn-contour{ background:#fff !important; border:1.5px solid #111 !important; color:#111 !important; border-radius:25px !important; font-weight:700 !important; }/* ===== NOUVEAU PRODUIT SUR LA BARRE DU HAUT ===== */
-.boldgain{ position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:9999 !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; background:#111 !important; color:#fff !important; padding:8px 10px !important; margin:0 !important; border-radius:0 !important; box-shadow:0 4px 15px rgba(0,0,0,0.3) !important; }
-.boldgain h2{ font-size:0.85rem !important; margin:0 !important; color:#fff !important; }
-.boldgain p{ font-size:0.85rem !important; margin:0 !important; color:#c9a24b !important; display:block !important; }
-.boldgain a{ font-size:0.8rem !important; background:#c9a24b !important; color:#111 !important; padding:4px 12px !important; border-radius:20px !important; font-weight:800 !important; text-decoration:none !important; white-space:nowrap !important; }
-body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON ===== */
-.hero{ display:flex !important; flex-wrap:nowrap !important; gap:14px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; cursor:grab !important; }
-.hero > *{ flex:0 0 88% !important; scroll-snap-align:center !important; }
-.grille{ display:flex !important; flex-wrap:nowrap !important; gap:14px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; padding:10px 14px 18px 14px !important; cursor:grab !important; }
-.produit{ flex:0 0 78% !important; max-width:78% !important; scroll-snap-align:start !important; }
-@media(min-width:768px){
-  .hero > *{ flex:0 0 78% !important; }
-  .produit{ flex:0 0 300px !important; max-width:300px !important; }
-}
-@media(max-width:767px){
-  .boldgain{ flex-wrap:wrap !important; justify-content:center !important; text-align:center !important; }
-}
-
-/* ---------- Logos de paiement (orange, airtel, mpesa, usdt, pi, western) ---------- */
 .pay-tete .logo-pay{width:70px;height:52px;border-radius:10px}
 .pay-tete .logo-pay img{padding:4px}
+.pay-choix{display:grid;gap:4px;font-size:.85rem;font-weight:700}
+.pay-choix a{color:var(--or);text-decoration:underline;font-weight:600}
+
+/* ---------- Menu ☰ : panneau à droite ---------- */
+#menu{margin:0 0 0 auto;padding:0;width:min(360px,88vw);max-width:88vw;height:100%;max-height:100%;border:0;border-left:1px solid var(--or);border-radius:0;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
+#menu .det-corps{height:100%;overflow-y:auto;padding:20px}
+#menu::backdrop{background:rgba(0,0,0,.5)}
+#menu .boldgain{position:static;display:grid;gap:6px;margin:0;padding:14px;text-align:left;background:linear-gradient(135deg,#0c0c0e,#2a2114);border:1px solid var(--or);border-radius:10px}
+#menu .boldgain h2{margin:0;font-size:.95rem;font-weight:800;color:#fff}
+#menu .boldgain p{margin:0;font-size:.88rem;color:#e8dcc3}
+#menu .boldgain a{display:flex;justify-content:center;margin-top:6px;padding:10px 14px;border-radius:6px;background:var(--or);color:#000;font-size:.85rem;font-weight:800}
 </style>
 </head>
 <body>
@@ -322,6 +293,8 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
 </svg>
 <a class="skip" href="#produits">Aller aux produits</a>
+
+<div class="annonce">Livraison à Bukavu et Goma · Paiement en $, FC et Pi GCV</div>
 
 <!-- ===== Barre du haut ===== -->
 <header class="entete">
@@ -372,7 +345,7 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
     <div class="wrap">
       <div class="conf"><span>🚚</span><div>Livraison à Bukavu et Goma<small>Chez toi, simplement</small></div></div>
       <div class="conf"><span>💵</span><div>Paiement flexible<small>$, FC et Pi GCV</small></div></div>
-      <div class="conf"><span style="color:#1da851"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></span><div>Support WhatsApp<small>Réponse directe</small></div></div>
+      <div class="conf"><span style="color:#1b7a43"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></span><div>Support WhatsApp<small>Réponse directe</small></div></div>
       <div class="conf"><span>🛒</span><div>Panier intelligent<small>Commande groupée en 1 clic</small></div></div>
     </div>
   </section>
@@ -413,7 +386,7 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
       <noscript><p class="vide">Active JavaScript pour voir les produits, ou écris-nous sur WhatsApp au +243 895 514 171.</p></noscript>
     </section>
 <div style="text-align:center; margin:18px 0 28px;">
-<a href="boutique.html" style="display:inline-block; background:#d4af37; background:linear-gradient(180deg,#e8c55a 0%,#c9a227 100%); color:#111; padding:14px 28px; border-radius:999px; font-weight:bold; text-decoration:none; font-size:15px; box-shadow:0 4px 14px rgba(0,0,0,.20);">VOIR LES NOUVEAUTÉS →</a>
+<a href="boutique.html" class="btn" style="padding:15px 32px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;background:var(--or);color:#000">Voir les nouveautés →</a>
 </div>
     <!-- ===== Comment commander ===== -->
     <section class="section comment" aria-labelledby="t-comment">
@@ -425,10 +398,6 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
         <div class="etape">4. Reçois ta livraison à Bukavu ou Goma</div>
       </div>
     </section>
-
-    
-
-    
 
     <!-- ===== Pi Guide ===== -->
     <section class="guide" id="guide" aria-labelledby="t-guide">
@@ -603,7 +572,7 @@ body{ padding-top:38px !important; }/* ===== CARROUSEL QUI GLISSE COMME AMAZON =
       <button type="button" data-paiement><span class="mini"><span>💳</span><img src="paiement.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Moyens de paiement</button>
       <button type="button" data-partenaire><span class="mini"><span>🤝</span><img src="vendeur.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Devenir Partenaire</button>
       <button type="button" data-investisseur><span class="mini"><span>💰</span><img src="investisseur.jpg" alt="" loading="lazy" onerror="this.remove()"></span>Investisseurs</button>
-      <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><span class="mini" style="color:#1da851"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></span>Contact / WhatsApp</a>
+      <a href="https://wa.me/243895514171?text=Bonjour%20Genesis%2C%20j%27ai%20une%20question." target="_blank" rel="noopener noreferrer"><span class="mini" style="color:#1b7a43"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg></span>Contact / WhatsApp</a>
       <a href="https://www.facebook.com/profile.php?id=100067597404980" target="_blank" rel="noopener noreferrer"><span class="mini" style="color:#1877f2"><svg class="ico-svg" aria-hidden="true"><use href="#i-fb"/></svg></span>Facebook</a>
       <button type="button" data-termes><span class="mini"><span>📄</span></span>Termes et Conditions</button>
     </nav>
@@ -1233,167 +1202,31 @@ majPanier();
 dessinerTuiles();
 dessinerProduits();
 </script>
-<style>
-body{padding-top:0!important}
-#menu .boldgain{position:static!important;display:grid!important;gap:6px!important;z-index:auto!important;margin:0!important;padding:14px!important;text-align:left!important;background:linear-gradient(135deg,#0f0f12,#2a123f)!important;border:1px solid #c9a24b!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
-#menu .boldgain h2{margin:0!important;font-size:.95rem!important;font-weight:800!important;color:#fff!important}
-#menu .boldgain p{margin:0!important;font-size:.88rem!important;color:#e8dcc3!important}
-#menu .boldgain a{display:flex!important;justify-content:center!important;margin-top:6px!important;padding:10px 14px!important;border-radius:999px!important;background:#c9a24b!important;color:#111!important;font-size:.85rem!important;font-weight:800!important}
-</style>
 <script>
 (function(){
+  /* Déplace le bandeau « Nouveau produit » dans le menu ☰ */
   var b=document.querySelector("aside.boldgain"),n=document.querySelector("#menu .menu-liste");
   if(b&&n)n.parentNode.insertBefore(b,n);
 
+  /* Ajoute le bouton « Boutique » dans l'en-tête */
   var c=document.querySelector(".entete .compte"),p=document.getElementById("btn-panier");
-  if(!c||!p)return;
-  var a=document.createElement("a");
-  a.href="boutique.html";
-  a.className="btn";
-  a.setAttribute("aria-label","Ouvrir la boutique");
-  a.textContent="🛍️ Boutique";
-  c.insertBefore(a,p);
-})();// FIX PI GUIDE V2
-document.querySelectorAll("h2").forEach(function(h){
-if(h.textContent.includes("Pi Guide : comprendre")){ if(h.closest("section")){ h.closest("section").style.display="none"; } }
-});
-document.querySelectorAll("a").forEach(function(b){
-if(b.textContent.includes("Commencer Pi Guide")){b.href="pi-guide.html";}
-});
-</script><style>
-footer, footer *{ text-align:center !important; justify-content:center !important; }
-footer div, footer p{ margin-left:auto !important; margin-right:auto !important; }
-</style><style>
-body{ background:#f4f0e6 !important; }
-main, section{ background:transparent !important; }
-</style><style>
-header, nav, .topbar, .header, .nav{ background:#1c1626 !important; }
-header *, nav *{ color:#fff !important; }
-input[type="search"], input[placeholder*="Recherch"]{ background:#f4f0e8 !important; color:#111 !important; border:1px solid #d4af37 !important; }
-a[href*="panier"], a[href*="cart"], .cart{ background:#d4af37 !important; color:#111 !important; }
-/* ===== GENESIS NOIR + OR - STYLE QUE TU VEUX ===== */
-body {
-  background: #000000 !important;
-}
+  if(c&&p){
+    var a=document.createElement("a");
+    a.href="boutique.html";
+    a.className="btn";
+    a.setAttribute("aria-label","Ouvrir la boutique");
+    a.textContent="🛍️ Boutique";
+    c.insertBefore(a,p);
+  }
 
-.menu, .sidebar, .menu-genesis {
-  background: #000000 !important;
-}
-
-.menu a, .menu-item, .sidebar a {
-  background: #111111 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #C9A227 !important;
-  border-radius: 14px !important;
-  padding: 13px 15px !important;
-  margin-bottom: 10px !important;
-  font-weight: 700 !important;
-  font-size: 15px !important;
-  box-shadow: none !important;
-}
-
-.menu a span, .menu-item span, .sidebar a span {
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
-}
-
-/* Icônes en doré */
-.menu a img, .menu-item img, .sidebar a img {
-  background: #C9A227 !important;
-  border-radius: 10px !important;
-  padding: 6px !important;
-}
-
-/* Bouton quand tu cliques */
-.menu a:active, .menu-item:active {
-  background: #C9A227 !important;
-}
-.menu a:active span, .menu-item:active span {
-  color: #000000 !important;
-}
-
-/* Boutons comme dans ta capture */
-button, .btn, .btn-payer {
-  background: #C9A227 !important;
-  color: #000000 !important;
-  border: 1px solid #C9A227 !important;
-  font-weight: 800 !important;
-}/* ===== GENESIS FIX FINAL PRO - NOIR + OR - TOUT CORRIGÉ ===== */
-
-/* 1. TOUT LE SITE EN NOIR */
-body, .container, main, .page {
-  background: #000000 !important;
-  color: #FFFFFF !important;
-}
-
-/* 2. MENU - TOUT UNIFORME, PLUS DE BLANC / DORÉ ALTERNÉ */
-.menu a, .menu-item, .sidebar a, .drawer a {
-  background: #111111 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #C9A227 !important;
-  border-radius: 14px !important;
-}
-.menu a span, .menu-item span, .sidebar a span, .drawer a span,
-.menu a div, .menu-item div {
-  color: #FFFFFF !important;
-  background: transparent !important;
-}
-.menu a img, .menu-item img {
-  background: #C9A227 !important;
-  border-radius: 10px !important;
-}
-
-/* 3. TEXTES INVISIBLES SUR LA PAGE D'ACCUEIL */
-h1, h2, h3, h4, p, span, div, small, b, strong, label {
-  color: #FFFFFF !important;
-}
-/* Sauf dans les boutons dorés et la recherche */
-button, .btn, .btn-gold, .btn-payer, .btn-chercher {
-  color: #000000 !important;
-}
-button span, .btn span {
-  color: #000000 !important;
-}
-
-/* 4. CARTES CATÉGORIES - RESTENT DORÉES MAIS TEXTE NOIR LISIBLE */
-.categorie, .category-card, .cat-card {
-  background: #C9A227 !important;
-}
-.categorie *, .category-card *, .cat-card * {
-  color: #000000 !important;
-}
-
-/* 5. RECHERCHE - NE PLUS COUPER LE TEXTE */
-input[type="text"], input[type="search"], .search-input {
-  width: 100% !important;
-  color: #000000 !important;
-  background: #FFFFFF !important;
-  font-size: 15px !important;
-}
-input::placeholder {
-  color: #777777 !important;
-}
-
-/* 6. BOUTONS FACEBOOK / WHATSAPP - NE CACHENT PLUS LES PRODUITS */
-.fb-float, .wa-float, .float-btn, a[href*="facebook"], a[href*="wa.me"] {
-  bottom: 20px !important;
-  right: 12px !important;
-  width: 48px !important;
-  height: 48px !important;
-  z-index: 999 !important;
-}
-.wa-float, a[href*="wa.me"] {
-  bottom: 80px !important;
-}
-
-/* 7. SECTION INFO - LIVRAISON / PAIEMENT / SUPPORT */
-.info-box, .feature, .avantage {
-  background: #111111 !important;
-  border: 1px solid #222222 !important;
-  border-radius: 12px !important;
-  padding: 12px !important;
-}
-.info-box *, .feature *, .avantage * {
-  color: #FFFFFF !important;
-}</style></body>
+  /* Pi Guide : le bouton ouvre pi-guide.html et la section de l'accueil est masquée */
+  document.querySelectorAll("h2").forEach(function(h){
+    if(h.textContent.includes("Pi Guide : comprendre")){ if(h.closest("section")){ h.closest("section").style.display="none"; } }
+  });
+  document.querySelectorAll("a").forEach(function(l){
+    if(l.textContent.includes("Commencer Pi Guide")){ l.href="pi-guide.html"; }
+  });
+})();
+</script>
+</body>
 </html>

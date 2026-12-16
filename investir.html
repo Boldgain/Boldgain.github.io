@@ -185,10 +185,13 @@ function calculer(){
 function choisir(m){ document.getElementById('montant').value=m; calculer(); showTab('transactions'); document.getElementById('montantTrans').value=m; }
 function inscrireProjet(p){ alert('Projet '+p+' choisi. Remplis ton inscription et envoie sur WhatsApp.'); showTab('inscription'); }
 function inscrire(){
-  let nom=document.getElementById('nom').value, wa=document.getElementById('whatsapp').value;
+  let nom=document.getElementById('nom').value;
+  let wa=document.getElementById('whatsapp').value;
   if(!nom||!wa){ alert('Mets ton nom et ton WhatsApp'); return; }
-  let msg='Bonjour GENESIS, je veux investir. Nom: '+nom+' WhatsApp: '+wa+' Ville: '+document.getElementById('ville').value+' Montant: '+(document.getElementById('montant').value||'')+'$';
-  window.open('https://wa.me/243983157316?text='+encodeURIComponent(msg),'_blank');
+  localStorage.setItem('genesis_nom', nom);
+  localStorage.setItem('genesis_wa', wa);
+  alert('Bienvenue '+nom+' ! Ton compte GENESIS est créé.');
+  showTab('accueil');
 }
 function payer(){
   let m=document.getElementById('montantTrans').value, mode=document.getElementById('paiement').value;

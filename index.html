@@ -1416,5 +1416,113 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<!-- ===== PARTENARIAT ENTREPRISES GENESIS : coller juste avant </body> ===== -->
+<style>
+#fen-b2b{width:min(760px,100%);max-width:100%;height:100%;max-height:100%;padding:0}
+.b2b-tete{background:linear-gradient(135deg,#0c0c0e,#2a2114);color:#fff;padding:22px 20px 30px;border-bottom:2px solid var(--or)}
+.b2b-tete h2{font-family:var(--serif);font-size:2.2rem;line-height:1.1;margin:18px 0 10px}
+.b2b-tete p{color:#d9d2c3;margin:0 0 18px}
+.b2b{padding:0 18px 30px}
+.b2b h3{font-family:var(--serif);font-size:1.6rem;margin:28px 0 12px}
+.b2b li{margin:6px 0}
+.b2b .offre{background:#fff;border:1px solid var(--bord);border-left:3px solid var(--or);border-radius:8px;padding:14px;margin-bottom:10px}
+.b2b .offre p{margin:6px 0 0}
+.b2b-appel{margin:6px 0 28px;background:var(--nuit);color:#fff;border:1px solid var(--or);border-radius:8px;padding:20px;text-align:center}
+.b2b-appel p{margin:0 0 12px}
+</style>
+
+<dialog id="fen-b2b" aria-labelledby="t-b2b">
+  <div class="b2b-tete">
+    <button class="btn btn-blanc" type="button" data-fermer>✕ Fermer</button>
+    <h2 id="t-b2b">Votre stock attend ? GENESIS le vend pour vous</h2>
+    <p>Partenariat commercial pour entreprises, grossistes, importateurs et marques à Bukavu et Goma. Pas de frais d'entrée : notre commission porte uniquement sur les ventes réalisées.</p>
+    <button class="btn" type="button" id="b2b-aller" style="background:var(--or);color:#000">Proposer un partenariat</button>
+  </div>
+  <div class="b2b">
+    <h3>À qui s'adresse ce partenariat ?</h3>
+    <ul>
+      <li>Entreprises agroalimentaires, brasseries et minoteries</li>
+      <li>Grossistes et importateurs avec un stock important</li>
+      <li>Boutiques et supermarchés avec une promotion ou une fin de série</li>
+      <li>Marques qui veulent entrer sur le marché sans ouvrir de boutique</li>
+      <li>Distributeurs de téléphones et de services mobiles</li>
+    </ul>
+
+    <h3>Nos trois formules</h3>
+    <div class="offre"><b>Déstockage : commission de 10 à 20 %</b><p>Une offre ciblée pour écouler rapidement un lot, en gros ou au détail. Aucun produit périmé n'est accepté.</p></div>
+    <div class="offre"><b>Distribution continue : commission de 5 à 15 %</b><p>GENESIS devient votre point de vente à Bukavu et Goma, sans loyer ni salaires pour vous.</p></div>
+    <div class="offre"><b>Exclusivité de marque : commission à négocier</b><p>GENESIS vous représente en priorité dans votre catégorie, avec un contrat de 6 à 12 mois.</p></div>
+
+    <h3>Comment nous travaillons</h3>
+    <ol>
+      <li>Vous envoyez les photos, le prix de gros, la quantité et l'échéance.</li>
+      <li>Nous signons un accord : prix de vente, commission, durée, zone et responsabilité du stock.</li>
+      <li>Nous publions vos produits, suivons les commandes et organisons la livraison.</li>
+      <li>Vous recevez un rapport des ventes et votre argent chaque semaine ou chaque mois, commission déduite.</li>
+    </ol>
+
+    <h3>Proposer un partenariat</h3>
+    <form class="formulaire" id="form-b2b">
+      <label>Entreprise<input name="ent" required autocomplete="organization"></label>
+      <label>Nom du responsable et fonction<input name="resp" required autocomplete="name"></label>
+      <label>WhatsApp ou téléphone<input name="tel" type="tel" required placeholder="+243..."></label>
+      <label>Formule souhaitée
+        <select name="formule"><option>Déstockage</option><option>Distribution continue</option><option>Exclusivité de marque</option><option>À discuter</option></select>
+      </label>
+      <label>Produits à vendre<textarea name="produits" required placeholder="Ex : 500 cartons de jus"></textarea></label>
+      <label>Quantité et prix de gros (facultatif)<input name="stock"></label>
+      <label class="accord"><input type="checkbox" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+      <button class="btn btn-wa btn-bloc" type="submit">Envoyer ma proposition sur WhatsApp</button>
+    </form>
+    <p class="avertissement" style="margin-top:12px">Réponse visée sous 24 h · genesis.boldgain@gmail.com · +243 895 514 171</p>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+(() => {
+  const fen = $("fen-b2b");
+  const ouvrir = () => { document.querySelectorAll("dialog[open]").forEach(d => d.close()); fen.showModal(); fen.scrollTop = 0; };
+  const bouton = (classe, texte) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = classe; b.textContent = texte; b.onclick = ouvrir;
+    return b;
+  };
+
+  // Entrée dans le menu ☰
+  const menu = document.querySelector("#menu .menu-liste");
+  menu.insertBefore(bouton("", "🏢 Partenariat Entreprises"), menu.querySelector("[data-investisseur]"));
+
+  // Encadré sur la page d'accueil
+  const appel = document.createElement("div");
+  appel.className = "b2b-appel";
+  appel.innerHTML = "<p><b>Entreprises et grossistes :</b> confiez-nous votre stock à écouler.</p>";
+  appel.appendChild(bouton("btn", "Devenir partenaire commercial"));
+  document.querySelector("section.comment").before(appel);
+
+  // Lien depuis la fenêtre Partenaire Vendeur
+  document.querySelector("#t-part").parentNode.appendChild(bouton("btn btn-contour", "Vous êtes une entreprise ? Voir l'offre"));
+
+  // Précision ajoutée aux Termes (article 3)
+  const note = document.createElement("p");
+  note.textContent = "3.10. Pour les partenariats d'entreprise, la commission (5 à 20 % ou négociée en cas d'exclusivité) est fixée par un accord écrit, qui prévaut sur l'article 3.5.";
+  [...document.querySelectorAll("#termes p")].find(p => p.textContent.startsWith("3.9.")).after(note);
+
+  $("b2b-aller").onclick = () => $("form-b2b").scrollIntoView();
+  $("form-b2b").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    fen.close();
+    envoyerWhatsApp("PROPOSITION DE PARTENARIAT ENTREPRISE - GENESIS\nEntreprise : " + d.get("ent") +
+      "\nResponsable : " + d.get("resp") + "\nContact : " + d.get("tel") + "\nFormule : " + d.get("formule") +
+      "\nProduits : " + d.get("produits") + "\nQuantité / prix : " + (d.get("stock") || "-"));
+  });
+
+  // Lien direct à envoyer aux entreprises : index.html#entreprises
+  const parLien = () => { if(location.hash === "#entreprises" && !fen.open) ouvrir(); };
+  addEventListener("hashchange", parLien);
+  parLien();
+})();
+</script>
 </body>
 </html>

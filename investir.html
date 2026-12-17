@@ -517,5 +517,97 @@ $("d-signer").onclick = () => {
 /* ====================== DÉMARRAGE ====================== */
 entrer();
 </script>
+<!-- ===== TERMES ET CONDITIONS GENESIS : coller juste avant </body>, APRÈS le script principal ===== -->
+<style>
+#modalTermes{position:fixed;inset:0;background:rgba(12,12,14,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}
+#modalTermes[hidden]{display:none}
+.tc{background:#fff;width:100%;max-width:600px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;border-radius:12px;border-top:3px solid var(--or);overflow:hidden}
+.tc header{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--bord)}
+.tc h2{font-size:1.45rem;line-height:1.2}
+.tc header button{border:0;background:none;font-size:1.4rem;padding:4px 8px;align-self:flex-start}
+.tc-texte{overflow-y:auto;padding:4px 18px 16px;font-size:.92rem}
+.tc-texte h3{font-size:1.2rem;margin-top:18px}
+.tc-texte p,.tc-texte ul{margin:6px 0}
+.tc-texte ul{padding-left:20px}
+.tc footer{padding:12px 18px;border-top:1px solid var(--bord)}
+.tc-lien{border:0;background:none;padding:0;text-decoration:underline;font-weight:700;color:var(--nuit)}
+</style>
+
+<div id="modalTermes" hidden>
+  <div class="tc" role="dialog" aria-modal="true" aria-labelledby="tc-titre">
+    <header>
+      <div><h2 id="tc-titre">Termes et Conditions des Investisseurs GENESIS</h2>
+      <span class="petit-texte">Dernière mise à jour : 17 décembre 2026, Bukavu, Sud-Kivu, RDC</span></div>
+      <button type="button" id="tc-fermer" aria-label="Fermer">✕</button>
+    </header>
+    <div class="tc-texte">
+      <h3>1. Présentation</h3>
+      <p>GENESIS est une entreprise de vente de téléphones et accessoires basée à Bukavu, Sud-Kivu, RDC.</p>
+
+      <h3>2. Qui peut investir ?</h3>
+      <ul><li>Avoir 18 ans ou plus.</li><li>Pour payer en Pi : être un Pionnier Pi Network vérifié (KYC).</li><li>Accepter les présents Termes et Conditions.</li></ul>
+
+      <h3>3. Montant</h3>
+      <ul><li>Minimum : <b>50 $</b> ou l'équivalent en Pi.</li>
+      <li>La valeur en dollars d'un paiement en Pi est calculée au cours du marché le jour du paiement et confirmée par écrit avant l'envoi. La « GCV » (314 159 $) est une référence communautaire : ce n'est pas un prix de marché et elle ne sert pas au calcul des parts.</li>
+      <li>Moyens de paiement : Pi Wallet, Orange Money, Airtel Money, M-Pesa, espèces.</li></ul>
+
+      <h3>4. Retour sur investissement</h3>
+      <p>Il est calculé sur le bénéfice net. GENESIS ne garantit aucun bénéfice fixe et une perte est possible. Un rapport mensuel est envoyé par WhatsApp ou e-mail.</p>
+
+      <h3>5. Commissions GENESIS</h3>
+      <ul><li><b>Parrainage d'un investisseur : 5 %</b> (1 000 $ investis = 50 $).</li>
+      <li><b>Vente d'un téléphone : 5 %</b> (iPhone à 500 $ = 25 $).</li>
+      <li><b>Vente payée en Pi : 5 % en Pi.</b></li></ul>
+      <p>Paiement sous 48 h après confirmation, via Pi Wallet, Orange Money, Airtel Money ou M-Pesa. Aucune commission sans vente confirmée, ni sur votre propre achat.</p>
+
+      <h3>6. Durée</h3>
+      <p>Minimum 3 mois, recommandé 6 à 12 mois. Tout retrait anticipé demande un préavis de 15 jours.</p>
+
+      <h3>7. Paiement en Pi</h3>
+      <p>Il se fait avec le Wallet Pi dans Pi Browser. Envoyez ensuite la capture sur WhatsApp au +243 895 514 171.</p>
+
+      <h3>8. Risques, annulation et droit applicable</h3>
+      <p>Le marché est fluctuant. En cas d'annulation avant le début du cycle, le remboursement se fait sous 7 jours. Les lois de la RDC s'appliquent ; la juridiction compétente est Bukavu.</p>
+
+      <h3>9. Contact</h3>
+      <p>WhatsApp : <a href="https://wa.me/243895514171" target="_blank" rel="noopener">+243 895 514 171</a><br>E-mail : <a href="mailto:genesis.boldgain@gmail.com">genesis.boldgain@gmail.com</a></p>
+    </div>
+    <footer><button type="button" class="btn" id="tc-accepter">J'ai lu et j'accepte</button></footer>
+  </div>
+</div>
+
+<script>
+"use strict";
+(() => {
+  const VERSION = "2026-12-17", modal = $("modalTermes"), caseOk = $("s-ok");
+  let retour = null;
+  const ouvrir = e => { e.preventDefault(); retour = e.target; modal.hidden = false; document.body.style.overflow = "hidden"; $("tc-fermer").focus(); };
+  const fermer = () => { modal.hidden = true; document.body.style.overflow = ""; if(retour) retour.focus(); };
+
+  // Texte de la case d'inscription avec lien cliquable
+  caseOk.nextElementSibling.innerHTML = 'J\'ai 18 ans ou plus, j\'accepte le traitement de mes données personnelles et les <button type="button" class="tc-lien">conditions de Genesis</button>.';
+  caseOk.nextElementSibling.querySelector("button").onclick = ouvrir;
+
+  $("tc-fermer").onclick = fermer;
+  $("tc-accepter").onclick = () => { caseOk.checked = true; fermer(); };
+  modal.onclick = e => { if(e.target === modal) fermer(); };
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) fermer(); });
+
+  // Garde la date et la version acceptées dans le nouveau compte
+  const sauver = Base.sauver.bind(Base);
+  Base.sauver = u => {
+    if(!u.conditions && caseOk.checked && Date.now() - Date.parse(u.cree) < 60000)
+      u.conditions = { version: VERSION, date: new Date().toISOString() };
+    sauver(u);
+  };
+
+  // Aligne le minimum sur les conditions : 50 $
+  CFG.MIN = 50;
+  $("calc-m").min = $("t-m").min = 50;
+  $("t-m").placeholder = "Minimum 50";
+  entrer();
+})();
+</script>
 </body>
 </html>

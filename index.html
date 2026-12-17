@@ -1025,20 +1025,50 @@ function connecterPi(){
       message("Connexion impossible : " + (e && e.message ? e.message : "erreur inconnue"), "erreur");
     });
 }
-function payerEnPi(p){
-  if(!initialiserPi()){ message("Le paiement en Pi fonctionne uniquement dans Pi Browser.", "erreur"); return; }
-  if(!utilisateur){ message("Connecte-toi d'abord avec Pi, puis recommence.", "erreur"); return; }
-  if(!CONFIG.BACKEND_URL){ message("Paiement Pi pas encore actif (serveur à brancher). Utilise WhatsApp en attendant.", "erreur"); return; }
-  Pi.createPayment(
-    { amount: Number(enPi(p.usd).toFixed(5)), memo: "Genesis : " + p.nom, metadata:{ produit: p.nom, prix_usd: p.usd, ville: ville } },
-    {
-      onReadyForServerApproval: paymentId => envoyerAuServeur("/api/pi/approuver", { paymentId }),
-      onReadyForServerCompletion: (paymentId, txid) => envoyerAuServeur("/api/pi/terminer", { paymentId, txid })
-        .then(() => message("Paiement réussi : " + p.nom + ". Merci !", "ok")),
-      onCancel: () => message("Paiement annulé.", "erreur"),
-      onError: err => message("Erreur de paiement : " + (err && err.message ? err.message : "inconnue"), "erreur")
+let paiementEnCours = false;
+
+/* Ouvre directement le Wallet Pi du client (Pi Browser).
+   Connexion automatique si le client n'est pas encore connecté. */
+async function payerEnPi(p){
+  if(!p) return;
+  if(paiementEnCours){ message("Un paiement est déjà en cours.", "erreur"); return; }
+  if(!initialiserPi()){
+    message("Ouvre ce site dans Pi Browser pour payer en Pi.", "erreur");
+    return;
+  }
+  paiementEnCours = true;
+  try{
+    if(!utilisateur){
+      message("Connexion à Pi...");
+      const auth = await Pi.authenticate(["username","payments"], paiementIncomplet);
+      utilisateur = auth.user;
+      $("statut").textContent = "Connecté : " + auth.user.username;
+      $("statut").classList.add("connecte");
+      $("btn-connexion").textContent = "Connecté ✔";
+      $("btn-connexion").disabled = true;
     }
-  );
+
+    /* Ouvre la fenêtre de paiement du Wallet Pi */
+    Pi.createPayment(
+      {
+        amount: Number(enPi(p.usd).toFixed(5)),
+        memo: "Genesis : " + p.nom,
+        metadata: { produit: p.nom, prix_usd: p.usd, ville: ville, client: utilisateur.username }
+      },
+      {
+        onReadyForServerApproval: paymentId =>
+          envoyerAuServeur("/api/pi/approuver", { paymentId }),
+        onReadyForServerCompletion: (paymentId, txid) =>
+          envoyerAuServeur("/api/pi/terminer", { paymentId, txid })
+            .then(() => { paiementEnCours = false; message("Paiement réussi : " + p.nom + ". Merci !", "ok"); }),
+        onCancel: () => { paiementEnCours = false; message("Paiement annulé.", "erreur"); },
+        onError: err => { paiementEnCours = false; message("Erreur de paiement : " + (err && err.message ? err.message : "inconnue"), "erreur"); }
+      }
+    );
+  }catch(e){
+    paiementEnCours = false;
+    message("Connexion Pi impossible : " + (e && e.message ? e.message : "erreur inconnue"), "erreur");
+  }
 }
 
 /* ================== PANIER ================== */

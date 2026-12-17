@@ -1536,9 +1536,30 @@ if ('serviceWorker' in navigator) {
   a.rel = "noopener";
   document.getElementById("form-partenaire").after(a);
 })();
-</script><script>
+</script><<!-- ===== BANNIÈRES PUBLICITAIRES (défilement automatique) ===== -->
+<style>
+.pub-wrap{position:relative}
+.pub-piste{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}
+.pub-piste::-webkit-scrollbar{display:none}
+.pub-slide{position:relative;flex:0 0 86%;max-width:560px;height:200px;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0c0c0e,#2a2114);border:1px solid rgba(217,188,122,.45);color:#fff;display:flex;align-items:center}
+@media(min-width:760px){.pub-slide{height:260px}}
+.pub-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pub-slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,12,14,.92) 0%,rgba(12,12,14,.65) 50%,rgba(12,12,14,.1) 100%)}
+.pub-texte{position:relative;z-index:2;padding:18px 20px;max-width:68%;display:grid;gap:6px;justify-items:start}
+.pub-etiq{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or-clair)}
+.pub-titre{font-family:var(--serif);font-size:1.55rem;font-weight:700;line-height:1.1}
+.pub-sous{font-size:.84rem;color:#e8dcc3;line-height:1.35}
+.pub-btn{margin-top:6px;display:inline-flex;align-items:center;background:#fff;color:#000;font-weight:800;font-size:.8rem;padding:9px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pub-btn:hover{background:var(--or-clair)}
+.pub-points{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.pub-point{width:7px;height:7px;border-radius:999px;border:0;padding:0;background:#cfc6b2;transition:width .25s,background .25s}
+.pub-point[aria-current="true"]{width:22px;background:var(--or)}
+</style>
+
+<script>
 (function(){
-  /* [type, fichier, étiquette, titre, sous-titre, texte du bouton, lien] */
+  /* [type, fichier, étiquette, titre, sous-titre, texte du bouton, lien]
+     type = "photo" ou "video". Les fichiers peuvent être à côté de index.html ou dans pub/ */
   var wa = function(t){ return "https://wa.me/243895514171?text=" + encodeURIComponent(t); };
   var PUB = [
     ["photo","Apple-iphone-xr.jpg","Nouveauté","iPhone XR dès 185$","Livré à Bukavu et Goma","Commander", wa("Bonjour Genesis, je suis intéressé par l'iPhone XR")],
@@ -1548,7 +1569,6 @@ if ('serviceWorker' in navigator) {
 
   var cible = document.querySelector('section[aria-labelledby="t-cat"]');
   if(!cible || !PUB.length) return;
-  var n = PUB.length;
 
   var sec = document.createElement("section");
   sec.className = "section";
@@ -1558,64 +1578,39 @@ if ('serviceWorker' in navigator) {
   cible.parentNode.insertBefore(sec, cible);
 
   var piste = document.getElementById("pub-piste"), pts = document.getElementById("pub-points");
-
-  /* 3 copies de la liste : le défilement ne tombe jamais sur un bord */
-  var un = PUB.map(function(x){
+  piste.innerHTML = PUB.map(function(x, i){
     var media = x[0] === "video"
       ? '<video class="pub-media" src="'+esc(x[1])+'" muted loop playsinline preload="metadata"></video>'
-      : '<img class="pub-media" src="'+esc(x[1])+'" alt="">';
+      : '<img class="pub-media" src="'+esc(x[1])+'" alt="" '+(i ? 'loading="lazy"' : '')+'>';
     return '<article class="pub-slide">'+media+'<div class="pub-texte">'
       + '<span class="pub-etiq">'+esc(x[2])+'</span><span class="pub-titre">'+esc(x[3])+'</span>'
       + '<span class="pub-sous">'+esc(x[4])+'</span>'
       + '<a class="pub-btn" target="_blank" rel="noopener noreferrer" href="'+esc(x[6])+'">'+esc(x[5])+' →</a></div></article>';
   }).join("");
-  piste.innerHTML = un + un + un;
   pts.innerHTML = PUB.map(function(_, i){ return '<button class="pub-point" type="button" aria-label="Bannière '+(i+1)+'"></button>'; }).join("");
 
+  /* Si une image est introuvable, on garde le fond doré avec le texte */
   piste.addEventListener("error", function(e){ if(e.target.classList && e.target.classList.contains("pub-media")) e.target.remove(); }, true);
 
-  var slides = piste.children, dots = pts.children, cur = n, pause = false, touche = false, reprise;
-  var pos = function(i){ return slides[i].offsetLeft - piste.offsetLeft; };
-  var largeurSerie = function(){ return pos(n) - pos(0); };
-
-  function sauter(x){                      /* saut instantané, invisible */
-    piste.style.scrollSnapType = "none";
-    piste.scrollLeft = x;
-    requestAnimationFrame(function(){ piste.style.scrollSnapType = ""; });
+  var slides = piste.children, dots = pts.children, cur = 0, pause = false, reprise;
+  function actif(){
+    var best = 0, d = 1e9;
+    for(var i=0;i<slides.length;i++){ var k = Math.abs(slides[i].offsetLeft - piste.scrollLeft - piste.offsetLeft); if(k<d){ d=k; best=i; } }
+    cur = best;
+    for(var j=0;j<dots.length;j++) dots[j].setAttribute("aria-current", j===cur ? "true" : "false");
+    for(var v=0;v<slides.length;v++){ var vid = slides[v].querySelector("video"); if(vid){ v===cur ? vid.play().catch(function(){}) : vid.pause(); } }
   }
-  function proche(){
-    var best = 0, d = 1e9, s = piste.scrollLeft;
-    for(var i=0;i<slides.length;i++){ var k = Math.abs(pos(i) - s); if(k < d){ d = k; best = i; } }
-    return best;
-  }
-  function marquer(){
-    for(var j=0;j<dots.length;j++) dots[j].setAttribute("aria-current", j === cur % n ? "true" : "false");
-    for(var v=0;v<slides.length;v++){
-      var vid = slides[v].querySelector("video");
-      if(vid){ v === cur ? vid.play().catch(function(){}) : vid.pause(); }
-    }
-  }
-  function stabiliser(){
-    if(touche) return;
-    cur = proche();
-    if(cur < n){ sauter(piste.scrollLeft + largeurSerie()); cur += n; }
-    else if(cur >= 2*n){ sauter(piste.scrollLeft - largeurSerie()); cur -= n; }
-    marquer();
-  }
-  function aller(i){ piste.scrollTo({ left: pos(i), behavior: "smooth" }); }
+  function aller(i){ piste.scrollTo({ left: slides[i].offsetLeft - piste.offsetLeft, behavior: "smooth" }); }
+  piste.addEventListener("scroll", function(){ clearTimeout(piste._t); piste._t = setTimeout(actif, 80); }, { passive:true });
+  for(var n=0;n<dots.length;n++) (function(i){ dots[i].addEventListener("click", function(){ aller(i); }); })(n);
 
-  piste.addEventListener("scroll", function(){ clearTimeout(piste._t); piste._t = setTimeout(stabiliser, 120); }, { passive:true });
-  piste.addEventListener("touchstart", function(){ touche = true; pause = true; clearTimeout(reprise); }, { passive:true });
-  piste.addEventListener("touchend", function(){ touche = false; reprise = setTimeout(function(){ pause = false; }, 5000); setTimeout(stabiliser, 400); }, { passive:true });
-  for(var m=0;m<dots.length;m++) (function(i){ dots[i].addEventListener("click", function(){ aller(n + i); }); })(m);
+  function bloquer(){ pause = true; clearTimeout(reprise); reprise = setTimeout(function(){ pause = false; }, 6000); }
+  ["touchstart","pointerdown","wheel"].forEach(function(ev){ piste.addEventListener(ev, bloquer, { passive:true }); });
 
-  /* Défilement automatique en boucle (sans retour en arrière) */
-  setInterval(function(){ if(!pause && !touche && !document.hidden) aller(cur + 1); }, 3500);
-
-  function demarrer(){ sauter(pos(n)); cur = n; marquer(); }
-  demarrer();
-  window.addEventListener("load", demarrer);
-  window.addEventListener("resize", function(){ sauter(pos(cur)); });
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1){
+    setInterval(function(){ if(!pause && !document.hidden) aller((cur + 1) % slides.length); }, 4000);
+  }
+  actif();
 })();
-</script></body>
+                                                              </script></body>
 </html>

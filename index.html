@@ -1524,5 +1524,17 @@ if ('serviceWorker' in navigator) {
   parLien();
 })();
 </script>
-</body>
+<!-- Fenêtre partenaire simplifiée -->
+<style>#form-partenaire{display:none}</style>
+<script>
+(function(){
+  var a = document.createElement("a");
+  a.className = "btn btn-wa btn-bloc";
+  a.textContent = "Nous contacter sur WhatsApp";
+  a.href = "https://wa.me/243895514171?text=" + encodeURIComponent("Bonjour Genesis, je souhaite devenir partenaire vendeur.");
+  a.target = "_blank";
+  a.rel = "noopener";
+  document.getElementById("form-partenaire").after(a);
+})();
+</script></body>
 </html>

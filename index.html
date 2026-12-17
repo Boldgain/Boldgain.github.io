@@ -638,11 +638,11 @@ dialog::backdrop{background:rgba(12,12,14,.7)}
 </dialog>
  <!-- FENETRE COMMISSIONS -->
 <dialog id="fen-commissions" style="border:none; border-radius:16px; padding:0; max-width:480px; width:92%; background:#0a0a0a; color:#fff; font-family:Arial;">
-  <img src="genesis-images/bukavu-botte.jpeg" style="width:100%; height:180px; object-fit:cover; display:block;">
+  <img src="genesis-images/bukavu-botte.jpeg" style="width:100%; height:180px; object-fit:cover; display:block;" alt="">
 <div style="padding:22px;">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <h2 style="color:#FFD700; margin:0; font-size:22px;">💰 Commissions - Vendez avec BoldGain</h2>
-    <button onclick="document.getElementById('fen-commissions').close()" style="background:#FFD700; border:none; border-radius:50%; width:32px; height:32px; font-weight:bold; cursor:pointer;">X</button>
+    <button onclick="document.getElementById('fen-commissions').close()" style="background:#FFD700; border:none; border-radius:50%; width:32px; height:32px; font-weight:bold; cursor:pointer;" aria-label="Fermer">X</button>
   </div>
 
     <p style="color:#ddd; margin-top:12px;">Tu es à <b style="color:#FFD700;">Bukavu ou à Goma</b> ? Tu as un bien de valeur à vendre ? On le vend pour toi.</p>
@@ -689,10 +689,9 @@ dialog::backdrop{background:rgba(12,12,14,.7)}
       4. On vend → Tu es payé, on prend nos 4% à la signature
     </p>
 
-    <a href="https://wa.me/243XXXXXXXXX?text=Bonjour%20BoldGain%2C%20je%20veux%20vendre%20mon%20bien%20%C3%A0%20Bukavu%20%2F%20Goma" target="_blank" style="display:block; text-align:center; background:#FFD700; color:#000; font-weight:bold; padding:14px; border-radius:10px; text-decoration:none; margin-top:16px;">
+    <a href="https://wa.me/243895514171?text=Bonjour%20BoldGain%2C%20je%20veux%20vendre%20mon%20bien%20%C3%A0%20Bukavu%20%2F%20Goma" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#FFD700; color:#000; font-weight:bold; padding:14px; border-radius:10px; text-decoration:none; margin-top:16px;">
       Je veux vendre mon bien → WhatsApp
     </a>
-    <p style="text-align:center; font-size:12px; color:#999; margin-top:8px;">Remplace 243XXXXXXXXX par ton vrai numéro WhatsApp</p>
 
   </div>
 </dialog>
@@ -806,6 +805,7 @@ const CONFIG = {
 /* ================== PRODUITS ==================
    [nom, prix en $, photo]
    photo = identifiant Unsplash  OU  nom d'un fichier de ton dossier images/ (ex: "a06.jpg")
+   photo = "@nom.jpg" : fichier placé à côté de index.html (racine du projet)
    Si ta photo locale est absente, la photo Unsplash est affichée automatiquement. */
 const UNSPLASH = "https://images.unsplash.com/photo-";
 const PHOTO_DEFAUT = "1592750475338-74b7b21085ab";
@@ -817,6 +817,19 @@ const JUPE = "1594633312681-425c7b97ccd1", BASKETS = "1549298916-b41d501d3772";
 const TALONS = "1543163521-1bf539c55dd2";
 
 const CATEGORIES = [
+  { id:"selection", nom:"Sélection Premium", ico:"✨", items:[
+    ["Apple iPhone XR - 64 Go",185,"@Apple-iphone-xr.jpg"],
+    ["Samsung Galaxy A16",145,"@Samsung-Galaxy-A16.jpg"],
+    ["Apple iPhone 12 - 64 Go",256,"@apple_iphone12.jpg"],
+    ["Samsung Galaxy S22 - 256 Go",310,"@Samsung-Galaxy-S22-256GB.jpg"],
+    ["Apple iPhone 13 - 128 Go",320,"@Apple_iphone13.jpg"],
+    ["Samsung Galaxy Fold 3",520,"@Samsung Galaxy Fold 3.webp"],
+    ["Samsung Galaxy S25",620,"@Samsung S25.jpg"],
+    ["Samsung Galaxy Z Flip6",680,"@Samsung Galaxy Z Flip6.jpeg"],
+    ["Samsung Galaxy Fold 5",750,"@Samsung Galaxy Fold 5.webp"],
+    ["iPhone 15 Pro Max - 256 Go",890,"@iPhone-15-Pro-Max.jpg"],
+    ["Samsung Galaxy S26 Ultra",980,"@Samsung Galaxy S26 Ultra.webp"],
+    ["iPhone 17 Pro Max - 256 Go",1150,"@iPhone17ProMax.jpeg"]]},
   { id:"entree", nom:"Entrée de gamme", ico:"📱", items:[
     ["Samsung Galaxy A06",130,SAM_A],
     ["Infinix GT 30 Pro",150,"1598327105666-5b89351aff97"],
@@ -892,8 +905,9 @@ function slug(nom){
 function photoSecours(p){
   return UNSPLASH + (estFichier(p.photo) ? PHOTO_DEFAUT : p.photo) + "?w=600";
 }
-/* Ta photo (images/nom.jpg) si elle existe, sinon la photo de secours */
+/* Ta photo (racine ou images/nom.jpg) si elle existe, sinon la photo de secours */
 function photoInitiale(p){
+  if(p.photo.charAt(0) === "@") return encodeURI(p.photo.slice(1));   // fichier à côté de index.html
   if(estFichier(p.photo)) return CONFIG.DOSSIER_PHOTOS + p.photo;
   return CONFIG.PHOTOS_LOCALES ? CONFIG.DOSSIER_PHOTOS + slug(p.nom) + ".jpg" : photoSecours(p);
 }
@@ -1372,5 +1386,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-</body></body>
+</body>
 </html>

@@ -27,6 +27,12 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 
 <style>
+ .produits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 15px; }
+.produit { border: 1px solid #ddd; border-radius: 12px; padding: 10px; text-align: center; background: #fff; }
+.produit img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; }
+.produit h3 { font-size: 14px; margin: 10px 0 5px; min-height: 38px; }
+.prix { font-size: 19px; font-weight: bold; margin: 5px 0 10px; }
+.btn-whatsapp { display: block; background: #25D366; color: white; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px; }
 :root{
   /* Palette premium : noir, ivoire, or (les anciens noms de variables sont conservés) */
   --violet:#111111; --violet-fonce:#17151c; --nuit:#0c0c0e; --lilas:#f3ede0;

@@ -27,12 +27,6 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 
 <style>
- .produits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 15px; }
-.produit { border: 1px solid #ddd; border-radius: 12px; padding: 10px; text-align: center; background: #fff; }
-.produit img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; }
-.produit h3 { font-size: 14px; margin: 10px 0 5px; min-height: 38px; }
-.prix { font-size: 19px; font-weight: bold; margin: 5px 0 10px; }
-.btn-whatsapp { display: block; background: #25D366; color: white; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px; }
 :root{
   /* Palette premium : noir, ivoire, or (les anciens noms de variables sont conservés) */
   --violet:#111111; --violet-fonce:#17151c; --nuit:#0c0c0e; --lilas:#f3ede0;
@@ -389,99 +383,6 @@ dialog::backdrop{background:rgba(12,12,14,.7)}
         </select>
       </div>
       <div class="grille" id="grille" aria-live="polite"></div>
-     <div class="grille">
-
-<div class="produit">
-  <img src="apple_iphone12.jpg" alt="Apple iPhone 12">
-  <h3>Apple iPhone 12 - 64 Go</h3>
-  <p class="prix">256$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Apple iPhone 12 64 Go',256,'apple_iphone12.jpg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander l'Apple iPhone 12 64 Go à 256$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="Apple_iphone13.jpg" alt="Apple iPhone 13">
-  <h3>Apple iPhone 13 - 128 Go</h3>
-  <p class="prix">320$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Apple iPhone 13 128 Go',320,'Apple_iphone13.jpg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander l'Apple iPhone 13 128 Go à 320$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="Apple-iphone-xr.jpg" alt="iPhone XR">
-  <h3>Apple iPhone XR - 64 Go</h3>
-  <p class="prix">185$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Apple iPhone XR 64 Go',185,'Apple-iphone-xr.jpg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander l'iPhone XR 64 Go à 185$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="iPhone-15-Pro-Max.jpg" alt="iPhone 15 Pro Max">
-  <h3>iPhone 15 Pro Max - 256 Go</h3>
-  <p class="prix">890$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('iPhone 15 Pro Max 256 Go',890,'iPhone-15-Pro-Max.jpg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander l'iPhone 15 Pro Max 256 Go à 890$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="iPhone17ProMax.jpeg" alt="iPhone 17 Pro Max">
-  <h3>iPhone 17 Pro Max - 256 Go</h3>
-  <p class="prix">1150$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('iPhone 17 Pro Max 256 Go',1150,'iPhone17ProMax.jpeg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander l'iPhone 17 Pro Max 256 Go à 1150$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="Samsung-Galaxy-A16.jpg" alt="Galaxy A16">
-  <h3>Samsung Galaxy A16</h3>
-  <p class="prix">145$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Samsung Galaxy A16',145,'Samsung-Galaxy-A16.jpg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander le Samsung Galaxy A16 à 145$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="Samsung Galaxy Z Flip6.jpeg" alt="Galaxy Z Flip6">
-  <h3>Samsung Galaxy Z Flip6</h3>
-  <p class="prix">680$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Samsung Galaxy Z Flip6',680,'Samsung Galaxy Z Flip6.jpeg')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement();return false;">Paiement</a>
-    <a class="btn btn-bloc" href="https://wallet.pi" target="_blank" style="background:#6d28d9;color:#fff;">Pi GCV</a>
-    <a class="btn btn-wa btn-bloc" href="https://wa.me/243895514171?text=Bonjour, je veux commander le Samsung Galaxy Z Flip6 à 680$">WhatsApp</a>
-  </div>
-</div>
-
-<div class="produit">
-  <img src="Samsung Galaxy Fold 3.webp" alt="Galaxy Fold 3">
-  <h3>Samsung Galaxy Fold 3</h3>
-  <p class="prix">520$</p>
-  <div class="boutons">
-    <button class="btn btn-bloc" onclick="ouvrirProduit('Samsung Galaxy Fold 3',520,'Samsung Galaxy Fold 3.webp')">Ajouter au Panier</button>
-    <a class="btn btn-bloc" href="#" onclick="ouvrirPaiement
       <noscript><p class="vide">Active JavaScript pour voir les produits, ou écris-nous sur WhatsApp au +243 895 514 171.</p></noscript>
     </section>
 <div style="text-align:center; margin:18px 0 28px;">
@@ -657,28 +558,83 @@ dialog::backdrop{background:rgba(12,12,14,.7)}
   </div>
 </dialog>
 
+<!-- ===== Fenêtre : Devenir Partenaire Vendeur ===== -->
+<dialog id="fen-partenaire" aria-labelledby="t-part">
+    <div class="carte-form" style="border:0;border-radius:0;margin:0">
+      <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
+      
+      <div class="banniere"><img src="vendeur.jpg" alt="Vendeurs Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div>
+        <h2 id="t-part">🤝 Devenir Partenaire Vendeur</h2>
+        <p>Tu as une boutique ou des marchandises ? Confie-les à Genesis : on les promeut, on les vend et on les livre à Bukavu et Goma.</p>
+      </div>
+      <div class="points">
+        <div class="point">📦 Tu restes propriétaire de tes marchandises jusqu'à la vente</div>
+        <div class="point">💸 Commission Genesis de 5% à 10%, fixée avec toi avant la mise en vente</div>
+        <div class="point">✅ Paiement après la livraison confirmée (Cash, Mobile Money ou Pi)</div>
+      </div>
+      <form class="formulaire" id="form-partenaire">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Nom de ta boutique ou entreprise (facultatif)<input name="boutique"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Ville
+          <select name="ville" required>
+            <option value="Bukavu">Bukavu</option>
+            <option value="Goma">Goma</option>
+            <option value="Autre">Autre ville</option>
+          </select>
+        </label>
+        <label>Produits que tu veux vendre<textarea name="produits" required placeholder="Ex : téléphones, vêtements, souliers..."></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+      </form>
+    <button class="btn btn-contour btn-bloc" type="button" data-fermer>Fermer</button>
+    </div>
+</dialog>
+
 <!-- ===== Fenêtre : Investisseurs ===== -->
 <dialog id="fen-investisseur" aria-labelledby="t-inv">
     <div class="carte-form" style="border:0;border-radius:0;margin:0">
       <button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>
-
+      
       <div class="banniere"><img src="investisseur.jpg" alt="Investisseurs Genesis" loading="lazy" onerror="this.parentNode.remove()"></div>
       <div>
         <h2 id="t-inv">💰 Investisseurs</h2>
         <p>Soutiens le développement de Genesis, où que tu sois dans le monde. Aucune limite de ville ni de pays.</p>
       </div>
-      <a href="investir.html" style="display:block;text-align:center;background:#FFD700;color:#000;font-weight:800;padding:14px;border-radius:10px;text-decoration:none;margin:10px 0">✨ OUVRIR MON COMPTE INVESTISSEUR GENESIS →</a>
+     <a href="investir.html" style="display:block;text-align:center;background:#FFD700;color:#000;font-weight:800;padding:14px;border-radius:10px;text-decoration:none;margin:10px 0">✨ OUVRIR MON COMPTE INVESTISSEUR GENESIS →</a>
       <div class="points">
         <div class="point">🌍 Ouvert aux investisseurs du monde entier</div>
         <div class="point">📄 Investissement contre des parts de l'entreprise, avec un Contrat d'Investissement signé</div>
         <div class="point">📊 Rapports réguliers et transparence sur l'utilisation des fonds</div>
       </div>
-      <p class="avertissement">Un investissement comporte des risques. Les montants, parts et bénéfices sont fixés uniquement dans le Contrat d'Investissement signé par les deux parties.</p>
-      <button class="btn btn-contour btn-bloc" type="button" data-fermer>Fermer</button>
+      <div class="calc" id="calc-parts">
+        <h3>🧮 Calcule tes parts Genesis</h3>
+        <p class="calc-info">Valeur de Genesis : <b>100 000 $</b> · Total : <b>10 000 parts</b> · <b>1 part = 10 $</b></p>
+        <label for="montant-invest">Combien veux-tu investir ? ($)</label>
+        <input type="number" id="montant-invest" inputmode="numeric" min="100" step="10" placeholder="Ex : 1000">
+        <p class="calc-alerte" id="calc-alerte" hidden></p>
+        <div class="calc-res" id="resultat-parts" hidden>
+          <p>Tu recevras : <b id="nb-parts">0</b> parts</p>
+          <p>Tu auras : <b id="pourcent-parts">0%</b> de Genesis</p>
+          <p class="calc-info">Quand Genesis fera 10 000 $ de bénéfice, tu recevras <b id="benefice-parts">0 $</b>.</p>
+          <p class="calc-info">Estimation indicative, non contractuelle : les parts et bénéfices réels sont fixés dans le Contrat d'Investissement.</p>
+        </div>
+        <p class="calc-info">Investissement minimum : 100 $ (10 parts) · Le fondateur garde 51%.</p>
+      </div>
+      <form class="formulaire" id="form-investisseur">
+        <label>Ton nom complet<input name="nom" required autocomplete="name"></label>
+        <label>Pays et ville<input name="lieu" required placeholder="Ex : Goma, RDC"></label>
+        <label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>
+        <label>Adresse e-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
+        <label>Montant envisagé (facultatif)<input name="montant" placeholder="Ex : 500 $"></label>
+        <label>Message (facultatif)<textarea name="message"></textarea></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>
+        <button class="btn btn-wa btn-bloc" type="submit"><svg class="ico-svg" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+        <p class="avertissement">Un investissement comporte des risques. Les montants, parts et bénéfices sont fixés uniquement dans le Contrat d'Investissement signé par les deux parties.</p>
+      </form>
+    <button class="btn btn-contour btn-bloc" type="button" data-fermer>Fermer</button>
     </div>
-</dialog>
-
-
 </dialog>
  <!-- FENETRE COMMISSIONS -->
 <dialog id="fen-commissions" style="border:none; border-radius:16px; padding:0; max-width:480px; width:92%; background:#0a0a0a; color:#fff; font-family:Arial;">
@@ -1285,8 +1241,37 @@ document.addEventListener("click", e => {
   const f = e.target.closest("dialog");
   if(a && f && !a.hasAttribute("data-termes") && !a.hasAttribute("data-paiement")) f.close();
 });
- 
 
+/* ================== CALCULATEUR DE PARTS ================== */
+const PARTS = { TOTAL: 10000, PRIX: 10, MIN: 100, MAX_INVESTISSEURS: 4900 };  // 4 900 parts = 49% (le fondateur garde 51%)
+const fmtNb = n => n.toLocaleString("fr-FR");
+$("montant-invest").addEventListener("input", () => {
+  const saisie = $("montant-invest").value;
+  const montant = Number(saisie);
+  const res = $("resultat-parts"), alerte = $("calc-alerte");
+  res.hidden = true;
+  alerte.hidden = true;
+  if(!saisie) return;
+  if(!(montant >= PARTS.MIN)){
+    alerte.textContent = "Investissement minimum : " + PARTS.MIN + " $ (10 parts).";
+    alerte.hidden = false;
+    return;
+  }
+  const parts = Math.floor(montant / PARTS.PRIX);
+  if(parts > PARTS.MAX_INVESTISSEURS){
+    alerte.textContent = "Les investisseurs se partagent au maximum 49% de Genesis : " + fmtNb(PARTS.MAX_INVESTISSEURS) + " parts (" + fmtNb(PARTS.MAX_INVESTISSEURS * PARTS.PRIX) + " $) au total.";
+    alerte.hidden = false;
+    return;
+  }
+  $("nb-parts").textContent = fmtNb(parts);
+  $("pourcent-parts").textContent = (parts / PARTS.TOTAL * 100).toFixed(2).replace(".", ",") + "%";
+  $("benefice-parts").textContent = fmtNb(Math.round(10000 * parts / PARTS.TOTAL)) + " $";
+  res.hidden = false;
+  /* recopie le montant dans le formulaire */
+  document.querySelector('#form-investisseur [name="montant"]').value = (parts * PARTS.PRIX) + " $";
+});
+
+/* ================== MENU, FORMULAIRES, TERMES ================== */
 $("btn-menu").addEventListener("click", () => $("menu").showModal());
 $("menu-fermer").addEventListener("click", () => $("menu").close());
 $("menu").addEventListener("click", e => {
@@ -1331,6 +1316,20 @@ $("form-partenaire").addEventListener("submit", e => {
     "WhatsApp : " + d.get("tel") + "\n" +
     "Ville : " + d.get("ville") + "\n" +
     "Produits à vendre : " + d.get("produits") + "\n\n" + CONDITIONS);
+  message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
+});
+$("form-investisseur").addEventListener("submit", e => {
+  e.preventDefault();
+  $("fen-investisseur").close();
+  const d = new FormData(e.target);
+  envoyerWhatsApp(
+    "💰 DEMANDE INVESTISSEUR - Genesis\n" +
+    "Nom : " + d.get("nom") + "\n" +
+    "Pays / ville : " + d.get("lieu") + "\n" +
+    "WhatsApp : " + d.get("tel") + "\n" +
+    "E-mail : " + (d.get("email") || "-") + "\n" +
+    "Montant envisagé : " + (d.get("montant") || "-") + ($("nb-parts").textContent !== "0" && !$("resultat-parts").hidden ? " (" + $("nb-parts").textContent + " parts, " + $("pourcent-parts").textContent + " de Genesis)" : "") + "\n" +
+    "Message : " + (d.get("message") || "-") + "\n\n" + CONDITIONS);
   message("Ta demande est prête sur WhatsApp. Appuie sur Envoyer.", "ok");
 });
 

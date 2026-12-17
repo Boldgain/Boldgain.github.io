@@ -2,203 +2,520 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GENESIS - Investir</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Espace Investisseur | Genesis</title>
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="logo-genesis.jpg">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f4f4f5;color:#111}
-header{background:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:10}
-header b{color:#b8860b;font-size:22px}
-header b span{color:#c00000}
-.btn{border:0;border-radius:20px;padding:10px 18px;font-weight:bold;cursor:pointer}
-.btn-gold{background:#FFD700;color:#000}
-.btn-dark{background:#111;color:#FFD700}
-.btn-red{background:#c00000;color:#fff}
-.hero{background:linear-gradient(180deg,#fff,#fff7cc);padding:25px 15px;text-align:center}
-.hero h1{font-size:26px;line-height:1.2;margin:10px 0}
-.hero p{color:#555;font-size:14px}
-.card{background:#fff;border:1px solid #FFD700;border-radius:15px;padding:16px;margin:12px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.tabs{display:flex;gap:8px;overflow:auto;padding:0 12px}
-.tabs button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
-.tabs button.active{background:#111;color:#FFD700;border-color:#111}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{background:#f9f9f9;border-radius:12px;padding:12px;text-align:center}
-.box b{font-size:20px;color:#c00000}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin:8px 0;font-size:15px}
-.pack{border:2px solid #eee;border-radius:15px;padding:14px;margin:10px 0;text-align:center}
-.pack.hot{border-color:#FFD700;background:#fffbe6}
-.small{font-size:12px;color:#777}
-.hidden{display:none}
-.menu{position:fixed;right:12px;bottom:12px;background:#FFD700;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 15px rgba(0,0,0,.3);cursor:pointer;z-index:20}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+:root{--nuit:#0c0c0e;--or:#b8964a;--or-clair:#d9bc7a;--fond:#f7f3ea;--bord:#e4dccb;--texte:#17151c;--gris:#7a7467;--lilas:#f3ede0;--ok:#14803c;--ko:#b3261e;--wa:#1b7a43}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.5;-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;border:1.5px solid var(--nuit);border-radius:8px;padding:13px 18px;font-weight:700;font-size:.95rem;background:var(--nuit);color:var(--or-clair);text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--or);color:#000;border-color:var(--or)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.contour{background:#fff;color:var(--nuit)}
+.btn.contour:hover{background:var(--nuit);color:var(--or-clair)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.wa:hover{background:#14602f;border-color:#14602f;color:#fff}
+.btn.petit{width:auto;padding:8px 14px;font-size:.82rem}
+.btn+.btn{margin-top:10px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:18px;margin:14px 0}
+.carte h2{font-size:1.5rem;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--bord)}
+.petit-texte{font-size:.8rem;color:var(--gris)}
+.ligne{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
+.ligne span:first-child{color:var(--gris)}
+.ligne b{font-variant-numeric:tabular-nums}
+label.champ{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=number],select{width:100%;padding:13px 14px;border:1.5px solid var(--bord);border-radius:8px;background:#fff;font-size:1rem;color:var(--texte)}
+input:focus,select:focus{outline:none;border-color:var(--or)}
+.mdp{position:relative}.mdp button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;padding:8px;font-size:1.1rem}
+.regles{list-style:none;margin:10px 0;padding:0;font-size:.85rem}
+.regles li{padding:2px 0 2px 26px;position:relative;color:var(--ko)}
+.regles li::before{content:"✕";position:absolute;left:0;font-weight:800}
+.regles li.ok{color:var(--ok)}.regles li.ok::before{content:"✓"}
+.case{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;margin:14px 0}
+.case input{width:20px;height:20px;margin-top:2px;flex:none}
+.msg{border-radius:8px;padding:11px 14px;font-size:.88rem;font-weight:600;margin:12px 0}
+.msg.ko{background:#fdecea;color:var(--ko)}.msg.ok{background:#e7f6ec;color:var(--ok)}.msg.info{background:var(--lilas);color:var(--texte)}
+
+/* Connexion */
+#auth{min-height:100vh;display:flex;flex-direction:column}
+.auth-haut{background:linear-gradient(135deg,#0c0c0e,#2a2114);color:#fff;text-align:center;padding:34px 20px 40px;border-bottom:2px solid var(--or)}
+.auth-haut img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--or);background:#fff}
+.auth-haut h1{font-size:2rem;margin-top:10px}
+.auth-haut p{margin:6px auto 0;max-width:420px;color:#d9d2c3;font-size:.95rem}
+.auth-corps{width:100%;max-width:460px;margin:0 auto;padding:22px 20px 40px;flex:1}
+.onglets{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--bord);margin-bottom:8px}
+.onglets button{background:none;border:0;padding:14px 0;font-size:1.15rem;font-weight:800;color:#b9b2a3;border-bottom:3px solid transparent;margin-bottom:-2px}
+.onglets button.actif{color:var(--nuit);border-bottom-color:var(--or)}
+.lien{background:none;border:0;color:var(--nuit);text-decoration:underline;font-weight:600;padding:12px;width:100%}
+
+/* Espace */
+.barre{position:sticky;top:0;z-index:20;background:var(--nuit);border-bottom:1px solid var(--or);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0))}
+.barre .marque{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}
+.barre img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid var(--or);background:#fff}
+.barre small{display:block;color:var(--or-clair);font-size:.65rem;font-weight:600;margin-top:-2px}
+.burger{background:transparent;border:1.5px solid var(--or);color:var(--or-clair);border-radius:8px;width:44px;height:40px;font-size:1.3rem}
+#voile{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30}
+#tiroir{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;overflow-y:auto;border-left:2px solid var(--or)}
+#tiroir.ouvert{transform:none}
+.profil{background:var(--nuit);color:#fff;padding:22px 18px}
+.profil b{display:block;font-size:1.05rem}.profil span{color:var(--or-clair);font-size:.82rem}
+#tiroir nav{padding:8px 0;flex:1}
+#tiroir nav button{display:flex;gap:14px;align-items:center;width:100%;background:none;border:0;padding:14px 20px;font-size:1rem;font-weight:600;color:var(--texte);text-align:left}
+#tiroir nav button.actif{color:var(--or);background:var(--lilas)}
+.contenu{max-width:720px;margin:0 auto;padding:6px 16px 90px}
+.contenu>section>h1{font-size:1.9rem;margin:22px 0 4px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--lilas);border-left:3px solid var(--or);border-radius:8px;padding:12px}
+.kpi small{display:block;color:var(--gris);font-size:.75rem}.kpi b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem}
+.alerte-pack{background:var(--nuit);color:#fff;border:1px solid var(--or);text-align:center}
+.alerte-pack h2{color:var(--or-clair);border-color:rgba(217,188,122,.3)}
+.alerte-pack p{color:#d9d2c3}
+.alerte-pack .btn{background:var(--or);color:#000;border-color:var(--or)}
+.resultat{background:var(--lilas);border-radius:8px;padding:12px;margin-top:10px}
+.packs{display:grid;gap:10px}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--bord);border-radius:8px;padding:12px}
+.pack.top{border-color:var(--or);background:#fffbf0}
+.pack .btn{width:auto;padding:8px 16px}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--lilas);color:var(--gris)}
+.badge.att{background:#fff3d6;color:#8a6200}.badge.ok{background:#e7f6ec;color:var(--ok)}
+.num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all;background:var(--lilas);border-radius:6px;padding:9px 10px;margin:6px 0;user-select:all}
+.vide{text-align:center;color:var(--gris);padding:22px 0}
+.pied{text-align:center;font-size:.75rem;color:var(--gris);padding:10px 20px 30px}
 </style>
 </head>
 <body>
 
-<header>
-  <div style="display:flex;align-items:center;gap:8px">
-  <img src="logo-genesis.jpg" style="width:45px;height:45px;border-radius:50%;object-fit:cover">
-  <div><b>GENESIS<span> •</span></b><div class="small">Commerce • Livraison • Services</div></div>
+<!-- ============ CONNEXION / INSCRIPTION ============ -->
+<div id="auth">
+  <div class="auth-haut">
+    <img src="logo-genesis.jpg" alt="" onerror="this.style.display='none'">
+    <h1>Espace Investisseur</h1>
+    <p>Suis tes parts Genesis, tes transactions et tes documents en toute transparence.</p>
   </div>
-  <div>
-    <button class="btn btn-dark" onclick="showTab('connexion')">Connexion</button>
-    <button class="btn btn-gold" onclick="showTab('inscription')">Inscription</button>
-  </div>
-</header>
+  <div class="auth-corps">
+    <div class="onglets" role="tablist">
+      <button id="o-login" class="actif" type="button" role="tab">Entrer</button>
+      <button id="o-signup" type="button" role="tab">Inscription</button>
+    </div>
+    <div id="auth-msg" role="alert"></div>
 
-<!-- HERO -->
-<div class="hero">
-  <img src="logo-genesis.jpg" style="width:90px;height:90px;border-radius:50%;object-fit:cover">
-  <h1>Devenez participant d'une<br>plate-forme commerciale<br>qui développe Bukavu et la RDC.</h1>
-  <p>Participez au développement de GENESIS dans le commerce, la livraison et les services.</p>
-  <p><b>Valeur GENESIS : 100.000 $ | 10.000 parts | 1 part = 10 $</b></p>
-  <button class="btn btn-gold" onclick="showTab('inscription')">Devenir Investisseur →</button>
+    <form id="f-login" autocomplete="on" novalidate>
+      <label class="champ" for="l-id">E-mail ou WhatsApp</label>
+      <input id="l-id" type="text" autocomplete="username" required>
+      <label class="champ" for="l-mdp">Mot de passe</label>
+      <div class="mdp"><input id="l-mdp" type="password" autocomplete="current-password" required><button type="button" data-voir="l-mdp" aria-label="Afficher le mot de passe">👁</button></div>
+      <br><button class="btn" type="submit">Entrer</button>
+      <button class="lien" type="button" id="mdp-oublie">Mot de passe oublié ?</button>
+    </form>
+
+    <form id="f-signup" class="hidden" autocomplete="on" novalidate>
+      <label class="champ" for="s-nom">Nom complet *</label>
+      <input id="s-nom" type="text" autocomplete="name" required>
+      <label class="champ" for="s-wa">Numéro WhatsApp *</label>
+      <input id="s-wa" type="tel" autocomplete="tel" placeholder="+243..." required>
+      <label class="champ" for="s-pays">Pays et ville *</label>
+      <input id="s-pays" type="text" placeholder="Ex : Bukavu, RDC" required>
+      <label class="champ" for="s-mail">Adresse e-mail *</label>
+      <input id="s-mail" type="email" autocomplete="email" required>
+      <label class="champ" for="s-mdp">Mot de passe *</label>
+      <div class="mdp"><input id="s-mdp" type="password" autocomplete="new-password" required><button type="button" data-voir="s-mdp" aria-label="Afficher le mot de passe">👁</button></div>
+      <ul class="regles" id="regles">
+        <li data-r="len">Au moins 12 caractères</li>
+        <li data-r="num">Au moins un chiffre</li>
+        <li data-r="cas">Lettres majuscules et minuscules (A–Z, a–z)</li>
+        <li data-r="spe">Au moins un caractère spécial parmi : ! @ # $ % ^ &amp; * ( ) - _ + =</li>
+      </ul>
+      <label class="case"><input type="checkbox" id="s-ok"><span>J'accepte les règles de traitement des données personnelles et les conditions de Genesis.</span></label>
+      <button class="btn" type="submit">S'inscrire</button>
+    </form>
+  </div>
+  <p class="pied">Un investissement comporte des risques. Les parts et bénéfices sont fixés uniquement par le Contrat d'Investissement signé.</p>
 </div>
 
-<!-- TABS -->
-<div class="tabs">
-  <button id="t-accueil" class="active" onclick="showTab('accueil')">Accueil</button>
-  <button id="t-actualites" onclick="showTab('actualites')">Actualités</button>
-  <button id="t-projets" onclick="showTab('projets')">Mes Projets</button>
-  <button id="t-documents" onclick="showTab('documents')">Mes Documents</button>
-  <button id="t-transactions" onclick="showTab('transactions')">Transactions</button>
-  <button id="t-inscription" onclick="showTab('inscription')">Inscription</button>
-  <button id="t-connexion" onclick="showTab('connexion')">Connexion</button>
-</div>
+<!-- ============ ESPACE ACTIONNAIRE ============ -->
+<div id="espace" class="hidden">
+  <header class="barre">
+    <div class="marque"><img src="logo-genesis.jpg" alt="" onerror="this.style.display='none'"><span>Genesis<small>Espace Investisseur</small></span></div>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu">☰</button>
+  </header>
+  <div id="voile" class="hidden"></div>
+  <aside id="tiroir" aria-label="Menu">
+    <div class="profil"><b id="p-nom"></b><span id="p-id"></span></div>
+    <nav id="nav">
+      <button type="button" data-v="accueil">🏠 Page d'accueil</button>
+      <button type="button" data-v="actus">📰 Actualités</button>
+      <button type="button" data-v="invest">💼 Investissements</button>
+      <button type="button" data-v="trans">💳 Transactions monétaires</button>
+      <button type="button" data-v="docs">📄 Documents</button>
+      <button type="button" data-v="aide">💬 Services d'assistance</button>
+      <button type="button" id="quitter">🚪 Quitter</button>
+    </nav>
+  </aside>
 
-<!-- ACCUEIL / TABLEAU DE BORD -->
-<div id="accueil">
-  <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>👤 Mon Compte GENESIS</b><span>✅ Vérifié</span></div>
-    <div class="grid" style="margin-top:12px">
-      <div class="box"><div class="small">Compte d'investissement</div><b id="soldeInvest">0.00 $</b></div>
-      <div class="box"><div class="small">Portefeuille électronique</div><b id="soldePort">0.00 $</b></div>
-    </div>
-    <div class="grid">
-      <div class="box"><div class="small">Mes parts</div><b id="mesParts">0 parts</b></div>
-      <div class="box"><div class="small">Mon % GENESIS</div><b id="monPct">0%</b></div>
-    </div>
-    <p class="small">Fondateur garde 51% - Investisseurs max 49% - Tes parts sont protégées par contrat.</p>
-  </div>
-
-  <div class="card">
-    <h3>📦 VOUS N'AVEZ PAS ENCORE DE PACK</h3>
-    <p class="small">Achetez un pack à l'étape actuelle pour obtenir des parts aux meilleures conditions.</p>
-    <div style="text-align:center">
-      <label><b>Combien tu veux investir ? ($)</b></label>
-      <input type="number" id="montant" placeholder="Ex : 1000" min="100" oninput="calculer()">
-      <div id="calc" class="hidden" style="background:#f0fff4;padding:12px;border-radius:10px">
-        Tu recevras : <b id="nbParts" style="color:#c00000">0 parts</b><br>
-        Tu auras : <b id="pct">0%</b> de GENESIS<br>
-        <span class="small">Si GENESIS fait 10.000 $ de bénéfice, tu reçois <b id="benef">0 $</b></span>
+  <main class="contenu">
+    <!-- Accueil -->
+    <section id="v-accueil">
+      <div class="carte">
+        <h2>Solde</h2>
+        <div class="ligne"><span>Compte d'investissement</span><b id="a-inv">0.00 $</b></div>
+        <div class="ligne"><span>Portefeuille électronique</span><b id="a-port">0.00 $</b></div>
+        <button class="btn contour" type="button" data-go="trans">Alimenter le compte</button>
       </div>
-      <button class="btn btn-gold" onclick="showTab('projets')">Choisir un pack d'investissement →</button>
-    </div>
-  </div>
+      <div class="kpis">
+        <div class="kpi"><small>Mes parts</small><b id="a-parts">0</b></div>
+        <div class="kpi"><small>Mon % de Genesis</small><b id="a-pct">0%</b></div>
+      </div>
+      <div class="carte alerte-pack" id="a-pack">
+        <h2>Vous n'avez pas encore de pack d'investissement</h2>
+        <p>Choisis un pack pour obtenir des parts de Genesis.</p>
+        <button class="btn" type="button" data-go="invest">Choisir un pack d'investissement</button>
+      </div>
+      <div class="carte">
+        <h2>🧮 Calcule tes parts</h2>
+        <p class="petit-texte" id="a-infos"></p>
+        <label class="champ" for="calc-m">Combien veux-tu investir ? ($)</label>
+        <input id="calc-m" type="number" inputmode="numeric" min="100" step="10" placeholder="Ex : 1000">
+        <div id="calc-r"></div>
+      </div>
+      <div class="carte">
+        <h2>Évolution de Genesis</h2>
+        <p class="petit-texte">Les indicateurs (chiffre d'affaires, commandes, partenaires) sont publiés chaque mois par Genesis, les mêmes pour tous les investisseurs.</p>
+      </div>
+    </section>
 
-  <div class="card">
-    <h3>📈 Évolution de GENESIS</h3>
-    <p>Chiffre d'affaires ce mois : <b>0 $</b> | Commandes : <b>0</b> | Partenaires : <b>0</b></p>
-    <p class="small">Mise à jour 1 fois par mois par GENESIS. Tous les investisseurs voient la même évolution.</p>
-  </div>
+    <!-- Actualités -->
+    <section id="v-actus" class="hidden">
+      <h1>Actualités</h1>
+      <div id="actus-liste"></div>
+    </section>
+
+    <!-- Investissements -->
+    <section id="v-invest" class="hidden">
+      <h1>Investissements</h1>
+      <div id="projets"></div>
+      <div class="carte">
+        <h2>📦 Packs rapides</h2>
+        <div class="packs" id="packs"></div>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section id="v-trans" class="hidden">
+      <h1>Transactions monétaires</h1>
+      <div class="carte">
+        <h2>Alimenter le compte</h2>
+        <label class="champ" for="t-mode">Moyen de paiement</label>
+        <select id="t-mode"></select>
+        <label class="champ" for="t-m">Montant ($)</label>
+        <input id="t-m" type="number" inputmode="numeric" min="100" step="10" placeholder="Minimum 100">
+        <label class="champ" for="t-proj">Projet</label>
+        <select id="t-proj"></select>
+        <br><button class="btn" id="t-go" type="button">Continuer</button>
+        <div id="t-detail"></div>
+      </div>
+      <div class="carte">
+        <h2>Mouvement des fonds</h2>
+        <div id="t-hist"></div>
+      </div>
+    </section>
+
+    <!-- Documents -->
+    <section id="v-docs" class="hidden">
+      <h1>Documents</h1>
+      <div class="carte">
+        <h2>Offre d'investissement : « Genesis »</h2>
+        <div class="ligne"><span>Client</span><b id="d-nom"></b></div>
+        <div class="ligne"><span>Statut</span><span id="d-statut" class="badge att">À signer</span></div>
+        <a class="btn contour" href="contrat-investissement.pdf" target="_blank" rel="noopener">Ouvrir le contrat</a>
+        <a class="btn contour" href="contrat-investissement.pdf" download>Télécharger le contrat</a>
+        <div id="d-signature">
+          <label class="case"><input type="checkbox" id="d-ok"><span>J'ai bien lu, accepté et signé le contrat d'investissement Genesis.</span></label>
+          <button class="btn" id="d-signer" type="button" disabled>Signer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assistance -->
+    <section id="v-aide" class="hidden">
+      <h1>Services d'assistance</h1>
+      <div class="carte">
+        <h2>Besoin d'aide ?</h2>
+        <p>Notre équipe répond directement sur WhatsApp pour toute question sur ton compte, tes parts ou un paiement.</p>
+        <a class="btn wa" id="aide-wa" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+        <a class="btn contour" href="index.html">Retour à la boutique Genesis</a>
+      </div>
+    </section>
+  </main>
+  <p class="pied">© Genesis · Bukavu · Goma. Un investissement comporte des risques. Le fondateur garde 51%, les investisseurs 49% au maximum.</p>
 </div>
-
-<!-- ACTUALITES -->
-<div id="actualites" class="hidden">
-  <div class="card"><h3>📰 Actualités GENESIS</h3><input placeholder="Recherche..."><p><b>GENESIS ouvre sa 3ème boutique partenaire à Bukavu</b><br><span class="small">18.12.2026 - Commerce</span><br>Nous continuons à grandir grâce à vous. Merci pour votre confiance.</p><hr><p><b>1000 livraisons dépassées à Bukavu</b><br><span class="small">15.12.2026 - Livraison</span><br>Un cap important pour toute la communauté GENESIS.</p></div>
-</div>
-
-<!-- PROJETS -->
-<div id="projets" class="hidden">
-  <div class="card"><h3>PROJET 1 : COMMERCE ET BOUTIQUES GENESIS</h3><p>Parts achetées : <b>0 parts</b><br>Parts enregistrées : <b>0 parts</b></p><button class="btn btn-gold" onclick="inscrireProjet('Commerce')">Inscrire</button> <button class="btn btn-dark" onclick="alert('Ton relevé PDF sera envoyé par WhatsApp après confirmation.')">Obtenir un relevé</button></div>
-  <div class="card"><h3>PROJET 2 : LIVRAISON RAPIDE BUKAVU</h3><p>Parts achetées : <b>0 parts</b><br>Parts enregistrées : <b>0 parts</b></p><button class="btn btn-gold" onclick="inscrireProjet('Livraison')">Inscrire</button> <button class="btn btn-dark" onclick="alert('Ton relevé PDF sera envoyé par WhatsApp après confirmation.')">Obtenir un relevé</button></div>
-  <div class="card"><h3>PROJET 3 : IMMOBILIER GENESIS (à venir)</h3><p>Parts achetées : <b>0 parts</b><br>Parts enregistrées : <b>0 parts</b></p><button class="btn btn-gold" onclick="inscrireProjet('Immobilier')">Inscrire</button> <button class="btn btn-dark" onclick="alert('Ton relevé PDF sera envoyé par WhatsApp après confirmation.')">Obtenir un relevé</button></div>
-  <div class="card"><h3>📦 Packs rapides</h3>
-    <div class="pack"><b>100 $ = 10 parts = 0,1%</b><br><button class="btn btn-gold" onclick="choisir(100)">Choisir</button></div>
-    <div class="pack hot"><b>1.000 $ = 100 parts = 1% ⭐ Le plus choisi</b><br><button class="btn btn-gold" onclick="choisir(1000)">Choisir</button></div>
-    <div class="pack"><b>5.000 $ = 500 parts = 5%</b><br><button class="btn btn-gold" onclick="choisir(5000)">Choisir</button></div>
-  </div>
-</div>
-
-<!-- DOCUMENTS -->
-<div id="documents" class="hidden">
-  <div class="card"><h3>📄 Mes Documents</h3><p><b>OFFRE D'INVESTISSEMENT : "GENESIS"</b><br><b>AVENANT "GENESIS"-1</b><br>Statut de vérification : <b>Réussie</b></p><button class="btn btn-dark" onclick="alert('Ouvre ton PDF contrat-investissement.pdf sur GitHub')">Ouvrir le contrat</button> <button class="btn btn-gold" onclick="alert('Téléchargement du contrat...')">Télécharger</button><br><br><label><input type="checkbox"> J'ai bien lu, accepté et signé Avenant "GENESIS"-1</label><br><br><button class="btn btn-red" onclick="alert('Merci ! Ton contrat est signé. Envoie la capture sur WhatsApp.')">Signer</button></div>
-</div>
-
-<!-- TRANSACTIONS -->
-<div id="transactions" class="hidden">
-  <div class="card"><h3>💳 Transactions monétaires</h3>
-    <label>Moyen de paiement</label>
-    <select id="paiement"><option>Airtel Money</option><option>Orange Money</option><option>M-Pesa</option><option>Cash Bukavu</option><option>USDT TRC20</option><option>USDT BEP20</option><option>Pi</option><option>Western Union / MoneyGram</option><option>Virement Bancaire</option></select>
-    <label>Montant ($)</label><input type="number" id="montantTrans" placeholder="Ex : 500">
-    <button class="btn btn-gold" onclick="payer()">Alimenter le compte →</button>
-    <p class="small">Après paiement, envoie la capture sur WhatsApp pour validation. Tes parts passent de "Achetées" à "Enregistrées" après signature du contrat.</p>
-  </div>
-</div>
-
-<!-- INSCRIPTION -->
-<div id="inscription" class="hidden">
-  <div class="card"><h3>📝 Inscription Investisseur</h3>
-    <input id="nom" placeholder="Nom complet *">
-    <input id="whatsapp" placeholder="WhatsApp * Ex : +243...">
-    <input id="ville" placeholder="Ville / Pays *">
-    <input type="email" id="email" placeholder="Email">
-    <input type="password" id="mdp" placeholder="Mot de passe (12 caractères, 1 chiffre, Maj, min, 1 spécial)">
-    <label><input type="checkbox" checked> J'accepte les règles et la politique de confidentialité GENESIS</label><br>
-    <label><input type="checkbox"> Je ne suis pas un robot</label><br><br>
-    <button class="btn btn-gold" style="width:100%" onclick="inscrire()">S'inscrire →</button>
-    <p class="small">Après inscription, tu reçois ton contrat de 3 pages à lire et signer.</p>
-  </div>
-</div>
-
-<!-- CONNEXION -->
-<div id="connexion" class="hidden">
-  <div class="card"><h3>🔐 Entrer</h3>
-    <input placeholder="Email ou WhatsApp">
-    <input type="password" placeholder="Mot de passe">
-    <button class="btn btn-dark" style="width:100%" onclick="showTab('accueil')">Entrer →</button>
-    <p class="small">Mot de passe oublié ? Vérifier / modifier le mot de passe</p>
-  </div>
-</div>
-
-<div style="text-align:center;padding:20px" class="small">© GENESIS - Bukavu, RDC - Fondateur garde 51% - Investisseurs max 49%</div>
-<div class="menu" onclick="window.open('https://wa.me/243983157316?text=Bonjour GENESIS, je veux investir','_blank')">💬</div>
 
 <script>
-function showTab(id){
-  ['accueil','actualites','projets','documents','transactions','inscription','connexion'].forEach(x=>{
-    document.getElementById(x).classList.toggle('hidden',x!==id);
-    let b=document.getElementById('t-'+x); if(b) b.classList.toggle('active',x===id);
-  });
-  window.scrollTo(0,0);
-}
-function calculer(){
-  let m=document.getElementById('montant').value;
-  if(m>=100){
-    let parts=m/10, pct=(parts/10000*100).toFixed(2);
-    document.getElementById('calc').classList.remove('hidden');
-    document.getElementById('nbParts').innerText=parts+' parts';
-    document.getElementById('pct').innerText=pct+'%';
-    document.getElementById('benef').innerText=(10000*parts/10000).toFixed(0)+'$';
+"use strict";
+/* ====================== CONFIGURATION ====================== */
+const CFG = {
+  WHATSAPP: "243895514171",
+  VALEUR: 100000, PARTS_TOTAL: 10000, PRIX_PART: 10, MIN: 100, MAX_PARTS_INVEST: 4900,
+  PROJETS: [
+    { id:"commerce",  nom:"Projet 1 : Commerce et boutiques Genesis", actif:true },
+    { id:"livraison", nom:"Projet 2 : Livraison rapide Bukavu et Goma", actif:true },
+    { id:"immobilier",nom:"Projet 3 : Immobilier Genesis (à venir)", actif:false }
+  ],
+  PACKS: [{ m:100 }, { m:1000, top:true }, { m:5000 }],
+  PAIEMENTS: [
+    { nom:"Airtel Money", etiq:"Numéro Airtel Money", compte:"+243983157316" },
+    { nom:"Orange Money", etiq:"Numéro Orange Money", compte:"+243895514171" },
+    { nom:"M-Pesa", etiq:"Numéro M-Pesa", compte:"+243836837108" },
+    { nom:"USDT (TRC20)", etiq:"Adresse USDT, réseau TRC20", compte:"TSrLePaWj3Hw7BURhko2kv8Ubt1c2DFHVz" },
+    { nom:"USDT (BEP20)", etiq:"Adresse USDT, réseau BEP20", compte:"0xb92D9b70302F2e40FAaF5FEe8Aab4735456207E1" },
+    { nom:"Western Union / MoneyGram", etiq:"Nom du bénéficiaire", compte:"LUFUNGULO BAMU CALVIN" },
+    { nom:"Pi (Pi Network)", info:"Demande l'adresse du portefeuille sur WhatsApp." },
+    { nom:"Cash à Bukavu", info:"Remise en main propre : prends rendez-vous sur WhatsApp." },
+    { nom:"Virement bancaire", info:"Les coordonnées sont envoyées sur WhatsApp." }
+  ],
+  /* Publie ici tes vraies actualités : { titre, date, texte } */
+  ACTUS: []
+};
+
+/* ====================== OUTILS ====================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = n => Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " $";
+const nb = n => Number(n).toLocaleString("fr-FR");
+const wa = t => "https://wa.me/" + CFG.WHATSAPP + "?text=" + encodeURIComponent(t);
+const chiffres = s => String(s).replace(/\D/g,"");
+
+/* ====================== STOCKAGE (MODE LOCAL) ======================
+   Les comptes sont gardés dans le navigateur de l'appareil.
+   Pour des comptes partagés entre appareils et des soldes fiables,
+   remplace les fonctions de ce bloc par des appels à ton serveur
+   (Firebase, Supabase...). Le reste de la page ne change pas. */
+const Base = {
+  lire(){ try{ return JSON.parse(localStorage.getItem("genesis_comptes")) || {}; }catch(e){ return {}; } },
+  ecrire(d){ localStorage.setItem("genesis_comptes", JSON.stringify(d)); },
+  session(){ try{ return sessionStorage.getItem("genesis_session"); }catch(e){ return null; } },
+  ouvrir(id){ sessionStorage.setItem("genesis_session", id); },
+  fermer(){ sessionStorage.removeItem("genesis_session"); },
+  moi(){ const id = this.session(); return id ? this.lire()[id] : null; },
+  sauver(u){ const d = this.lire(); d[u.id] = u; this.ecrire(d); },
+  trouver(ident){
+    const q = ident.trim().toLowerCase(), t = chiffres(ident);
+    return Object.values(this.lire()).find(u => u.email === q || (t.length > 6 && chiffres(u.wa) === t));
   }
+};
+async function empreinte(mdp, sel){
+  if(!(window.crypto && crypto.subtle)) throw new Error("Ouvre le site en HTTPS pour créer un compte.");
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sel + ":" + mdp));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
 }
-function choisir(m){ document.getElementById('montant').value=m; calculer(); showTab('transactions'); document.getElementById('montantTrans').value=m; }
-function inscrireProjet(p){ alert('Projet '+p+' choisi. Remplis ton inscription et envoie sur WhatsApp.'); showTab('inscription'); }
-function inscrire(){
-  let nom=document.getElementById('nom').value;
-  let wa=document.getElementById('whatsapp').value;
-  if(!nom||!wa){ alert('Mets ton nom et ton WhatsApp'); return; }
-  localStorage.setItem('genesis_nom', nom);
-  localStorage.setItem('genesis_wa', wa);
-  alert('Bienvenue '+nom+' ! Ton compte GENESIS est créé.');
-  showTab('accueil');
+function selAleatoire(){
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  return Array.from(a).map(b => b.toString(16).padStart(2,"0")).join("");
 }
-function payer(){
-  let m=document.getElementById('montantTrans').value, mode=document.getElementById('paiement').value;
-  if(!m){ alert('Mets le montant'); return; }
-  let msg='Bonjour GENESIS, je veux alimenter mon compte. Montant: '+m+'$ par '+mode;
-  window.open('https://wa.me/243983157316?text='+encodeURIComponent(msg),'_blank');
+
+/* ====================== CONNEXION / INSCRIPTION ====================== */
+function msgAuth(txt, type){ $("auth-msg").innerHTML = txt ? `<div class="msg ${type}">${esc(txt)}</div>` : ""; }
+function onglet(login){
+  $("f-login").classList.toggle("hidden", !login);
+  $("f-signup").classList.toggle("hidden", login);
+  $("o-login").classList.toggle("actif", login);
+  $("o-signup").classList.toggle("actif", !login);
+  msgAuth("");
 }
+$("o-login").onclick = () => onglet(true);
+$("o-signup").onclick = () => onglet(false);
+document.querySelectorAll("[data-voir]").forEach(b => b.onclick = () => {
+  const i = $(b.dataset.voir); i.type = i.type === "password" ? "text" : "password";
+});
+
+const REGLES = {
+  len: m => m.length >= 12,
+  num: m => /\d/.test(m),
+  cas: m => /[a-z]/.test(m) && /[A-Z]/.test(m),
+  spe: m => /[!@#$%^&*()\-_+=]/.test(m) && !/[^A-Za-z0-9!@#$%^&*()\-_+=]/.test(m)
+};
+function verifierRegles(){
+  const m = $("s-mdp").value; let tout = true;
+  document.querySelectorAll("#regles li").forEach(li => {
+    const ok = REGLES[li.dataset.r](m); li.classList.toggle("ok", ok); if(!ok) tout = false;
+  });
+  return tout;
+}
+$("s-mdp").addEventListener("input", verifierRegles);
+
+$("f-signup").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nom = $("s-nom").value.trim(), tel = $("s-wa").value.trim(), pays = $("s-pays").value.trim();
+  const mail = $("s-mail").value.trim().toLowerCase(), mdp = $("s-mdp").value;
+  if(!nom || !tel || !pays || !/^\S+@\S+\.\S+$/.test(mail)) return msgAuth("Remplis tous les champs avec une adresse e-mail valide.", "ko");
+  if(chiffres(tel).length < 9) return msgAuth("Numéro WhatsApp invalide.", "ko");
+  if(!verifierRegles()) return msgAuth("Le mot de passe ne respecte pas toutes les règles.", "ko");
+  if(!$("s-ok").checked) return msgAuth("Accepte les règles de traitement des données pour continuer.", "ko");
+  if(Base.trouver(mail) || Base.trouver(tel)) return msgAuth("Un compte existe déjà avec cet e-mail ou ce numéro.", "ko");
+  try{
+    const sel = selAleatoire();
+    const u = { id:"g" + Date.now().toString(36), nom, wa:tel, pays, email:mail, sel, hash: await empreinte(mdp, sel),
+      cree:new Date().toISOString(), soldeInvest:0, soldePort:0, projets:{}, transactions:[], signe:null };
+    Base.sauver(u); Base.ouvrir(u.id); entrer();
+  }catch(err){ msgAuth(err.message, "ko"); }
+});
+
+let echecs = 0;
+$("f-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(echecs >= 5) return msgAuth("Trop d'essais. Recharge la page et réessaie.", "ko");
+  const u = Base.trouver($("l-id").value);
+  try{
+    if(u && await empreinte($("l-mdp").value, u.sel) === u.hash){ Base.ouvrir(u.id); echecs = 0; entrer(); }
+    else{ echecs++; msgAuth("Identifiants incorrects.", "ko"); }
+  }catch(err){ msgAuth(err.message, "ko"); }
+});
+$("mdp-oublie").onclick = () => window.open(wa("Bonjour Genesis, j'ai oublié le mot de passe de mon compte investisseur. Mon nom : " + ($("l-id").value || "...")), "_blank", "noopener");
+
+/* ====================== ESPACE ====================== */
+let moi = null, vue = "accueil";
+function entrer(){
+  moi = Base.moi();
+  if(!moi){ $("auth").classList.remove("hidden"); $("espace").classList.add("hidden"); return; }
+  $("auth").classList.add("hidden"); $("espace").classList.remove("hidden");
+  $("p-nom").textContent = moi.nom; $("p-id").textContent = moi.email;
+  $("d-nom").textContent = moi.nom;
+  $("aide-wa").href = wa("Bonjour Genesis, j'ai besoin d'aide. Compte : " + moi.nom + " (" + moi.email + ")");
+  $("a-infos").innerHTML = "Valeur de Genesis : <b>" + nb(CFG.VALEUR) + " $</b> · <b>" + nb(CFG.PARTS_TOTAL) + " parts</b> · 1 part = <b>" + CFG.PRIX_PART + " $</b> · minimum " + CFG.MIN + " $. Le fondateur garde 51%.";
+  afficher("accueil");
+}
+function totaux(){
+  let achetees = 0, enreg = 0;
+  Object.values(moi.projets).forEach(p => { achetees += p.achetees || 0; enreg += p.enregistrees || 0; });
+  return { achetees, enreg, total: achetees + enreg };
+}
+function ouvrirTiroir(o){ $("tiroir").classList.toggle("ouvert", o); $("voile").classList.toggle("hidden", !o); }
+$("burger").onclick = () => ouvrirTiroir(true);
+$("voile").onclick = () => ouvrirTiroir(false);
+$("nav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id === "quitter"){ Base.fermer(); moi = null; ouvrirTiroir(false); $("l-mdp").value = ""; entrer(); return; }
+  afficher(b.dataset.v);
+});
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g) afficher(g.dataset.go); });
+
+function afficher(v){
+  vue = v; moi = Base.moi(); if(!moi) return entrer();
+  ["accueil","actus","invest","trans","docs","aide"].forEach(x => $("v-" + x).classList.toggle("hidden", x !== v));
+  document.querySelectorAll("#nav [data-v]").forEach(b => b.classList.toggle("actif", b.dataset.v === v));
+  ouvrirTiroir(false); window.scrollTo(0,0);
+  ({ accueil:dessinerAccueil, actus:dessinerActus, invest:dessinerInvest, trans:dessinerTrans, docs:dessinerDocs })[v]?.();
+}
+
+/* ---- Accueil ---- */
+function dessinerAccueil(){
+  const t = totaux();
+  $("a-inv").textContent = usd(moi.soldeInvest); $("a-port").textContent = usd(moi.soldePort);
+  $("a-parts").textContent = nb(t.total);
+  $("a-pct").textContent = (t.total / CFG.PARTS_TOTAL * 100).toFixed(2).replace(".", ",") + "%";
+  $("a-pack").classList.toggle("hidden", t.total > 0);
+}
+$("calc-m").addEventListener("input", () => {
+  const m = Number($("calc-m").value), r = $("calc-r"); r.innerHTML = "";
+  if(!m) return;
+  if(m < CFG.MIN) return void(r.innerHTML = `<div class="msg ko">Investissement minimum : ${CFG.MIN} $ (${CFG.MIN / CFG.PRIX_PART} parts).</div>`);
+  const parts = Math.floor(m / CFG.PRIX_PART);
+  if(parts > CFG.MAX_PARTS_INVEST) return void(r.innerHTML = `<div class="msg ko">Les investisseurs se partagent au maximum 49% de Genesis (${nb(CFG.MAX_PARTS_INVEST)} parts).</div>`);
+  r.innerHTML = `<div class="resultat"><div class="ligne"><span>Parts reçues</span><b>${nb(parts)}</b></div>
+    <div class="ligne"><span>Part de Genesis</span><b>${(parts / CFG.PARTS_TOTAL * 100).toFixed(2).replace(".", ",")}%</b></div>
+    <div class="ligne"><span>Si Genesis fait 10 000 $ de bénéfice</span><b>${nb(Math.round(10000 * parts / CFG.PARTS_TOTAL))} $</b></div>
+    <p class="petit-texte">Estimation indicative, non contractuelle : le Contrat d'Investissement fait foi.</p></div>`;
+});
+
+/* ---- Actualités ---- */
+function dessinerActus(){
+  $("actus-liste").innerHTML = CFG.ACTUS.length ? CFG.ACTUS.map(a =>
+    `<div class="carte"><h2>${esc(a.titre)}</h2><p class="petit-texte">${esc(a.date)}</p><p>${esc(a.texte)}</p></div>`).join("")
+    : `<div class="carte"><p class="vide">Aucune actualité pour le moment.</p></div>`;
+}
+
+/* ---- Investissements ---- */
+function dessinerInvest(){
+  $("projets").innerHTML = CFG.PROJETS.map(p => {
+    const d = moi.projets[p.id] || {};
+    return `<div class="carte"><h2>${esc(p.nom)}</h2>
+      <div class="ligne"><span>Nombre de parts achetées</span><b>${nb(d.achetees || 0)} parts</b></div>
+      <div class="ligne"><span>Nombre de parts enregistrées</span><b>${nb(d.enregistrees || 0)} parts</b></div>
+      <button class="btn contour" type="button" data-inscrire="${p.id}"${p.actif ? "" : " disabled"}>Inscrire</button>
+      <button class="btn contour" type="button" data-releve="${p.id}">Obtenir un relevé</button></div>`;
+  }).join("");
+  $("packs").innerHTML = CFG.PACKS.map(k => `<div class="pack${k.top ? " top" : ""}"><div><b>${nb(k.m)} $</b> = ${nb(k.m / CFG.PRIX_PART)} parts = ${(k.m / CFG.PRIX_PART / CFG.PARTS_TOTAL * 100).toFixed(1).replace(".", ",")}%${k.top ? " ⭐" : ""}</div><button class="btn" type="button" data-pack="${k.m}">Choisir</button></div>`).join("");
+}
+$("v-invest").addEventListener("click", e => {
+  const i = e.target.closest("[data-inscrire]"), r = e.target.closest("[data-releve]"), k = e.target.closest("[data-pack]");
+  if(i){ preparerTrans(Number($("t-m").value) || "", i.dataset.inscrire); }
+  if(k){ preparerTrans(Number(k.dataset.pack), "commerce"); }
+  if(r){
+    const p = CFG.PROJETS.find(x => x.id === r.dataset.releve);
+    window.open(wa("Bonjour Genesis, je souhaite un relevé de mes parts.\nProjet : " + p.nom + "\nCompte : " + moi.nom + " (" + moi.email + ")"), "_blank", "noopener");
+  }
+});
+function preparerTrans(montant, projet){
+  afficher("trans"); $("t-m").value = montant; $("t-proj").value = projet; $("t-detail").innerHTML = "";
+}
+
+/* ---- Transactions ---- */
+let dernier = null;
+function dessinerTrans(){
+  if(!$("t-mode").options.length){
+    $("t-mode").innerHTML = CFG.PAIEMENTS.map((p,i) => `<option value="${i}">${esc(p.nom)}</option>`).join("");
+    $("t-proj").innerHTML = CFG.PROJETS.filter(p => p.actif).map(p => `<option value="${p.id}">${esc(p.nom)}</option>`).join("");
+  }
+  const h = moi.transactions.slice().reverse();
+  $("t-hist").innerHTML = h.length ? h.map(t => `<div class="ligne"><span>${esc(t.date)} · ${esc(t.mode)}<br><small>${esc(t.projet)}</small></span><span style="text-align:right"><b>${usd(t.montant)}</b><br><span class="badge att">En attente de validation</span></span></div>`).join("")
+    : `<p class="vide">Aucun mouvement pour le moment.</p>`;
+}
+$("t-go").onclick = () => {
+  const m = Number($("t-m").value), p = CFG.PAIEMENTS[Number($("t-mode").value)], proj = CFG.PROJETS.find(x => x.id === $("t-proj").value);
+  const d = $("t-detail");
+  if(!(m >= CFG.MIN)) return void(d.innerHTML = `<div class="msg ko">Montant minimum : ${CFG.MIN} $.</div>`);
+  dernier = { montant:m, mode:p.nom, projet:proj.nom };
+  d.innerHTML = `<div class="msg info"><b>Montant à payer : ${m === Math.floor(m) ? nb(m) : m} ${p.nom.indexOf("USDT") === 0 ? "USDT" : "$"}</b></div>
+    ${p.compte ? `<div class="petit-texte">${esc(p.etiq)}</div><div class="num">${esc(p.compte)}</div><button class="btn contour petit" type="button" id="t-copier">Copier</button>` : `<p>${esc(p.info)}</p>`}
+    <p class="petit-texte">Après ton paiement, envoie la preuve sur WhatsApp. Tes parts sont créditées après validation par Genesis, puis signature du contrat.</p>
+    <button class="btn wa" type="button" id="t-envoyer">J'ai payé : envoyer la preuve</button>`;
+};
+$("t-detail").addEventListener("click", e => {
+  if(e.target.id === "t-copier"){
+    const txt = CFG.PAIEMENTS[Number($("t-mode").value)].compte, b = e.target;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => b.textContent = "Copié ✔").catch(() => b.textContent = "Appuie longtemps sur le texte");
+  }
+  if(e.target.id === "t-envoyer" && dernier){
+    moi.transactions.push({ ...dernier, date:new Date().toLocaleDateString("fr-FR") });
+    Base.sauver(moi);
+    window.open(wa("Bonjour Genesis, je viens de payer " + dernier.montant + " $ par " + dernier.mode + ".\nProjet : " + dernier.projet + "\nCompte : " + moi.nom + " (" + moi.email + ")\nJe t'envoie la preuve de paiement."), "_blank", "noopener");
+    $("t-detail").innerHTML = `<div class="msg ok">Transaction enregistrée, en attente de validation.</div>`;
+    dernier = null; dessinerTrans();
+  }
+});
+
+/* ---- Documents ---- */
+function dessinerDocs(){
+  const s = moi.signe;
+  $("d-statut").className = "badge " + (s ? "ok" : "att");
+  $("d-statut").textContent = s ? "Signé le " + new Date(s).toLocaleDateString("fr-FR") : "À signer";
+  $("d-signature").classList.toggle("hidden", !!s);
+  $("d-ok").checked = false; $("d-signer").disabled = true;
+}
+$("d-ok").onchange = () => $("d-signer").disabled = !$("d-ok").checked;
+$("d-signer").onclick = () => {
+  moi.signe = new Date().toISOString(); Base.sauver(moi); dessinerDocs();
+  window.open(wa("Bonjour Genesis, j'ai lu et signé mon contrat d'investissement. Compte : " + moi.nom + " (" + moi.email + ")"), "_blank", "noopener");
+};
+
+/* ====================== DÉMARRAGE ====================== */
+entrer();
 </script>
 </body>
 </html>

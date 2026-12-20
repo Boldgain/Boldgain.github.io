@@ -1642,3 +1642,16 @@ if ('serviceWorker' in navigator) {
   }
 })();
 </script>
+<script>
+(function(){
+  var nav = document.querySelector("#menu .menu-liste");
+  if(!nav || nav.querySelector("[data-inscription]")) return;
+  var a = document.createElement("a");
+  a.href = "https://docs.google.com/forms/d/e/1FAIpQLSeXLzwTu6_rzLfJYrWiuBJpxF-HNDNpUtrechgewyf9Xwe1-A/viewform";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute("data-inscription", "");
+  a.innerHTML = '<span class="mini"><span>📝</span></span>Créer mon compte client';
+  nav.insertBefore(a, nav.querySelector("[data-termes]"));
+})();
+</script>

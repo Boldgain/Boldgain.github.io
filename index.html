@@ -2679,3 +2679,42 @@ var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d
   v.addEventListener("loadedmetadata",verifier);
 })();
 </script>
+<style>
+body.en-app #cam video{display:none!important}
+body.en-app #cam{background:linear-gradient(160deg,#4a1a26,#1f3a5f)}
+body.en-app #cam-d{display:none!important}
+#cam-photo{background:#fff!important;color:#000!important;font-weight:800;margin-bottom:10px}
+</style>
+<script>
+(function(){
+  var cam=document.getElementById("cam"); if(!cam) return;
+  var enApp = /; wv\)/.test(navigator.userAgent) || navigator.standalone===true ||
+              matchMedia("(display-mode: standalone)").matches ||
+              matchMedia("(display-mode: fullscreen)").matches;
+  if(!enApp) return;
+  document.body.classList.add("en-app");
+
+  /* on coupe l'aperçu direct : il ne marche pas dans l'app */
+  if(navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia=function(){ return Promise.reject(new Error("non disponible")); };
+  }
+
+  var fin=cam.querySelector('input[type="file"]'),
+      a=document.getElementById("cam-a"),
+      t=document.getElementById("cam-t");
+  if(!fin||!a) return;
+
+  var b=document.createElement("button");
+  b.type="button"; b.id="cam-photo"; b.className="cam-album";
+  b.textContent="📷 Prendre une photo";
+  a.before(b);
+
+  b.onclick=function(){ fin.setAttribute("capture","environment"); fin.value=""; fin.click(); };
+  a.addEventListener("click",function(){ fin.removeAttribute("capture"); },true);
+
+  new MutationObserver(function(){
+    if(cam.classList.contains("on") && t)
+      t.textContent="Prends en photo le produit que tu cherches, ou choisis une photo dans la galerie.";
+  }).observe(cam,{attributes:true,attributeFilter:["class"]});
+})();
+</script>

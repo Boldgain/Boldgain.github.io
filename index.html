@@ -1613,4 +1613,19 @@ if ('serviceWorker' in navigator) {
   actif();
 })();
                                                               </script></body>
-</html>
+</html><style>
+.genesis-card .nom{display:block;min-height:0;overflow:visible}
+</style>
+<script>
+(function(){
+  var nav = document.querySelector("#menu .menu-liste");
+  if(!nav || nav.querySelector("[data-apk]")) return;
+  var a = document.createElement("a");
+  a.href = "GENESIS.apk";
+  a.setAttribute("download", "GENESIS.apk");
+  a.setAttribute("data-apk", "");
+  a.style.cssText = "background:#FFD700;color:#000;border-color:#FFD700;font-weight:800;justify-content:center";
+  a.innerHTML = '<span class="mini" style="background:#000"><span>📲</span></span>Télécharger l\'Application';
+  nav.insertBefore(a, nav.querySelector("[data-termes]"));
+})();
+</script>

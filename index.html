@@ -2632,3 +2632,50 @@ var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d
   a.addEventListener("click",function(){fin.removeAttribute("capture")},true);
 })();
 </script>
+<style>
+#cam.sans-flux video{display:none!important}
+#cam.sans-flux{background:linear-gradient(160deg,#4a1a26,#1f3a5f)}
+#cam-natif{background:#fff!important;color:#000!important;font-weight:800;margin-bottom:10px}
+</style>
+<script>
+(function(){
+  var cam=document.getElementById("cam"); if(!cam) return;
+  var v=document.getElementById("cam-v"),
+      t=document.getElementById("cam-t"),
+      a=document.getElementById("cam-a"),
+      fin=cam.querySelector('input[type="file"]');
+  if(!v||!a||!fin) return;
+
+  /* enlève l'affichage par défaut (rond + triangle) */
+  v.setAttribute("poster","data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+
+  /* bouton : ouvre l'appareil photo du téléphone */
+  var b=document.createElement("button");
+  b.type="button"; b.id="cam-natif"; b.className="cam-album"; b.hidden=true;
+  b.textContent="📷 Ouvrir l'appareil photo";
+  a.before(b);
+  b.onclick=function(){
+    fin.setAttribute("capture","environment");
+    fin.value="";
+    fin.click();
+  };
+  /* la galerie reste une vraie galerie */
+  a.addEventListener("click",function(){ fin.removeAttribute("capture"); },true);
+
+  function verifier(){
+    if(!cam.classList.contains("on")) return;
+    var ok=!!(v.srcObject && v.videoWidth);
+    cam.classList.toggle("sans-flux",!ok);
+    b.hidden=ok;
+    if(!ok) t.textContent="L'aperçu direct n'est pas disponible dans l'application. Appuie sur « Ouvrir l'appareil photo » ou choisis une photo dans la galerie.";
+  }
+
+  var etait=false;
+  new MutationObserver(function(){
+    var on=cam.classList.contains("on");
+    if(on && !etait){ setTimeout(verifier,1500); setTimeout(verifier,4000); }
+    etait=on;
+  }).observe(cam,{attributes:true,attributeFilter:["class"]});
+  v.addEventListener("loadedmetadata",verifier);
+})();
+</script>

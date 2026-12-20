@@ -1759,4 +1759,40 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0))}
     nav.insertBefore(b, nav.querySelector("[data-termes]"));
   }
 })();
+</script><style>
+:root{
+  --nuit:#4a1a26;
+  --violet:#1f3a5f;
+  --violet-fonce:#16294a;
+  --or:#b8964a;
+  --or-clair:#e2cc94;
+  --fond:#faf6f0;
+  --lilas:#f5ece3;
+  --bord:#e8dccd;
+  --texte:#241a1d;
+  --gris:#7b6f6c;
+  --wa:#2b7a4f;
+}
+.annonce{background:#16294a}
+.hero,.b2b-tete{background:radial-gradient(900px 420px at 90% -10%,rgba(184,150,74,.28),transparent 60%),linear-gradient(135deg,#5a1f2c 0%,#33243c 55%,#1f3a5f 100%)}
+#menu .boldgain{background:linear-gradient(135deg,#5a1f2c,#1f3a5f)}
+.pub-slide{background:linear-gradient(135deg,#5a1f2c,#1f3a5f)}
+.pub-slide::before{background:linear-gradient(90deg,rgba(60,18,30,.92) 0%,rgba(60,18,30,.6) 50%,rgba(60,18,30,.08) 100%)}
+.toast{background:#16294a}
+.barre-bas{background:var(--nuit)}
+.genesis-card{background:#4a1a26!important;border-color:#b8964a!important}
+.genesis-card .nom span{background:#b8964a!important;color:#241018!important}
+.swipe-info{color:#b8964a!important}
+[style*="background:#FFD700"],[data-apk]{background:#c9a85a!important;color:#2a1017!important;border-color:#c9a85a!important}
+[style*="color:#FFD700"]{color:#e2cc94!important}
+[style*="border-left:4px solid #FFD700"]{border-left-color:#c9a85a!important}
+#fen-commissions{background:#1b2c4a!important}
+#fen-commissions [style*="background:#1a1a1a"]{background:#14233d!important}
+#fen-commissions [style*="background:#2a2000"]{background:#3a1b2a!important}
+</style>
+<script>
+(function(){
+  var m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content", "#4a1a26");
+})();
 </script>

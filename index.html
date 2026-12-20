@@ -1927,3 +1927,107 @@ footer .cop{font-size:.7rem}
 .hero h1{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 .hero .wrap{gap:0!important;padding-top:8px!important;padding-bottom:8px!important}
 </style>
+<style>
+#fen-categories{width:min(420px,calc(100% - 24px))}
+.cat-corps{padding:14px 16px 16px;display:grid;gap:10px}
+.cat-corps h3{margin:0;font-family:var(--serif);font-size:1.3rem;color:var(--nuit)}
+.cat-groupe{border:1px solid var(--bord);border-radius:10px;background:#fff;padding:10px 12px}
+.cat-groupe>b{display:block;font-size:.82rem;color:var(--nuit);margin-bottom:8px}
+.cat-puces{display:flex;flex-wrap:wrap;gap:6px}
+.cat-puce{border:1px solid var(--bord);background:var(--lilas);color:var(--texte);border-radius:999px;padding:6px 12px;font-size:.74rem;font-weight:600}
+.cat-puce:hover,.cat-puce[aria-pressed="true"]{background:var(--nuit);color:var(--or-clair);border-color:var(--nuit)}
+</style>
+<script>
+(function(){
+  var GROUPES = [
+    ["📱","Téléphones",[["telephones","Tous les téléphones"],["selection","Sélection Premium"],["entree","Entrée de gamme"],["milieu","Milieu de gamme"],["haut","Haut de gamme"]]],
+    ["🖥️","Tablettes",[["tablettes","Toutes les tablettes"]]],
+    ["👕","Vêtements",[["vetements","Tous"],["vet-homme","Homme"],["vet-femme","Femme"]]],
+    ["👟","Chaussures",[["chaussures","Toutes"],["sou-homme","Homme"],["sou-femme","Femme"]]],
+    ["🎧","Accessoires",[["access","Tous les accessoires"]]]
+  ];
+
+  /* Chaque produit peut appartenir à plusieurs catégories */
+  var H = /homme/i, F = /femme|dame/i;
+  PRODUITS.forEach(function(p){
+    var c = [p.cat], h = H.test(p.nom), f = F.test(p.nom), mixte = !h && !f;
+    if(["selection","entree","milieu","haut"].indexOf(p.cat) > -1) c.push("telephones");
+    if(p.cat === "vetements"){
+      c.push("vetements");
+      if(h || mixte) c.push("vet-homme");
+      if(f || mixte) c.push("vet-femme");
+    }
+    if(p.cat === "souliers"){
+      c.push("chaussures");
+      if(h || mixte) c.push("sou-homme");
+      if(f || mixte) c.push("sou-femme");
+    }
+    p.cats = c;
+  });
+
+  /* Rangée de catégories sur l'accueil */
+  CATEGORIES.length = 0;
+  [["selection","Sélection Premium","✨"],["telephones","Téléphones","📱"],["tablettes","Tablettes","🖥️"],
+   ["vet-homme","Vêtements Homme","👔"],["vet-femme","Vêtements Femme","👗"],
+   ["sou-homme","Chaussures Homme","👞"],["sou-femme","Chaussures Femme","👠"],
+   ["access","Accessoires","🎧"]].forEach(function(x){
+    CATEGORIES.push({ id:x[0], nom:x[1], ico:x[2], items:[] });
+  });
+
+  /* Le filtre des produits tient compte des catégories multiples */
+  var ancien = dessinerProduits;
+  dessinerProduits = function(){
+    PRODUITS.forEach(function(p){ p.cat = p.cats.indexOf(catActive) > -1 ? catActive : "-"; });
+    ancien();
+  };
+
+  /* Fenêtre Catégories */
+  var d = document.createElement("dialog");
+  d.id = "fen-categories";
+  d.setAttribute("aria-labelledby", "t-categories");
+  document.body.appendChild(d);
+
+  function ouvrir(){
+    var h = '<div class="cat-corps">' +
+      '<button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>' +
+      '<h3 id="t-categories">Catégories</h3>' +
+      '<button class="btn btn-bloc" type="button" data-sel="tout">🛍️ Voir tous les produits</button>';
+    GROUPES.forEach(function(g){
+      h += '<div class="cat-groupe"><b>' + g[0] + ' ' + g[1] + '</b><div class="cat-puces">';
+      g[2].forEach(function(s){
+        h += '<button class="cat-puce" type="button" data-sel="' + s[0] + '" aria-pressed="' + (catActive === s[0]) + '">' + s[1] + '</button>';
+      });
+      h += '</div></div>';
+    });
+    d.innerHTML = h + '</div>';
+    d.showModal();
+  }
+  d.addEventListener("click", function(e){
+    if(e.target === d){ d.close(); return; }
+    var s = e.target.closest("[data-sel]");
+    if(!s) return;
+    catActive = s.dataset.sel;
+    dessinerTuiles();
+    dessinerProduits();
+    d.close();
+    $("produits").scrollIntoView();
+  });
+
+  /* Barre du bas : « Catégories » */
+  var lien = document.querySelector('.barre-bas a[href="#t-cat"]');
+  if(lien) lien.addEventListener("click", function(e){ e.preventDefault(); ouvrir(); });
+
+  /* Menu ☰ : entrée « Catégories » */
+  var nav = document.querySelector("#menu .menu-liste");
+  if(nav){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="mini"><span>🗂️</span></span>Catégories';
+    b.onclick = function(){ $("menu").close(); ouvrir(); };
+    nav.insertBefore(b, nav.querySelector("[data-paiement]") || nav.firstChild);
+  }
+
+  dessinerTuiles();
+  dessinerProduits();
+})();
+</script>

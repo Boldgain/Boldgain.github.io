@@ -30,7 +30,7 @@ button,input{font:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var CFG={apiKey:"COLLE_ICI",authDomain:"COLLE_ICI",projectId:"COLLE_ICI",appId:"COLLE_ICI"};
+var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d739.firebaseapp.com",projectId:"genesis-5d739",appId:"1:142890434332:web:cd16ee25cd5ebeb9d384d9"};
 firebase.initializeApp(CFG);
 var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},cur=null,off=null,offL=null;
 $("login").onsubmit=function(e){e.preventDefault();auth.signInWithEmailAndPassword($("em").value,$("pw").value).catch(function(){$("err").textContent="Connexion refusée."})};

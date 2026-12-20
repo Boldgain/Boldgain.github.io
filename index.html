@@ -2158,3 +2158,205 @@ footer strong{font-size:.76rem!important}
   });
 })();
 </script>
+<style>
+/* Cartes Partenaire / Investisseurs / Commissions : rectangles compacts */
+.genesis-scroll{gap:8px!important;padding:2px 0 6px!important}
+.genesis-card{min-width:215px!important;display:flex!important;align-items:center!important;border-width:1px!important;border-radius:8px!important}
+.genesis-card img{width:60px!important;height:60px!important;flex:none!important}
+.genesis-card .nom{padding:4px 10px!important;text-align:left!important}
+.genesis-card .nom b{font-size:.74rem!important}
+.genesis-card .nom span{font-size:.54rem!important;padding:3px 9px!important;margin-top:4px!important}
+div:has(>a[href="boutique.html"].btn){margin:6px 0 10px!important}
+a[href="boutique.html"].btn{padding:8px 22px!important;font-size:.66rem!important;letter-spacing:.08em!important}
+
+/* Bouton photo dans la recherche */
+#btn-scan{display:grid!important;place-items:center;border:0!important;background:#fff!important;color:var(--or)!important;padding:0 10px!important}
+#btn-scan::before{content:none!important;display:none!important}
+#btn-scan svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pages Compte / Réglages / Photo */
+#fen-compte2,#fen-param,#fen-scan{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;background:#f4efe8}
+.ac-haut{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#f3e3d3,#faf6f0)}
+.ac-haut .btn{padding:8px 20px;font-size:.78rem;border-radius:999px;background:var(--nuit)}
+.ac-nom{font-size:1rem;color:var(--nuit)}
+.ac-ret{background:none;border:0;font-size:1.3rem;color:var(--nuit)}
+.ac-icos{margin-left:auto;display:flex;gap:14px}
+.ac-icos button{background:none;border:0;font-size:1.15rem;color:var(--nuit);padding:2px}
+.ac-bloc{background:#fff;margin-top:8px;padding:12px 14px}
+.ac-bloc h3{margin:0 0 10px;font-size:.86rem;font-weight:700;color:var(--nuit)}
+.ac-tete{display:flex;justify-content:space-between;align-items:center}
+.ac-tete button{background:none;border:0;font-size:.7rem;color:var(--gris)}
+.ac-secu{background:var(--lilas);border-radius:8px;padding:8px 10px;font-size:.68rem;line-height:1.4}
+.ac-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}
+.ac-item{display:grid;justify-items:center;gap:3px;background:none;border:0;font-size:.6rem;font-weight:600;color:var(--texte);text-align:center;padding:4px 0}
+.ac-item .e{font-size:1.3rem}
+.ac-parrain{display:grid;gap:2px;width:calc(100% - 28px);margin:8px 14px 0;padding:12px 14px;border:0;border-radius:10px;background:#f7e8d3;text-align:left;color:var(--nuit)}
+.ac-parrain b{font-size:.8rem}.ac-parrain span{font-size:.68rem;color:var(--gris)}
+.ac-ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--bord);background:#fff;font-size:.8rem;text-align:left;color:var(--texte)}
+.ac-solo{margin-top:8px;padding:12px 14px!important}
+.ac-liste{padding:0 14px}
+.ac-val{color:var(--gris);font-size:.78rem}
+.ac-val select,.ac-val button{border:0;background:none;color:var(--gris);font:inherit;font-size:.78rem}
+.sc-img{width:100%;max-height:50vh;object-fit:contain;border-radius:8px;background:#fff}
+</style>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  var CLE="genesis_profil", TAUX_FC=2800;   /* TAUX_FC : 1 $ = 2800 FC, à régler */
+  var devise="USD";
+  try{devise=localStorage.getItem("genesis_devise")||"USD"}catch(e){}
+  function profil(){try{return JSON.parse(localStorage.getItem(CLE))}catch(e){return null}}
+  function dlg(id){var d=document.createElement("dialog");d.id=id;document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)d.close()});return d}
+  var ac=dlg("fen-compte2"), pa=dlg("fen-param"), ds=dlg("fen-scan");
+
+  /* ----- Devise (FC) sur les cartes produits ----- */
+  function appliquerDevise(){
+    if(devise!=="FC")return;
+    document.querySelectorAll("#grille .produit").forEach(function(a){
+      var b=a.querySelector("[data-ajout]");if(!b)return;
+      var p=PRODUITS[Number(b.dataset.ajout)];
+      a.querySelector(".prix").textContent=Math.round(p.usd*TAUX_FC).toLocaleString("fr-FR")+" FC";
+    });
+  }
+  var base=dessinerProduits;
+  dessinerProduits=function(){base();appliquerDevise()};
+  appliquerDevise();
+
+  /* ----- Mon compte ----- */
+  function item(go,e,t){return '<button class="ac-item" type="button" data-go="'+go+'"><span class="e">'+e+'</span>'+t+'</button>'}
+  function majNom(){var p=profil(),t=g("nav-compte-txt");if(t)t.textContent=p?p.nom.split(" ")[0].slice(0,9):"Mon compte"}
+  function compte(){
+    var p=profil();
+    ac.innerHTML=
+     '<div class="ac-haut">'+(p?'<b class="ac-nom">👤 '+esc(p.nom)+'</b>':'<button class="btn" type="button" id="ac-login">Se connecter</button>')+
+     '<div class="ac-icos"><button type="button" data-go="msg" aria-label="Messages">🎧</button><button type="button" data-go="param" aria-label="Réglages">⚙️</button><button type="button" data-fermer aria-label="Fermer">✕</button></div></div>'+
+     '<div id="ac-form"></div>'+
+     '<div class="ac-bloc"><div class="ac-tete"><h3>Mes commandes</h3><button type="button" data-go="panier">Voir le panier ›</button></div><div class="ac-secu"><b>Commande sur Genesis</b><br>Livraison à Bukavu et Goma · Paiement en $, FC ou Pi</div></div>'+
+     '<div class="ac-bloc"><h3>Paiement &amp; Livraison</h3><div class="ac-grille">'+item("pay","💳","Moyens de paiement")+item("panier","🛒","Mon panier")+item("param","📍","Adresse de livraison")+item("vir","🏦","Virement bancaire")+'</div></div>'+
+     '<div class="ac-bloc"><h3>Plus de fonctionnalités</h3><div class="ac-grille">'+item("msg","💬","Messages")+item("pi","📖","Pi Guide")+item("part","🤝","Partenaire")+item("inv","💰","Investisseurs")+item("com","🏷️","Commissions")+item("b2b","🏢","Entreprises")+item("nouv","🔥","Nouveautés")+item("param","⚙️","Réglages")+'</div></div>'+
+     '<button class="ac-parrain" type="button" data-go="partage"><b>Partage Genesis à tes amis</b><span>Envoie le lien du site par WhatsApp ›</span></button>'+
+     '<button class="ac-ligne ac-solo" type="button" data-go="part"><span>Commencer à vendre sur Genesis</span><span>›</span></button>'+
+     (p?'<button class="ac-ligne ac-solo" type="button" id="ac-sortir"><span>Se déconnecter</span><span>›</span></button>':'');
+  }
+  function formulaire(){
+    g("ac-form").innerHTML='<form class="formulaire ac-bloc" id="ac-f"><label>Nom complet<input name="nom" required autocomplete="name"></label><label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label><label>Ville<select name="ville"><option>Bukavu</option><option>Goma</option></select></label><button class="btn btn-bloc" type="submit">Créer mon compte</button></form>';
+    g("ac-f").addEventListener("submit",function(e){
+      e.preventDefault();var f=new FormData(e.target);
+      var pr={nom:String(f.get("nom")).trim(),tel:String(f.get("tel")).trim(),ville:String(f.get("ville"))};
+      try{localStorage.setItem(CLE,JSON.stringify(pr))}catch(x){}
+      majNom();compte();message("Bienvenue chez Genesis, "+pr.nom.split(" ")[0]+" !","ok");
+    });
+  }
+  var GO={
+    pay:function(){ac.close();ouvrirPaiement(null)},
+    panier:function(){ac.close();g("panier").showModal()},
+    param:function(){ouvrirParam()},
+    vir:function(){message("Virement bancaire : bientôt disponible.")},
+    msg:function(){ac.close();if(window.ouvrirMessages)window.ouvrirMessages();else window.open("https://wa.me/243895514171","_blank")},
+    pi:function(){location.href="pi-guide.html"},
+    part:function(){ac.close();g("fen-partenaire").showModal()},
+    inv:function(){ac.close();g("fen-investisseur").showModal()},
+    com:function(){ac.close();g("fen-commissions").showModal()},
+    b2b:function(){ac.close();g("fen-b2b").showModal()},
+    nouv:function(){location.href="boutique.html"},
+    partage:function(){
+      var u=location.origin+location.pathname.replace(/[^\/]*$/,""),t="Découvre Genesis : téléphones, mode et accessoires livrés à Bukavu et Goma.";
+      if(navigator.share)navigator.share({title:"Genesis",text:t,url:u}).catch(function(){});
+      else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank");
+    }
+  };
+  ac.addEventListener("click",function(e){
+    var b=e.target.closest("[data-go]");
+    if(b&&GO[b.dataset.go]){GO[b.dataset.go]();return}
+    if(e.target.closest("#ac-login")){formulaire();return}
+    if(e.target.closest("#ac-sortir")){try{localStorage.removeItem(CLE)}catch(x){}majNom();compte()}
+  });
+  function ouvrirCompte(){compte();if(!ac.open)ac.showModal()}
+  var nc=g("nav-compte");if(nc)nc.onclick=ouvrirCompte;
+  document.querySelectorAll("#menu .menu-liste button").forEach(function(b){
+    if(b.textContent.indexOf("Mon compte")>-1)b.onclick=function(){g("menu").close();ouvrirCompte()};
+  });
+
+  /* ----- Réglages ----- */
+  function ligne(t,r){return '<div class="ac-ligne"><span>'+t+'</span><span class="ac-val">'+r+'</span></div>'}
+  function viderCache(){
+    message("Mise à jour...");
+    var p=[];
+    if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+    if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
+    Promise.all(p).catch(function(){}).then(function(){location.reload()});
+  }
+  function ouvrirParam(){
+    var nt="Notification" in window?Notification.permission:"non";
+    pa.innerHTML='<div class="ac-haut"><button type="button" data-fermer aria-label="Retour" class="ac-ret">←</button><b class="ac-nom">Réglages</b></div>'+
+     '<div class="ac-bloc ac-liste">'+
+     ligne("Livraison",'<select id="p-ville"><option>Bukavu</option><option>Goma</option></select>')+
+     ligne("Devise",'<select id="p-devise"><option value="USD">USD</option><option value="FC">FC</option></select>')+
+     ligne("Langue","Français")+
+     ligne("Notifications",'<button type="button" id="p-notif">'+(nt==="granted"?"Activées":nt==="denied"?"Bloquées":"Activer")+'</button>')+
+     '</div><div class="ac-bloc ac-liste">'+
+     ligne("Version 1.0",'<button type="button" id="p-maj">MISE À JOUR</button>')+
+     '<button class="ac-ligne" type="button" id="p-leg"><span>Politiques légales</span><span>›</span></button>'+
+     '<button class="ac-ligne" type="button" id="p-cache"><span>Effacer le cache de l\'app</span><span>›</span></button></div>';
+    g("p-ville").value=ville;g("p-devise").value=devise;
+    if(!pa.open)pa.showModal();
+  }
+  pa.addEventListener("change",function(e){
+    if(e.target.id==="p-ville"){ville=e.target.value;try{localStorage.setItem("genesis_ville",ville)}catch(x){}g("ville").value=ville;dessinerProduits();majPanier();message("Livraison à "+ville,"ok")}
+    if(e.target.id==="p-devise"){devise=e.target.value;try{localStorage.setItem("genesis_devise",devise)}catch(x){}dessinerProduits();message("Devise : "+devise,"ok")}
+  });
+  pa.addEventListener("click",function(e){
+    var t=e.target.closest("button");if(!t)return;
+    if(t.id==="p-notif"&&"Notification" in window)Notification.requestPermission().then(function(){ouvrirParam()});
+    if(t.id==="p-leg"){pa.close();ac.close();g("termes").showModal()}
+    if(t.id==="p-maj"||t.id==="p-cache")viderCache();
+  });
+
+  /* ----- Photo dans la barre de recherche ----- */
+  function reduire(file,cb){
+    var r=new FileReader();
+    r.onload=function(){var im=new Image();im.onload=function(){
+      var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7));
+    };im.src=r.result};
+    r.readAsDataURL(file);
+  }
+  window.genesisReduire=reduire;
+  var ph=null;
+  function inputFichier(capture){
+    var i=document.createElement("input");i.type="file";i.accept="image/*";i.hidden=true;
+    if(capture)i.setAttribute("capture","environment");
+    document.body.appendChild(i);
+    i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;reduire(f,function(u){ph=u;
+      g("sc-corps").innerHTML='<img src="'+u+'" alt="Ta photo" class="sc-img"><p class="det-note">Envoie cette photo à Genesis : on te trouve le produit et le prix.</p><button class="btn btn-bloc" type="button" id="sc-chat">💬 Envoyer dans la messagerie</button><button class="btn btn-wa btn-bloc" type="button" id="sc-wa" style="margin-top:8px">Partager sur WhatsApp</button>';
+    })};
+    return i;
+  }
+  var icam=inputFichier(true), igal=inputFichier(false);
+  function partagerPhoto(){
+    fetch(ph).then(function(r){return r.blob()}).then(function(bl){
+      var f=new File([bl],"produit.jpg",{type:"image/jpeg"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:"Bonjour Genesis, je cherche ce produit."});
+      window.open("https://wa.me/243895514171?text="+encodeURIComponent("Bonjour Genesis, je cherche un produit."),"_blank");
+    }).catch(function(){});
+  }
+  function ouvrirScan(){
+    ph=null;
+    ds.innerHTML='<div class="ac-haut"><b class="ac-nom">Recherche par photo</b><div class="ac-icos"><button type="button" data-fermer aria-label="Fermer">✕</button></div></div><div class="ac-bloc" id="sc-corps"><p class="det-note">Prends en photo le produit que tu cherches. Genesis te répond avec le prix et la disponibilité.</p><button class="btn btn-bloc" type="button" id="sc-cam">📷 Prendre une photo</button><button class="btn btn-contour btn-bloc" type="button" id="sc-gal" style="margin-top:8px">🖼️ Choisir dans la galerie</button></div>';
+    ds.showModal();
+  }
+  ds.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.id==="sc-cam")icam.click();
+    if(b.id==="sc-gal")igal.click();
+    if(b.id==="sc-chat"&&ph){ds.close();if(window.genesisEnvoyerPhoto)window.genesisEnvoyerPhoto(ph);else partagerPhoto()}
+    if(b.id==="sc-wa"&&ph)partagerPhoto();
+  });
+  var f=g("form-recherche"),bs=document.createElement("button");
+  bs.type="button";bs.id="btn-scan";bs.setAttribute("aria-label","Rechercher avec une photo");
+  bs.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  bs.onclick=ouvrirScan;
+  f.insertBefore(bs,f.querySelector('button[type="submit"]'));
+})();
+</script>

@@ -2889,3 +2889,61 @@ body.en-app #cam-d{display:none!important}
   sync();
 })();
 </script>
+<script>
+(function () {
+  // ⚠️ Adaptez cette liste aux noms réels de vos fenêtres/menus
+  var LAYERS = '.modal, .popup, .drawer, .sidebar, .menu-open, #menu, #cart, #panier, #investisseurs, #produit-detail, [role="dialog"]';
+  var exitArmed = false, timer;
+
+  function isVisible(el) {
+    var s = getComputedStyle(el);
+    return s.display !== 'none' && s.visibility !== 'hidden' &&
+           el.offsetWidth > 0 && el.offsetHeight > 0 &&
+           (el.classList.contains('open') || el.classList.contains('active') ||
+            el.classList.contains('show') || s.position === 'fixed');
+  }
+  function topLayer() {
+    var list = [].slice.call(document.querySelectorAll(LAYERS)).filter(isVisible);
+    return list.length ? list[list.length - 1] : null;
+  }
+  function closeLayer(el) {
+    var btn = el.querySelector('.close, .modal-close, [data-close], [aria-label*="ermer"], .btn-close');
+    if (btn) { btn.click(); return; }
+    ['open', 'active', 'show', 'menu-open'].forEach(function (c) { el.classList.remove(c); });
+    el.style.display = 'none';
+  }
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:99999';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1800);
+  }
+
+  history.replaceState({ g: 'base' }, '');
+  history.pushState({ g: 'app' }, '');
+
+  window.addEventListener('popstate', function () {
+    var layer = topLayer();
+    if (layer) {                       // 1) fermer la fenêtre/menu ouvert
+      closeLayer(layer);
+      history.pushState({ g: 'app' }, '');
+      return;
+    }
+    if (window.scrollY > 200) {        // 2) remonter en haut de la page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState({ g: 'app' }, '');
+      return;
+    }
+    if (!exitArmed) {                  // 3) confirmer avant de quitter
+      exitArmed = true;
+      toast('Appuyez encore pour quitter');
+      history.pushState({ g: 'app' }, '');
+      clearTimeout(timer);
+      timer = setTimeout(function () { exitArmed = false; }, 2000);
+    } else {
+      history.back();                  // 2e appui : quitte vraiment
+    }
+  });
+})();
+</script>

@@ -1795,4 +1795,62 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0))}
   var m = document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute("content", "#4a1a26");
 })();
+</script><style>
+.annonce{font-size:.62rem;padding:6px 10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entete{background:#fff;border-bottom:1px solid var(--bord);box-shadow:0 2px 10px rgba(74,26,38,.08)}
+.entete .wrap{flex-wrap:nowrap;gap:10px;padding-top:8px;padding-bottom:8px}
+.marque span{display:none}
+.marque img{width:40px;height:40px}
+.recherche{order:0;flex:1 1 auto;min-width:0;border-radius:999px;border:1.5px solid var(--or)}
+.recherche input{padding:10px 14px;font-size:.92rem}
+.recherche button{font-size:0;padding:0 16px}
+.recherche button::before{content:"🔍";font-size:1rem}
+.compte{margin-left:0}
+#btn-panier,.compte a.btn{display:none}
+.entete #btn-menu{background:#fff;color:var(--nuit);border-color:var(--bord)}
+.hero .wrap{padding-top:16px;padding-bottom:16px;gap:10px}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:1.2rem;line-height:1.25}
+.hero p,.hero .pastilles,.hero .cta{display:none}
+.hero-carte{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.hero-carte h2{margin:0;font-size:1rem}
+.hero-carte .btn{width:auto;padding:8px 12px}
+.confiance .wrap{padding-top:10px;padding-bottom:10px}
+.section{padding:16px 0 4px}
+.section h2{font-size:1.3rem;margin-bottom:10px}
+.tuiles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tuiles::-webkit-scrollbar{display:none}
+.tuile{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;white-space:nowrap;font-size:.82rem}
+.tuile .ico{display:inline;font-size:1.1rem;margin:0}
+.barre-liste{margin-top:20px}
+.grille{gap:10px}
+.produit{border-radius:12px}
+.photo img{padding:8px}
+.corps{padding:10px}
+.nom{font-size:.88rem}
+.prix{font-size:1.35rem}
+.corps .rangee{gap:5px;margin-top:8px}
+.corps .btn{font-size:.72rem;padding:8px 4px}
+.barre-bas{background:#fff;border-top:1px solid var(--bord);box-shadow:0 -4px 14px rgba(74,26,38,.08)}
+.barre-bas a,.barre-bas button{color:#8a7d78}
+.barre-bas a:first-child{color:var(--nuit)}
+.barre-bas .ic{width:24px;height:24px;display:block}
+.barre-bas .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flottant{width:44px;height:44px}
+.flottants{gap:8px}
+</style>
+<script>
+(function(){
+  var I = [
+    '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>',
+    '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+  ];
+  document.querySelectorAll(".barre-bas .ic").forEach(function(el, i){
+    if(I[i]) el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[i] + '</svg>';
+  });
+  var m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content", "#ffffff");
+})();
 </script>

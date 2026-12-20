@@ -1654,4 +1654,109 @@ if ('serviceWorker' in navigator) {
   a.innerHTML = '<span class="mini"><span>📝</span></span>Créer mon compte client';
   nav.insertBefore(a, nav.querySelector("[data-termes]"));
 })();
+</script><style>
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0))}
+.flottants{bottom:calc(88px + env(safe-area-inset-bottom,0))!important}
+.toast{bottom:calc(170px + env(safe-area-inset-bottom,0))!important}
+.barre-bas{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:#0c0c0e;border-top:1px solid var(--or);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0))}
+.barre-bas a,.barre-bas button{position:relative;display:grid;justify-items:center;gap:2px;background:none;border:0;color:#d9d2c3;font-size:.68rem;font-weight:600;padding:4px 0;text-decoration:none}
+.barre-bas .ic{font-size:1.35rem;line-height:1}
+.barre-bas .pastille-nb{position:absolute;top:0;left:56%;background:var(--or);color:#000;border-radius:999px;min-width:17px;font-size:.65rem;line-height:17px;text-align:center;font-weight:800}
+.barre-bas .pastille-nb[hidden]{display:none}
+</style>
+<script>
+(function(){
+  var CLE = "genesis_profil";
+  function lire(){ try{ return JSON.parse(localStorage.getItem(CLE)); }catch(e){ return null; } }
+  var g = function(id){ return document.getElementById(id); };
+
+  /* ----- Barre du bas ----- */
+  var bar = document.createElement("nav");
+  bar.className = "barre-bas";
+  bar.setAttribute("aria-label", "Navigation");
+  bar.innerHTML =
+    '<a href="#haut"><span class="ic">🏠</span>Accueil</a>' +
+    '<a href="#t-cat"><span class="ic">🗂️</span>Catégories</a>' +
+    '<a href="https://wa.me/243895514171?text=' + encodeURIComponent("Bonjour Genesis, j'ai une question.") + '" target="_blank" rel="noopener noreferrer"><span class="ic">💬</span>Messages</a>' +
+    '<button type="button" id="nav-panier"><span class="ic">🛒</span>Panier<span class="pastille-nb" id="nav-nb" hidden>0</span></button>' +
+    '<button type="button" id="nav-compte"><span class="ic">👤</span><span id="nav-compte-txt">Mon compte</span></button>';
+  document.body.appendChild(bar);
+
+  g("nav-panier").onclick = function(){ g("panier").showModal(); };
+
+  var src = g("nb-panier"), nb = g("nav-nb");
+  function majNb(){ var n = Number(src.textContent) || 0; nb.textContent = n; nb.hidden = !n; }
+  new MutationObserver(majNb).observe(src, {childList:true, characterData:true, subtree:true});
+  majNb();
+
+  /* ----- Fenêtre Mon compte ----- */
+  var d = document.createElement("dialog");
+  d.id = "fen-compte";
+  d.setAttribute("aria-labelledby", "t-compte");
+  document.body.appendChild(d);
+  d.addEventListener("click", function(e){ if(e.target === d) d.close(); });
+
+  function majBarre(){
+    var p = lire();
+    g("nav-compte-txt").textContent = p ? p.nom.split(" ")[0].slice(0, 9) : "Mon compte";
+  }
+
+  function dessiner(){
+    var p = lire();
+    if(p){
+      d.innerHTML =
+        '<div class="carte-form" style="border:0;border-radius:0;margin:0">' +
+        '<button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>' +
+        '<div><h2 id="t-compte">👤 Mon compte</h2><p>Bonjour, <b id="c-nom"></b></p></div>' +
+        '<div class="points"><div class="point">📱 WhatsApp : <span id="c-tel"></span></div><div class="point">📍 Ville : <span id="c-ville"></span></div></div>' +
+        '<a class="btn btn-bloc" href="#produits">📦 Voir les produits</a>' +
+        '<button class="btn btn-contour btn-bloc" type="button" id="c-sortir">Se déconnecter</button>' +
+        '</div>';
+      g("c-nom").textContent = p.nom;
+      g("c-tel").textContent = p.tel;
+      g("c-ville").textContent = p.ville;
+      g("c-sortir").onclick = function(){
+        try{ localStorage.removeItem(CLE); }catch(e){}
+        majBarre(); dessiner();
+      };
+    }else{
+      d.innerHTML =
+        '<div class="carte-form" style="border:0;border-radius:0;margin:0">' +
+        '<button class="btn btn-contour" type="button" data-fermer style="justify-self:end;padding:4px 14px">✕ Fermer</button>' +
+        '<div><h2 id="t-compte">Créer mon compte Genesis</h2><p>Recevez nos offres et suivez vos commandes à Bukavu et Goma.</p></div>' +
+        '<form class="formulaire" id="form-compte">' +
+        '<label>Nom complet<input name="nom" required autocomplete="name"></label>' +
+        '<label>Numéro WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="+243..."></label>' +
+        '<label>Ville<select name="ville"><option>Bukavu</option><option>Goma</option></select></label>' +
+        '<label class="accord"><input type="checkbox" required><span>J\'accepte les <a href="#" data-termes>Termes et Conditions</a></span></label>' +
+        '<button class="btn btn-bloc" type="submit">Créer mon compte</button>' +
+        '</form></div>';
+      g("form-compte").addEventListener("submit", function(e){
+        e.preventDefault();
+        var f = new FormData(e.target);
+        var profil = { nom: String(f.get("nom")).trim(), tel: String(f.get("tel")).trim(), ville: String(f.get("ville")) };
+        try{ localStorage.setItem(CLE, JSON.stringify(profil)); }catch(x){}
+        majBarre();
+        d.close();
+        envoyerWhatsApp("👤 NOUVEAU CLIENT - Genesis\nNom : " + profil.nom + "\nWhatsApp : " + profil.tel + "\nVille : " + profil.ville);
+        message("Bienvenue chez Genesis, " + profil.nom.split(" ")[0] + " !", "ok");
+      });
+    }
+  }
+  function ouvrir(){ dessiner(); d.showModal(); }
+  g("nav-compte").onclick = ouvrir;
+  majBarre();
+
+  /* ----- Menu ☰ : remplace le lien vers le formulaire Google ----- */
+  var nav = document.querySelector("#menu .menu-liste");
+  if(nav){
+    var vieux = nav.querySelector("[data-inscription]");
+    if(vieux) vieux.remove();
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="mini"><span>👤</span></span>Mon compte';
+    b.onclick = function(){ g("menu").close(); ouvrir(); };
+    nav.insertBefore(b, nav.querySelector("[data-termes]"));
+  }
+})();
 </script>

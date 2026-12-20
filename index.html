@@ -2889,3 +2889,50 @@ body.en-app #cam-d{display:none!important}
   sync();
 })();
 </script>
+<script>
+(function(){
+  var pile=[], poussees=0, ignorer=0;
+
+  function ouvertes(){
+    var l=[].slice.call(document.querySelectorAll("dialog[open]"));
+    var c=document.getElementById("cam");
+    if(c&&c.classList.contains("on")) l.push(c);
+    return l;
+  }
+  function fermer(el){
+    if(el.tagName==="DIALOG"){ el.close(); return; }
+    var x=el.querySelector("#cam-x"); if(x) x.click();
+  }
+  function sync(){
+    var now=ouvertes();
+    pile=pile.filter(function(e){return now.indexOf(e)>-1});
+    now.forEach(function(e){ if(pile.indexOf(e)<0) pile.push(e); });
+    while(poussees<pile.length){ history.pushState({genesis:1},""); poussees++; }
+    if(poussees>pile.length){
+      var n=poussees-pile.length; poussees=pile.length;
+      if(history.state&&history.state.genesis){ ignorer++; history.go(-n); }
+    }
+  }
+  new MutationObserver(sync).observe(document.body,
+    {subtree:true,childList:true,attributes:true,attributeFilter:["open","class"]});
+
+  addEventListener("popstate",function(e){
+    if(ignorer>0){ ignorer--; return; }
+    if(poussees>0){
+      poussees--;
+      var top=pile[pile.length-1];
+      if(top) fermer(top);
+    }else if(e.state&&e.state.genesis){ history.back(); }
+  });
+
+  /* Les liens #produits, #haut... ne créent plus d'entrées d'historique */
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var h=a.getAttribute("href");
+    if(h.length<2) return;
+    var t=document.getElementById(h.slice(1));
+    if(t){ e.preventDefault(); t.scrollIntoView(); }
+  },true);
+})();
+</script>

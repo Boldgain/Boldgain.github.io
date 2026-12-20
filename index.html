@@ -2609,3 +2609,26 @@ var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d
   });
 })();
 </script>
+<style>
+#cam video::-webkit-media-controls,
+#cam video::-webkit-media-controls-start-playback-button,
+#cam video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+#cam video{background:#111}
+</style>
+<script>
+(function(){
+  var cam=document.getElementById("cam");if(!cam)return;
+  var fin=cam.querySelector('input[type="file"]'),
+      v=document.getElementById("cam-v"),
+      d=document.getElementById("cam-d"),
+      a=document.getElementById("cam-a");
+  if(!fin||!d||!a)return;
+  d.addEventListener("click",function(){
+    if(v.srcObject&&v.videoWidth)return;
+    fin.setAttribute("capture","environment");
+    fin.value="";
+    fin.click();
+  },true);
+  a.addEventListener("click",function(){fin.removeAttribute("capture")},true);
+})();
+</script>

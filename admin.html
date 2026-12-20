@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis · Messages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#faf6f0;color:#241a1d;font-size:15px}
+header{background:#4a1a26;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+button,input{font:inherit}
+.btn{background:#4a1a26;color:#fff;border:0;border-radius:8px;padding:10px 16px}
+#login{display:grid;gap:10px;padding:20px;max-width:360px;margin:auto}
+#login input{padding:10px;border:1px solid #e4dccb;border-radius:8px}
+.ch{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #e4dccb;padding:12px 14px}
+.ch small{display:block;color:#7a7467}
+#fil{padding:12px;display:flex;flex-direction:column;gap:6px;height:calc(100vh - 170px);overflow-y:auto}
+.b{max-width:80%;padding:8px 11px;border-radius:12px;background:#fff;border:1px solid #e4dccb;align-self:flex-start;word-wrap:break-word}
+.b.g{align-self:flex-end;background:#4a1a26;color:#fff}
+.b img{max-width:100%;border-radius:8px;display:block}
+#rep{display:flex;gap:6px;padding:8px;background:#fff}
+#rep input{flex:1;padding:10px;border:1px solid #e4dccb;border-radius:20px}
+</style></head><body>
+<header><b>GENESIS · Messages</b><button class="btn" id="out" hidden>Quitter</button></header>
+<form id="login"><b>Connexion</b><input id="em" type="email" placeholder="E-mail" required><input id="pw" type="password" placeholder="Mot de passe" required><button class="btn">Se connecter</button><small id="err" style="color:#b3261e"></small></form>
+<div id="app" hidden>
+  <div id="liste"></div>
+  <div id="conv" hidden>
+    <div style="padding:8px 14px;background:#fff;border-bottom:1px solid #e4dccb"><button class="btn" id="retour" type="button">← Retour</button> <b id="qui"></b></div>
+    <div id="fil"></div>
+    <form id="rep"><input id="txt" placeholder="Ta réponse..." required><button class="btn">Envoyer</button></form>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var CFG={apiKey:"COLLE_ICI",authDomain:"COLLE_ICI",projectId:"COLLE_ICI",appId:"COLLE_ICI"};
+firebase.initializeApp(CFG);
+var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},cur=null,off=null,offL=null;
+$("login").onsubmit=function(e){e.preventDefault();auth.signInWithEmailAndPassword($("em").value,$("pw").value).catch(function(){$("err").textContent="Connexion refusée."})};
+$("out").onclick=function(){auth.signOut()};
+auth.onAuthStateChanged(function(u){
+  $("login").hidden=!!u;$("app").hidden=!u;$("out").hidden=!u;
+  if(offL){offL();offL=null}
+  if(!u)return;
+  offL=db.collection("chats").orderBy("maj","desc").onSnapshot(function(s){
+    var L=$("liste");L.innerHTML="";
+    s.forEach(function(d){
+      var c=d.data(),b=document.createElement("button");b.className="ch";
+      b.textContent=(c.nom||"Client")+" · "+(c.ville||"");
+      var m=document.createElement("small");m.textContent=(c.tel?c.tel+" · ":"")+(c.dernier||"");b.appendChild(m);
+      b.onclick=function(){ouvrir(d.id,c)};L.appendChild(b);
+    });
+  });
+});
+function ouvrir(id,c){
+  cur=id;$("qui").textContent=(c.nom||"Client")+" "+(c.tel||"");$("liste").hidden=true;$("conv").hidden=false;
+  if(off)off();
+  off=db.collection("chats").doc(id).collection("msgs").orderBy("t").onSnapshot(function(s){
+    var f=$("fil");f.innerHTML="";
+    s.forEach(function(d){
+      var m=d.data(),b=document.createElement("div");b.className="b"+(m.de==="genesis"?" g":"");
+      if(m.img&&/^data:image\//.test(m.img)){var i=document.createElement("img");i.src=m.img;b.appendChild(i)}
+      if(m.txt){var t=document.createElement("span");t.textContent=m.txt;b.appendChild(t)}
+      f.appendChild(b);
+    });
+    f.scrollTop=f.scrollHeight;
+  });
+}
+$("retour").onclick=function(){if(off){off();off=null}$("conv").hidden=true;$("liste").hidden=false};
+$("rep").onsubmit=function(e){
+  e.preventDefault();var t=$("txt").value.trim();if(!t||!cur)return;$("txt").value="";
+  var TS=firebase.firestore.FieldValue.serverTimestamp(),r=db.collection("chats").doc(cur);
+  r.collection("msgs").add({de:"genesis",txt:t,t:TS});
+  r.set({dernier:"Genesis : "+t,maj:TS},{merge:true});
+};
+</script></body></html>

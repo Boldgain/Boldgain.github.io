@@ -2761,3 +2761,131 @@ body.en-app #cam-d{display:none!important}
   }
 })();
 </script>
+<style>
+#cam .cam-haut{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 22px;background:linear-gradient(#0009,transparent)}
+#cam .cam-haut button{width:46px;height:46px;display:grid;place-items:center;color:#fff;font-size:0;padding:0}
+#cam .cam-haut svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #0008)}
+#cam #cam-b1{bottom:calc(236px + env(safe-area-inset-bottom,0px));padding:0 16px;background:none}
+#cam #cam-a{display:none}
+#cam .cam-txt{font-size:.78rem;margin:0 0 12px;text-shadow:0 1px 3px #000a}
+#cam .cam-declic{width:86px;height:86px;border:3px solid #fff8;padding:6px;margin:0 auto}
+#cam .cam-declic i{display:grid;place-items:center}
+#cam .cam-declic svg{width:34px;height:34px;fill:none;stroke:#111;stroke-width:2.2;stroke-linecap:round}
+.cam-mode{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(166px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;gap:2px;padding:4px;border-radius:999px;background:#2b2b2dcc;border:1px solid #fff3}
+.cam-mode button{border:0;background:none;color:#fff;font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.cam-mode button[aria-pressed="true"]{background:#eee;color:#111}
+.cam-feuille{position:absolute;left:0;right:0;bottom:0;z-index:3;height:calc(150px + env(safe-area-inset-bottom,0px));background:#1c1c1e;border-radius:20px 20px 0 0;color:#fff}
+.cam-onglets{display:flex;gap:20px;padding:14px 18px 8px}
+.cam-onglets button{background:none;border:0;color:#9a9a9a;font-size:.92rem;font-weight:700;padding:0 0 6px;border-bottom:2px solid transparent}
+.cam-onglets button[aria-selected="true"]{color:#fff;border-bottom-color:#fff}
+.cam-rangee{display:flex;gap:8px;overflow-x:auto;padding:4px 18px;scrollbar-width:none}
+.cam-rangee::-webkit-scrollbar{display:none}
+.cam-tuile{flex:0 0 78px;height:78px;border-radius:10px;border:0;padding:0;overflow:hidden;background:#333;color:#fff;display:grid;place-content:center;justify-items:center;gap:4px;font-size:.64rem;font-weight:600}
+.cam-tuile img{width:78px;height:78px;object-fit:cover}
+.cam-tuile svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cam-vide{color:#9a9a9a;font-size:.8rem;padding:14px 4px;margin:0}
+</style>
+<script>
+(function(){
+  var cam=document.getElementById("cam"); if(!cam) return;
+  var g=function(i){return document.getElementById(i)};
+  var CLE="genesis_cam_hist", onglet="a", reuse=false;
+  var P={
+    x:'<path d="M5 5l14 14M19 5L5 19"/>',
+    flash:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+    cam:'<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14.5 9.5v2h-2M9.5 16.5v-2h2"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    img:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'
+  };
+  function svg(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+
+  g("cam-x").innerHTML=svg(P.x);
+  g("cam-f").innerHTML=svg(P.flash);
+  g("cam-r").innerHTML=svg(P.cam);
+  g("cam-d").innerHTML='<i>'+svg(P.search)+'</i>';
+
+  var mode=document.createElement("div");
+  mode.className="cam-mode";
+  mode.innerHTML='<button type="button" id="cm-r" aria-pressed="true">Recherche</button><button type="button" id="cm-d" aria-pressed="false">Demander à Genesis</button>';
+  cam.appendChild(mode);
+
+  var feuille=document.createElement("div");
+  feuille.className="cam-feuille";
+  feuille.innerHTML='<div class="cam-onglets"><button type="button" id="co-a" aria-selected="true">Album</button><button type="button" id="co-h" aria-selected="false">Historique de recherche</button></div><div class="cam-rangee" id="cam-rangee"></div>';
+  cam.appendChild(feuille);
+
+  function lire(){try{return JSON.parse(localStorage.getItem(CLE))||[]}catch(e){return[]}}
+  function ecrire(l){try{localStorage.setItem(CLE,JSON.stringify(l))}catch(e){}}
+
+  function reutiliser(u){
+    fetch(u).then(function(r){return r.blob()}).then(function(bl){
+      var f=new File([bl],"photo.jpg",{type:"image/jpeg"});
+      var fin=cam.querySelector('input[type="file"]');
+      var dt=new DataTransfer(); dt.items.add(f); fin.files=dt.files;
+      reuse=true;
+      fin.dispatchEvent(new Event("change"));
+    }).catch(function(){});
+  }
+
+  function dessiner(){
+    var r=g("cam-rangee"); r.innerHTML="";
+    if(onglet==="a"){
+      var t=document.createElement("button");
+      t.type="button"; t.className="cam-tuile";
+      t.innerHTML=svg(P.img)+"<span>Galerie</span>";
+      t.onclick=function(){ g("cam-a").click(); };
+      r.appendChild(t);
+      var p=document.createElement("p");
+      p.className="cam-vide"; p.textContent="Choisis une photo de ton téléphone.";
+      r.appendChild(p);
+    }else{
+      var l=lire();
+      if(!l.length){ r.innerHTML='<p class="cam-vide">Aucune recherche pour l\'instant.</p>'; return; }
+      l.forEach(function(u){
+        var b=document.createElement("button");
+        b.type="button"; b.className="cam-tuile";
+        var im=document.createElement("img"); im.src=u; im.alt="Photo précédente";
+        b.appendChild(im);
+        b.onclick=function(){ reutiliser(u); };
+        r.appendChild(b);
+      });
+    }
+  }
+  function marquer(){
+    g("co-a").setAttribute("aria-selected", onglet==="a");
+    g("co-h").setAttribute("aria-selected", onglet==="h");
+    dessiner();
+  }
+  g("co-a").onclick=function(){ onglet="a"; marquer(); };
+  g("co-h").onclick=function(){ onglet="h"; marquer(); };
+  marquer();
+
+  g("cm-d").onclick=function(){
+    g("cam-x").click();
+    if(window.ouvrirMessages) window.ouvrirMessages();
+  };
+
+  /* garde les photos prises dans l'historique */
+  var im=g("cam-i");
+  new MutationObserver(function(){
+    if(im.hidden || !im.src || im.src.indexOf("data:image")!==0) return;
+    if(reuse){ reuse=false; return; }
+    var i=new Image();
+    i.onload=function(){
+      var k=Math.min(1,480/Math.max(i.width,i.height)), c=document.createElement("canvas");
+      c.width=Math.round(i.width*k); c.height=Math.round(i.height*k);
+      c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+      var l=lire(); l.unshift(c.toDataURL("image/jpeg",.6));
+      ecrire(l.slice(0,8));
+      if(onglet==="h") dessiner();
+    };
+    i.src=im.src;
+  }).observe(im,{attributes:true,attributeFilter:["src"]});
+
+  /* cache la pastille et le panneau quand la photo est prise */
+  var b1=g("cam-b1");
+  function sync(){ mode.hidden=b1.hidden; feuille.hidden=b1.hidden; }
+  new MutationObserver(sync).observe(b1,{attributes:true,attributeFilter:["hidden"]});
+  sync();
+})();
+</script>

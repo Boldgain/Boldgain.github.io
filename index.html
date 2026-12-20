@@ -2513,3 +2513,99 @@ var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d
   document.addEventListener("visibilitychange",verifier);
 })();
 </script>
+<style>
+#cam{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:none;font-family:var(--sans)}
+#cam.on{display:block}
+#cam [hidden]{display:none!important}
+#cam video,#cam .cam-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#cam .cam-img{object-fit:contain}
+.cam-haut{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 14px;background:linear-gradient(#000a,transparent)}
+.cam-haut button{background:none;border:0;color:#fff;font-size:1.5rem;width:44px;height:44px}
+.cam-haut .esp{flex:1}
+.cam-bas{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:center;padding:30px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000c 45%)}
+.cam-txt{margin:0 0 14px;font-size:.92rem;line-height:1.35}
+.cam-declic{display:block;width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:none;padding:5px;margin:0 auto 14px}
+.cam-declic i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.cam-album{display:block;width:100%;border:1px solid #fff8;background:#fff2;color:#fff;border-radius:999px;padding:12px;font-weight:700;font-size:.9rem}
+.cam-actions{display:grid;gap:8px}
+.cam-actions button{border:0;border-radius:999px;padding:13px;font-weight:700;font-size:.9rem}
+</style>
+<script>
+(function(){
+  var btn=document.getElementById("btn-scan");if(!btn)return;
+  var nb=btn.cloneNode(true);btn.replaceWith(nb);
+  var g=function(i){return document.getElementById(i)};
+  var o=document.createElement("div");
+  o.id="cam";o.setAttribute("role","dialog");o.setAttribute("aria-label","Recherche par photo");
+  o.innerHTML=
+   '<video id="cam-v" playsinline muted autoplay></video><img id="cam-i" class="cam-img" alt="Ta photo" hidden>'+
+   '<div class="cam-haut"><button type="button" id="cam-x" aria-label="Fermer">✕</button><span class="esp"></span><button type="button" id="cam-f" aria-label="Flash" hidden>⚡</button><button type="button" id="cam-r" aria-label="Changer de caméra">🔄</button></div>'+
+   '<div class="cam-bas" id="cam-b1"><p class="cam-txt" id="cam-t">Cadre le produit que tu cherches. Genesis te répond avec le prix et la disponibilité.</p><button type="button" class="cam-declic" id="cam-d" aria-label="Prendre la photo"><i></i></button><button type="button" class="cam-album" id="cam-a">🖼️ Choisir dans la galerie</button></div>'+
+   '<div class="cam-bas cam-actions" id="cam-b2" hidden><button type="button" id="cam-c" style="background:#1f3a5f;color:#fff">💬 Envoyer dans la messagerie</button><button type="button" id="cam-w" style="background:#2b7a4f;color:#fff">Partager sur WhatsApp</button><button type="button" id="cam-n" style="background:#fff3;color:#fff;border:1px solid #fff8">Reprendre</button></div>';
+  document.body.appendChild(o);
+  var v=g("cam-v"),im=g("cam-i"),stream=null,face="environment",photo=null,torch=false;
+  var fin=document.createElement("input");fin.type="file";fin.accept="image/*";fin.hidden=true;o.appendChild(fin);
+
+  function stop(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null}
+  function start(){
+    stop();torch=false;g("cam-f").hidden=true;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){g("cam-t").textContent="Caméra indisponible ici : choisis une photo dans la galerie.";return}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1280},height:{ideal:1280}},audio:false}).then(function(s){
+      stream=s;v.srcObject=s;v.play().catch(function(){});
+      var t=s.getVideoTracks()[0],c=t.getCapabilities?t.getCapabilities():{};
+      g("cam-f").hidden=!c.torch;
+    }).catch(function(){g("cam-t").textContent="Autorise l'accès à la caméra, ou choisis une photo dans la galerie."});
+  }
+  function reduire(src,w,h,cb){
+    var k=Math.min(1,800/Math.max(w,h)),c=document.createElement("canvas");
+    c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+    cb(c.toDataURL("image/jpeg",.7));
+  }
+  function montrer(u){
+    photo=u;stop();v.hidden=true;im.src=u;im.hidden=false;
+    g("cam-b1").hidden=true;g("cam-b2").hidden=false;g("cam-f").hidden=true;g("cam-r").hidden=true;
+  }
+  function reprendre(){
+    photo=null;im.hidden=true;v.hidden=false;
+    g("cam-b2").hidden=true;g("cam-b1").hidden=false;g("cam-r").hidden=false;
+    g("cam-t").textContent="Cadre le produit que tu cherches. Genesis te répond avec le prix et la disponibilité.";
+    start();
+  }
+  function ouvrir(){o.classList.add("on");document.body.style.overflow="hidden";reprendre()}
+  function fermer(){stop();o.classList.remove("on");document.body.style.overflow=""}
+  function partager(u){
+    fetch(u).then(function(r){return r.blob()}).then(function(bl){
+      var f=new File([bl],"produit.jpg",{type:"image/jpeg"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:"Bonjour Genesis, je cherche ce produit."});
+      window.open("https://wa.me/243895514171?text="+encodeURIComponent("Bonjour Genesis, je cherche un produit."),"_blank");
+    }).catch(function(){});
+  }
+
+  g("cam-d").onclick=function(){if(stream&&v.videoWidth)reduire(v,v.videoWidth,v.videoHeight,montrer)};
+  g("cam-a").onclick=function(){fin.value="";fin.click()};
+  fin.onchange=function(){
+    var f=fin.files&&fin.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){var i=new Image();i.onload=function(){reduire(i,i.width,i.height,montrer)};i.src=r.result};
+    r.readAsDataURL(f);
+  };
+  g("cam-x").onclick=fermer;
+  g("cam-n").onclick=reprendre;
+  g("cam-r").onclick=function(){face=face==="environment"?"user":"environment";start()};
+  g("cam-f").onclick=function(){
+    var t=stream&&stream.getVideoTracks()[0];if(!t)return;
+    torch=!torch;t.applyConstraints({advanced:[{torch:torch}]}).catch(function(){});
+  };
+  g("cam-c").onclick=function(){
+    var p=photo;fermer();
+    if(window.genesisEnvoyerPhoto)window.genesisEnvoyerPhoto(p);else partager(p);
+  };
+  g("cam-w").onclick=function(){partager(photo)};
+  nb.addEventListener("click",ouvrir);
+  document.addEventListener("visibilitychange",function(){
+    if(!o.classList.contains("on")||photo)return;
+    if(document.hidden)stop();else start();
+  });
+})();
+</script>

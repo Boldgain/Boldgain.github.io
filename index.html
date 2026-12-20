@@ -2469,3 +2469,47 @@ var CFG={apiKey:"AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",authDomain:"genesis-5d
 .compte{margin-left:auto!important}
 .marque{margin-right:auto!important}
 </style>
+<script>
+(function(){
+  var KEY="AIzaSyDpqF6gyYL6EJIHFH9IQ1nxjN-3PJmNWCU",PROJ="genesis-5d739";
+  var lien=document.querySelector('.barre-bas a[target="_blank"]');
+  if(!lien)return;
+  var b=document.createElement("span");
+  b.className="pastille-nb";b.hidden=true;lien.appendChild(b);
+  var id;try{id=localStorage.getItem("genesis_chat_id")}catch(e){}
+  if(!id)return;
+  var vu="1970-01-01T00:00:00Z",latest=null;
+  try{vu=localStorage.getItem("genesis_chat_vu")||vu}catch(e){}
+  function lu(){
+    b.hidden=true;
+    if(latest){vu=latest;try{localStorage.setItem("genesis_chat_vu",vu)}catch(e){}}
+  }
+  function verifier(){
+    if(document.hidden)return;
+    fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/chats/"+encodeURIComponent(id)+":runQuery?key="+KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({structuredQuery:{
+        from:[{collectionId:"msgs"}],
+        where:{fieldFilter:{field:{fieldPath:"t"},op:"GREATER_THAN",value:{timestampValue:vu}}},
+        orderBy:[{field:{fieldPath:"t"}}],
+        select:{fields:[{fieldPath:"de"},{fieldPath:"t"}]}}})
+    }).then(function(r){return r.json()}).then(function(rep){
+      if(!Array.isArray(rep))return;
+      var n=0;
+      rep.forEach(function(x){
+        var f=x.document&&x.document.fields;
+        if(f&&f.de&&f.t&&f.de.stringValue!=="client"){n++;latest=f.t.timestampValue}
+      });
+      var d=document.getElementById("fen-chat");
+      if(n&&d&&d.open){lu();return}
+      b.textContent=n;b.hidden=!n;
+    }).catch(function(){});
+  }
+  lien.addEventListener("click",function(){lu();setTimeout(verifier,1500)});
+  var o=window.ouvrirMessages;
+  if(o)window.ouvrirMessages=function(){lu();setTimeout(verifier,1500);return o.apply(this,arguments)};
+  setTimeout(verifier,2000);
+  setInterval(verifier,60000);
+  document.addEventListener("visibilitychange",verifier);
+})();
+</script>

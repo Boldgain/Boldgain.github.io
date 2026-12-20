@@ -2360,3 +2360,107 @@ a[href="boutique.html"].btn{padding:8px 22px!important;font-size:.66rem!importan
   f.insertBefore(bs,f.querySelector('button[type="submit"]'));
 })();
 </script>
+<style>
+#fen-chat{width:min(400px,calc(100% - 20px));height:min(560px,calc(100% - 20px));padding:0;overflow:hidden}
+#fen-chat[open]{display:flex;flex-direction:column}
+.chat-tete{display:flex;align-items:center;gap:10px;background:var(--nuit);color:#fff;padding:10px 12px}
+.chat-tete img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--or);background:#fff}
+.chat-tete b{display:block;font-size:.85rem;letter-spacing:.12em}
+.chat-tete small{display:block;font-size:.62rem;color:var(--or-clair)}
+.chat-tete button{margin-left:auto;background:none;border:1px solid var(--or);color:var(--or-clair);border-radius:6px;padding:3px 10px;font-size:.72rem}
+.chat-fil{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--lilas)}
+.bulle{max-width:82%;padding:8px 11px;border-radius:12px;font-size:.78rem;line-height:1.35;word-wrap:break-word}
+.bulle.eux{align-self:flex-start;background:#fff;border:1px solid var(--bord);border-bottom-left-radius:3px}
+.bulle.moi{align-self:flex-end;background:var(--nuit);color:#fff;border-bottom-right-radius:3px}
+.bulle img{max-width:100%;border-radius:8px;display:block;margin-bottom:4px}
+.bulle small{display:block;font-size:.55rem;opacity:.6;margin-top:3px}
+.chat-rapides{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 8px;background:var(--lilas)}
+.chat-rapides button{border:1px solid var(--or);background:#fff;color:var(--nuit);border-radius:999px;padding:4px 10px;font-size:.66rem;font-weight:600}
+.chat-saisie{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bord);background:#fff}
+.chat-saisie textarea{flex:1;min-width:0;border:1px solid var(--bord);border-radius:18px;padding:8px 12px;font:inherit;font-size:.82rem;resize:none;height:38px;background:#fff;color:var(--texte)}
+.chat-saisie textarea:focus{outline:none;border-color:var(--or)}
+.chat-saisie button{border:0;background:var(--wa);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.chat-saisie .chat-photo{background:var(--lilas);color:var(--nuit)}
+</style>
+<script>
+(function(){
+  var CFG={apiKey:"COLLE_ICI",authDomain:"COLLE_ICI",projectId:"COLLE_ICI",appId:"COLLE_ICI"};
+  var ok=CFG.apiKey!=="COLLE_ICI";
+  var g=function(i){return document.getElementById(i)};
+  var old=g("fen-chat");if(old)old.remove();
+  var lien=document.querySelector('.barre-bas a[target="_blank"]');
+  if(lien){var n=lien.cloneNode(true);lien.replaceWith(n);lien=n}
+
+  var id;
+  try{id=localStorage.getItem("genesis_chat_id");if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);localStorage.setItem("genesis_chat_id",id)}}catch(e){id="x"+Date.now()}
+  function profil(){try{return JSON.parse(localStorage.getItem("genesis_profil"))}catch(e){return null}}
+
+  var d=document.createElement("dialog");
+  d.id="fen-chat";d.setAttribute("aria-label","Messages Genesis");
+  d.innerHTML='<div class="chat-tete"><img src="logo-genesis.jpg" alt="" onerror="this.style.display=\'none\'"><div><b>GENESIS</b><small>Discussion avec Genesis</small></div><button type="button" data-fermer>Fermer</button></div><div class="chat-fil" id="chat-fil"></div><div class="chat-rapides" id="chat-rapides"></div><form class="chat-saisie" id="chat-form"><button type="button" class="chat-photo" id="chat-photo" aria-label="Envoyer une photo">📷</button><textarea id="chat-txt" rows="1" placeholder="Écris ton message..." aria-label="Ton message"></textarea><button type="submit" aria-label="Envoyer">➤</button></form>';
+  document.body.appendChild(d);
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+  var fil=g("chat-fil"),T=g("chat-txt");
+
+  function bulleSys(t){var b=document.createElement("div");b.className="bulle eux";b.textContent=t;fil.appendChild(b);fil.scrollTop=fil.scrollHeight}
+  function afficher(m){
+    var b=document.createElement("div");b.className="bulle "+(m.de==="client"?"moi":"eux");
+    if(m.img&&/^data:image\//.test(m.img)){var i=document.createElement("img");i.src=m.img;i.alt="Photo";b.appendChild(i)}
+    if(m.txt){var s=document.createElement("span");s.textContent=m.txt;b.appendChild(s)}
+    var h=m.t&&m.t.toDate?m.t.toDate().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"";
+    if(h){var t=document.createElement("small");t.textContent=h;b.appendChild(t)}
+    fil.appendChild(b);
+  }
+  var ACCUEIL=ok?"Bonjour, bienvenue chez Genesis. Écris-nous ici, on te répond dans cette discussion.":"Bonjour, bienvenue chez Genesis. Écris ton message : il part sur notre WhatsApp.";
+  bulleSys(ACCUEIL);
+
+  var rap=g("chat-rapides");
+  ["Je veux commander","Prix d'un produit","Livraison","Paiement en Pi"].forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){envoyer(t)};rap.appendChild(b);
+  });
+
+  /* ----- Firebase ----- */
+  var db=null,pret=null;
+  function charger(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+  function init(){
+    if(pret)return pret;
+    var B="https://www.gstatic.com/firebasejs/10.12.2/";
+    pret=charger(B+"firebase-app-compat.js").then(function(){return charger(B+"firebase-firestore-compat.js")}).then(function(){
+      firebase.initializeApp(CFG);db=firebase.firestore();
+      db.collection("chats").doc(id).collection("msgs").orderBy("t").onSnapshot(function(s){
+        fil.innerHTML="";bulleSys(ACCUEIL);
+        s.forEach(function(x){afficher(x.data())});
+        fil.scrollTop=fil.scrollHeight;
+      });
+    });
+    return pret;
+  }
+  function poster(o){
+    var p=profil(),ref=db.collection("chats").doc(id),TS=firebase.firestore.FieldValue.serverTimestamp();
+    var m={de:"client",t:TS};if(o.txt)m.txt=o.txt;if(o.img)m.img=o.img;
+    return ref.set({nom:p?p.nom:"Client",tel:p?p.tel:"",ville:ville,dernier:o.txt||"📷 Photo",maj:TS},{merge:true}).then(function(){return ref.collection("msgs").add(m)});
+  }
+  function envoyer(txt){
+    txt=(txt||T.value).trim();if(!txt)return;T.value="";
+    if(!ok){afficher({de:"client",txt:txt});envoyerWhatsApp("Bonjour Genesis, "+txt+"\nVille : "+ville);return}
+    init().then(function(){return poster({txt:txt})}).catch(function(){bulleSys("Message non envoyé. Vérifie ta connexion.")});
+  }
+  g("chat-form").addEventListener("submit",function(e){e.preventDefault();envoyer()});
+  T.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();envoyer()}});
+
+  var fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;d.appendChild(fi);
+  g("chat-photo").onclick=function(){if(!ok){message("Envoi de photos : messagerie en cours d'activation.");return}fi.value="";fi.click()};
+  fi.onchange=function(){
+    var f=fi.files&&fi.files[0];if(!f||!window.genesisReduire)return;
+    window.genesisReduire(f,function(u){init().then(function(){return poster({img:u})})});
+  };
+
+  function ouvrir(){
+    if(!d.open)d.showModal();
+    if(ok)init().catch(function(){bulleSys("Messagerie indisponible pour le moment.")});
+  }
+  window.ouvrirMessages=ouvrir;
+  if(ok)window.genesisEnvoyerPhoto=function(u){ouvrir();init().then(function(){return poster({img:u,txt:"Je cherche ce produit (photo)"})})};
+  if(lien)lien.addEventListener("click",function(e){e.preventDefault();ouvrir()});
+})();
+</script>

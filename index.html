@@ -1628,4 +1628,17 @@ if ('serviceWorker' in navigator) {
   a.innerHTML = '<span class="mini" style="background:#000"><span>📲</span></span>Télécharger l\'Application';
   nav.insertBefore(a, nav.querySelector("[data-termes]"));
 })();
+</script><script>
+(function(){
+  var dansApp =
+    matchMedia("(display-mode: standalone)").matches ||
+    matchMedia("(display-mode: fullscreen)").matches ||
+    navigator.standalone === true ||
+    (document.referrer || "").indexOf("android-app://") === 0 ||
+    /; wv\)/.test(navigator.userAgent);
+  if(dansApp){
+    var b = document.querySelector("[data-apk]");
+    if(b) b.remove();
+  }
+})();
 </script>

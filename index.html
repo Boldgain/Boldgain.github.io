@@ -2718,3 +2718,46 @@ body.en-app #cam-d{display:none!important}
   }).observe(cam,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
+<script>
+(function(){
+  var cam = document.getElementById("cam");
+  if(!cam) return;
+
+  var enApp = /; wv\)/.test(navigator.userAgent) || navigator.standalone === true ||
+              matchMedia("(display-mode: standalone)").matches ||
+              matchMedia("(display-mode: fullscreen)").matches;
+
+  /* Dans Chrome, avec le lien #photo : la caméra s'ouvre toute seule */
+  if(location.hash === "#photo" && !enApp){
+    setTimeout(function(){
+      var s = document.getElementById("btn-scan");
+      if(s) s.click();
+    }, 800);
+    return;
+  }
+  if(!enApp) return;
+
+  /* Dans l'app : le bouton photo demande à Kodular d'ouvrir Chrome */
+  var url = location.origin + location.pathname + "#photo";
+
+  function versChrome(){
+    var pont = window.AppInventor || window.Kodular;
+    if(pont && pont.setWebViewString){
+      pont.setWebViewString(url);
+    }else{
+      window.open(url, "_blank");
+    }
+  }
+
+  var scan = document.getElementById("btn-scan");
+  if(scan){
+    var n = scan.cloneNode(true);
+    scan.replaceWith(n);
+    n.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      versChrome();
+    });
+  }
+})();
+</script>

@@ -3,28 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boldgain - Boutique</title>
+<title>Boutique</title>
 <style>
-body{font-family:Arial;background:#f5f5f5;margin:0;padding:15px}
-h1{text-align:center}
-#grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.carte{background:white;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:10px}
-.carte img{width:100%;height:220px;object-fit:cover}
-.carte button{background:#25D366;color:white;border:none;padding:10px 15px;border-radius:20px;font-weight:bold}
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#EAF2FF;color:#111;padding-bottom:90px}
+  /* HEADER SANS LOGO */
+  .header{padding:16px 14px 6px;background:#EAF2FF;position:sticky;top:0;z-index:10}
+  .header h1{font-size:24px;margin:0;font-weight:800}
+  .header p{margin:4px 0 12px;color:#555;font-size:13px}
+  .search{display:flex;gap:8px;background:#fff;border:1px solid #C7DFFF;border-radius:999px;padding:11px 14px;align-items:center}
+  .search input{border:0;outline:0;width:100%;font-size:14px}
+  /* TOP ACTIONS */
+  .top-actions{display:flex;gap:8px;padding:12px 14px 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .top-actions button{border:1px solid #C7DFFF;background:#fff;padding:9px 13px;border-radius:999px;font-size:13px;white-space:nowrap}
+  .top-actions button.active{background:#5B9BFF;color:#fff;border-color:#5B9BFF}
+  /* CATEGORIES - MARQUES */
+  .section-title{padding:14px 14px 6px;font-weight:800;font-size:16px}
+  .cats{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+  .cat{min-width:78px;background:#fff;border:1px solid #DCE9FF;border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer}
+  .cat.active{border:2px solid #5B9BFF;background:#DCE9FF}
+  .cat img{width:52px;height:52px;object-fit:cover;border-radius:50%}
+  .cat span{font-size:12px;display:block;margin-top:6px;font-weight:600}
+  /* FILTRES */
+  .filters{display:flex;gap:8px;padding:12px 14px 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .filters button{border:0;background:#fff;padding:8px 14px;border-radius:999px;font-size:13px}
+  .filters button.active{background:#111;color:#fff}
+  /* GRID PRODUITS 2 par ligne */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E1EBFF;cursor:pointer}
+  .card .img-wrap{position:relative}
+  .card img{width:100%;height:165px;object-fit:cover;display:block}
+  .badge{position:absolute;top:8px;left:8px;background:#FF3B30;color:#fff;font-size:11px;padding:4px 7px;border-radius:999px;font-weight:700}
+  .badge-stock{position:absolute;top:8px;right:8px;background:#DCE9FF;color:#1A56DB;font-size:11px;padding:4px 7px;border-radius:999px}
+  .card-body{padding:9px 10px 11px}
+  .card-body h3{font-size:13px;margin:0;line-height:1.3;height:34px;overflow:hidden}
+  .price{margin:7px 0 2px;font-weight:800;font-size:16px}
+  .old{font-size:12px;color:#999;text-decoration:line-through;font-weight:400;margin-left:4px}
+  .pi{font-size:12px;color:#5B9BFF;font-weight:700}
+  .stars{font-size:11px;color:#FFA41C}
+  /* BARRE PANIER FIXE */
+  .cart-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #C7DFFF;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+  .cart-bar button{background:#5B9BFF;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:700}
+  /* MODAL PRODUIT - COMME TA CAPTURE */
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:18px}
+  .modal-box img{width:100%;height:320px;object-fit:cover}
+  .modal-content{padding:14px}
+  .modal-content h2{margin:0;font-size:20px}
+  .modal-content .big-price{font-size:24px;font-weight:800;margin:10px 0 2px}
+  .modal-content .big-pi{color:#5B9BFF;font-weight:700;margin:0 0 10px}
+  .modal-content p{color:#555;font-size:13px;line-height:1.5}
+  .btn{width:100%;padding:13px;border-radius:999px;border:0;font-weight:700;margin-top:8px;font-size:15px;cursor:pointer}
+  .btn-wa{background:#25D366;color:#fff}
+  .btn-cart{background:#EAF2FF;color:#1A56DB;border:1px solid #C7DFFF}
+  .btn-pay{background:#111;color:#fff}
+  .btn-close{background:#f1f1f1}
+  /* PANIER - TOUS LES PAIEMENTS */
+  .cart-drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;align-items:flex-end;justify-content:center}
+  .cart-drawer.open{display:flex}
+  .cart-box{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+  .cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}
+  .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+  .qty{display:flex;gap:8px;align-items:center}
+  .qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pay-grid button{padding:11px;border-radius:12px;border:1px solid #C7DFFF;background:#EAF2FF;font-weight:700}
+  .pay-grid button.active{background:#5B9BFF;color:#fff}
+  .total-row{display:flex;justify-content:space-between;font-weight:800;margin-top:12px}
+  input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
-<h1>🔥 BOLDGAIN 🔥<br><small>Vestes & Chaussures - Bukavu</small></h1>
-<div id="grille"><p>Chargement...</p></div>
+
+<div class="header">
+  <h1>Boutique</h1>
+  <p>Bukavu & Goma - Livraison rapide</p>
+  <div class="search">🔍 <input id="searchInput" placeholder="Recherche : veste, iPhone, chaussures..." oninput="render()"></div>
+</div>
+
+<div class="top-actions">
+  <button class="active">Explorer par catégories</button>
+  <button onclick="alert('Demande de devis : écris-nous sur WhatsApp')">Demander un devis</button>
+  <button onclick="alert('Custom rapide : envoie ta photo sur WhatsApp')">Custom rapide</button>
+</div>
+
+<div class="section-title">Par marque & catégorie</div>
+<div class="cats" id="cats"></div>
+
+<div class="filters" id="filters">
+  <button class="active" onclick="setFilter('all',this)">❤️ Tous</button>
+  <button onclick="setFilter('sale',this)">🏷️ SALE</button>
+  <button onclick="setFilter('best',this)">💰 Meilleures offres</button>
+  <button onclick="setFilter('perso',this)">⭐ Personnalisé</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- BARRE PANIER UNIQUE -->
+<div class="cart-bar">
+  <div><b id="cartCount">🛒 Panier : 0 article</b><br><small id="cartTotal">Total : 0$</small></div>
+  <button onclick="openCart()">Voir panier</button>
+</div>
+
+<!-- MODAL PRODUIT -->
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <img id="mImg" src="">
+    <div class="modal-content">
+      <h2 id="mName"></h2>
+      <div class="big-price" id="mPrice"></div>
+      <div class="big-pi" id="mPi"></div>
+      <p id="mDesc"></p>
+      <p><b>Livraison :</b> Bukavu 2$ - Goma 5$ - Paiement à la livraison ou en ligne</p>
+      <button class="btn btn-wa" onclick="orderWhatsApp()">🟢 Commander sur WhatsApp</button>
+      <button class="btn btn-cart" onclick="addToCart(currentId);closeModal()">🛒 Ajouter au panier</button>
+      <button class="btn btn-pay" onclick="closeModal();openCart()">💳 Payer</button>
+      <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANIER UNIQUE AVEC TOUS LES PAIEMENTS -->
+<div class="cart-drawer" id="cartDrawer" onclick="if(event.target===this) closeCart()">
+  <div class="cart-box">
+    <h2>🛒 Ton Panier</h2>
+    <div id="cartItems"></div>
+    <input id="clientName" placeholder="Ton nom complet">
+    <input id="clientQuartier" placeholder="Quartier - Ex: Ibanda, Bukavu">
+    <input id="clientPhone" placeholder="Numéro WhatsApp - Ex: 243...">
+    <select id="ville"><option value="Bukavu">Livraison Bukavu - 2$</option><option value="Goma">Livraison Goma - 5$</option></select>
+    <div class="total-row"><span>Sous-total</span><span id="subTotal">0$</span></div>
+    <div class="total-row"><span>Livraison</span><span id="shipCost">2$</span></div>
+    <div class="total-row"><span>TOTAL</span><span id="grandTotal">0$</span></div>
+    <h3 style="margin:16px 0 0">Choisis ton paiement :</h3>
+    <div class="pay-grid">
+      <button onclick="selectPay(this,'Cash')">💵 Cash à la livraison</button>
+      <button onclick="selectPay(this,'FC')">🇨🇩 Francs FC</button>
+      <button onclick="selectPay(this,'Airtel Money')">🔴 Airtel Money</button>
+      <button onclick="selectPay(this,'Orange Money')">🟠 Orange Money</button>
+      <button onclick="selectPay(this,'M-Pesa')">🟢 M-Pesa</button>
+      <button onclick="selectPay(this,'Pi GCV')">🟣 Pi GCV</button>
+    </div>
+    <button class="btn btn-pay" onclick="checkout()">✅ Commander maintenant</button>
+    <button class="btn btn-close" onclick="closeCart()">Fermer</button>
+  </div>
+</div>
+
 <script>
-fetch('https://api.github.com/repos/Boldgain/Boldgain.github.io/contents/')
-.then(r=>r.json())
-.then(files=>{
-let g=document.getElementById('grille');g.innerHTML='';
-files.filter(f=>f.name.toLowerCase().endsWith('.jpg')||f.name.toLowerCase().endsWith('.png')).forEach(f=>{
-g.innerHTML+=`<div class="carte"><img src="${f.name}"><p>Article Boldgain</p><p><b>Prix : 15$</b></p><a href="https://wa.me/243000000000?text=Bonjour, je veux cet article"><button>Commander sur WhatsApp</button></a></div>`;
-});
-});
+const WHATSAPP = "243XXXXXXXXX"; // <-- METS TON NUMERO ICI
+const GCV = 314159; // 1 Pi = 314159$ GCV
+
+// TES PRODUITS - CHANGE LES ICI, C'EST TOUT
+const products = [
+  {id:1, cat:"iPhone", name:"iPhone 17 Pro Max - 256 Go", price:1150, old:1350, img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600", stock:"En stock", sale:true, best:true, desc:"Neuf, scellé. Garantie 12 mois. Livraison rapide à Bukavu et Goma. Paiement en $, FC et Pi GCV."},
+  {id:2, cat:"iPhone", name:"iPhone XR - 128 Go - Reconditionné", price:185, old:220, img:"https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600", stock:"Il reste 3", sale:true, best:true, desc:"Très bon état, batterie 89%. Testé et garanti."},
+  {id:3, cat:"Samsung", name:"Samsung Galaxy S26 Ultra", price:980, old:1100, img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600", stock:"En stock", sale:true, best:false, desc:"Neuf. 512 Go. Double SIM."},
+  {id:4, cat:"Vestes", name:"Veste en cuir Homme - Taille L - Noir", price:38, old:55, img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600", stock:"Il reste 2", sale:true, best:true, desc:"Cuir qualité, taille L. Pour Bukavu, livraison le jour même."},
+  {id:5, cat:"Chaussures", name:"Chaussures Sneakers - Taille 42", price:28, old:40, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600", stock:"En stock", sale:false, best:true, desc:"Confortable, pointure 42. Plusieurs couleurs."},
+  {id:6, cat:"Écouteurs", name:"Écouteurs Bluetooth Pro", price:15, old:25, img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600", stock:"En stock", sale:true, best:false, desc:"Autonomie 24h, avec boîtier."},
+];
+
+const categories = ["Tous","iPhone","Samsung","Vestes","Chaussures","Écouteurs","Montres","Robes"];
+let activeCat = "Tous";
+let activeFilter = "all";
+let cart = JSON.parse(localStorage.getItem("genesis_cart")||"[]");
+let currentId = null;
+let selectedPay = "Cash";
+
+function renderCats(){
+  document.getElementById("cats").innerHTML = categories.map(c=>{
+    return `<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')"><img src="https://via.placeholder.com/100x100/EAF2FF/5B9BFF?text=${c[0]}"><span>${c}</span></div>`
+  }).join("");
+}
+function setCat(c){activeCat=c;renderCats();render();}
+function setFilter(f,el){activeFilter=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));el.classList.add("active");render();}
+function render(){
+  let q = document.getElementById("searchInput").value.toLowerCase();
+  let list = products.filter(p=>{
+    if(activeCat!=="Tous" && p.cat!==activeCat) return false;
+    if(activeFilter==="sale" && !p.sale) return false;
+    if(activeFilter==="best" && !p.best) return false;
+    if(q && !p.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("grid").innerHTML = list.map(p=>`
+    <div class="card" onclick="openProduct(${p.id})">
+      <div class="img-wrap"><img src="${p.img}"><span class="badge">SALE -${Math.round((1-p.price/p.old)*100)}%</span><span class="badge-stock">${p.stock}</span></div>
+      <div class="card-body"><h3>${p.name}</h3><div class="price">${p.price}$ <span class="old">${p.old}$</span></div><div class="pi">${(p.price/GCV).toFixed(5)} Pi GCV</div><div class="stars">⭐⭐⭐⭐⭐ • 12 vendus</div></div>
+    </div>`).join("") || "<p style='padding:20px'>Aucun produit dans cette catégorie.</p>";
+}
+function openProduct(id){
+  let p = products.find(x=>x.id===id); currentId=id;
+  document.getElementById("mImg").src=p.img;
+  document.getElementById("mName").innerText=p.name;
+  document.getElementById("mPrice").innerText=p.price+"$  •  Ancien : "+p.old+"$";
+  document.getElementById("mPi").innerText=(p.price/GCV).toFixed(5)+" Pi GCV";
+  document.getElementById("mDesc").innerText="Prix en dollars. Appuie sur « Payer » pour choisir ton moyen de paiement. "+p.desc;
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+function orderWhatsApp(){
+  let p = products.find(x=>x.id===currentId);
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour GENESIS, je veux commander : "+p.name+" - "+p.price+"$")}`,"_blank");
+}
+function addToCart(id){
+  let item = cart.find(x=>x.id===id);
+  if(item) item.qty++; else cart.push({id, qty:1});
+  saveCart();
+}
+function saveCart(){localStorage.setItem("genesis_cart",JSON.stringify(cart));updateCartBar();renderCart();}
+function updateCartBar(){
+  let count = cart.reduce((a,b)=>a+b.qty,0);
+  let total = cart.reduce((a,b)=>{let p=products.find(x=>x.id===b.id);return a+p.price*b.qty},0);
+  document.getElementById("cartCount").innerText=`🛒 Panier : ${count} article${count>1?'s':''}`;
+  document.getElementById("cartTotal").innerText=`Total : ${total}$`;
+}
+function openCart(){renderCart();document.getElementById("cartDrawer").classList.add("open");}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");}
+function changeQty(id,delta){
+  let item = cart.find(x=>x.id===id); if(!item) return;
+  item.qty+=delta; if(item.qty<=0) cart=cart.filter(x=>x.id!==id);
+  saveCart();
+}
+function renderCart(){
+  let ship = document.getElementById("ville").value==="Goma"?5:2;
+  if(cart.length===0){document.getElementById("cartItems").innerHTML="<p>Panier vide. Ajoute un produit.</p>";}
+  else{
+    document.getElementById("cartItems").innerHTML = cart.map(i=>{
+      let p=products.find(x=>x.id===i.id);
+      return `<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b style="font-size:13px">${p.name}</b><br>${p.price}$</div><div class="qty"><button onclick="changeQty(${i.id},-1)">-</button>${i.qty}<button onclick="changeQty(${i.id},1)">+</button></div></div>`
+    }).join("");
+  }
+  let sub = cart.reduce((a,b)=>{let p=products.find(x=>x.id===b.id);return a+p.price*b.qty},0);
+  document.getElementById("subTotal").innerText=sub+"$";
+  document.getElementById("shipCost").innerText=ship+"$";
+  document.getElementById("grandTotal").innerText=(sub+ (cart.length?ship:0))+"$";
+  document.getElementById("ville").onchange=renderCart;
+}
+function selectPay(el,method){selectedPay=method;document.querySelectorAll(".pay-grid button").forEach(b=>b.classList.remove("active"));el.classList.add("active");}
+function checkout(){
+  let name=document.getElementById("clientName").value, quartier=document.getElementById("clientQuartier").value, phone=document.getElementById("clientPhone").value;
+  if(!name||!quartier||!phone){alert("Mets ton nom, quartier et WhatsApp");return;}
+  if(cart.length===0){alert("Panier vide");return;}
+  let msg=`Bonjour GENESIS, nouvelle commande :\nNom: ${name}\nQuartier: ${quartier}\nTel: ${phone}\nPaiement: ${selectedPay}\n\n`+cart.map(i=>{let p=products.find(x=>x.id===i.id);return `- ${p.name} x${i.qty} = ${p.price*i.qty}$`}).join("\n")+`\nTotal: ${document.getElementById("grandTotal").innerText}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+  cart=[];saveCart();closeCart();alert("Commande envoyée sur WhatsApp !");
+}
+renderCats();render();updateCartBar();renderCart();
 </script>
 </body>
 </html>

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><style id="attente">html{visibility:hidden;background:#fff}</style>
+<script>
+function montrer(){
+  var s = document.getElementById("attente");
+  if (s) s.remove();
+}
+document.addEventListener("DOMContentLoaded", montrer);
+setTimeout(montrer, 3000);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F2A4D">
